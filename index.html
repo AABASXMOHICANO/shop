@@ -1445,7 +1445,7 @@
     </section>
   </div>
 
-  <!-- 9. PÁGINA INDIVIDUAL DE PRENDA / ACCESORIO (Con tabla de tallas y descripción completa) -->
+  <!-- 9. PÁGINA INDIVIDUAL DE PRENDA / ACCESORIO -->
   <section id="product-detail-view">
     <div class="pdp-breadcrumb">
       <span id="pdp-breadcrumb-text">Inicio / Colección / Prenda</span>
@@ -1465,7 +1465,6 @@
 
         <ul class="pdp-specs-list" id="pdp-specs"></ul>
 
-        <!-- Tabla de tallas específica de cada producto -->
         <div class="size-table-wrap">
           <span class="size-table-title" id="pdp-table-title">Guía de Tallas (cm)</span>
           <table class="size-chart-table" id="pdp-size-table"></table>
@@ -1564,10 +1563,6 @@
   </footer>
 
   <script>
-    // Catálogo Completo:
-    // - Tops: entre $30.000 y $70.000 CLP
-    // - Bottoms: entre $50.000 y $90.000 CLP
-    // - Accesorios: los 10 artículos recién agregados
     const products = [
       // TOPS ($30.000 - $70.000)
       {
@@ -1741,7 +1736,7 @@
         image: "jean-campana.png"
       },
 
-      // ACCESORIOS (10 piezas nuevas enviadas)
+      // ACCESORIOS (10 piezas)
       {
         id: 9,
         name: "Bolso Hobo Denim Geisha & Grulla",
@@ -1855,7 +1850,7 @@
         },
         price: 29990,
         oldPrice: null,
-        image: "gorro-seigaiha.jpg"
+        image: "gorro-seigaiha.png"
       },
       {
         id: 15,
@@ -1893,7 +1888,7 @@
         },
         price: 36990,
         oldPrice: null,
-        image: "bolso-nudo-sakura.jpg"
+        image: "bolso-nudo-sakura.png"
       },
       {
         id: 17,
@@ -1912,7 +1907,7 @@
         },
         price: 26990,
         oldPrice: null,
-        image: "abanico-koi.jpg"
+        image: "abanico-koi.png"
       },
       {
         id: 18,
@@ -1982,7 +1977,6 @@
       renderCatalog(cat);
     }
 
-    // ABRIR PÁGINA INDIVIDUAL DE CADA PRENDA / ACCESORIO
     function openProductPage(id) {
       const item = products.find(p => p.id === id);
       if (!item) return;
@@ -2007,11 +2001,9 @@
         openLightbox(item.image, `${item.name} — $${item.price.toLocaleString('es-CL')} CLP`);
       };
 
-      // Especificaciones
       const specsList = document.getElementById('pdp-specs');
       specsList.innerHTML = item.specs.map(s => `<li>• ${s}</li>`).join('');
 
-      // Tabla de tallas individual
       document.getElementById('pdp-table-title').innerText = item.category === 'Accesorios'
         ? 'Dimensiones del Accesorio (cm)'
         : 'Tabla de Tallas de la Prenda (cm)';
@@ -2021,7 +2013,6 @@
       const bodyHtml = `<tbody>${item.sizeChart.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
       table.innerHTML = headHtml + bodyHtml;
 
-      // Botones de selección de talla
       selectedPdpSize = item.sizes.includes('M') ? 'M' : item.sizes[0];
       const selector = document.getElementById('pdp-size-selector');
       selector.innerHTML = item.sizes.map(s => `
@@ -2059,7 +2050,6 @@
       }
     }
 
-    // Lightbox / Visualizador de imagen ampliada
     function openLightbox(src, caption) {
       const overlay = document.getElementById('lightbox-overlay');
       const img = document.getElementById('lightbox-img');
@@ -2190,7 +2180,6 @@
       document.getElementById('club-confirm').style.display = 'block';
     }
 
-    // Ruleta en Blanco y Negro (solo dentro del pop-up)
     const prizes = [
       { label: "10% OFF", type: "percent", value: 10, code: "ABBAS10", bg: "#ffffff", text: "#000000" },
       { label: "ENVÍO GRATIS", type: "shipping", value: 0, code: "ENVIOFREE", bg: "#000000", text: "#ffffff" },
