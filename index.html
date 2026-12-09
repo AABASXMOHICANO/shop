@@ -121,12 +121,12 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      min-height: 76vh;
+      min-height: 74vh;
       border-bottom: 1px solid var(--border-hairline);
     }
 
     .hero-left {
-      padding: 5rem 4rem;
+      padding: 4.5rem 4rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -249,11 +249,77 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* 5. Recién Llegados */
+    /* 5. INSPIRACIÓN DE ATUENDOS (Más arriba, videos horizontales 16:9) */
+    .inspiration-section {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 4.5rem 3rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .inspiration-header {
+      margin-bottom: 2.2rem;
+    }
+
+    .inspiration-header small {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .inspiration-header h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      overflow: hidden;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-meta {
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* 6. Recién Llegados */
     .catalog-section {
       max-width: 1360px;
       margin: 0 auto;
       padding: 5rem 3rem;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .section-header {
@@ -453,9 +519,80 @@
       color: #ffffff;
     }
 
-    /* 6. Producto Destacado con Guía de Tallas */
-    .spotlight-section {
+    /* 7. LOOKBOOK EDITORIAL (foto1.jpeg, foto2.jpeg, foto3.jpeg) */
+    .lookbook-section {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 5rem 3rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .lookbook-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .lookbook-header small {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .lookbook-header h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+
+    .lookbook-card {
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .lookbook-img-wrap {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--surface-subtle);
+    }
+
+    .lookbook-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .lookbook-card:hover .lookbook-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .lookbook-caption {
+      padding: 0.9rem 1rem;
       border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* 8. Producto Destacado con Guía de Tallas */
+    .spotlight-section {
       border-bottom: 1px solid var(--border-hairline);
       padding: 5rem 3rem;
     }
@@ -496,72 +633,7 @@
       margin: 1.2rem 0 1.6rem;
     }
 
-    /* 7. INSPIRACIÓN DE ATUENDOS (Videos horizontales 16:9: video1.mp4, video2.mp4, video3.mp4) */
-    .inspiration-section {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 5rem 3rem;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .inspiration-header {
-      margin-bottom: 2.5rem;
-    }
-
-    .inspiration-header small {
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      display: block;
-      margin-bottom: 0.25rem;
-    }
-
-    .inspiration-header h2 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .videos-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.8rem;
-    }
-
-    .video-card {
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--border-hairline);
-      background: #ffffff;
-    }
-
-    .video-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000000;
-      overflow: hidden;
-    }
-
-    .video-frame video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .video-meta {
-      padding: 0.85rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    /* 8. Únete al Club + Preguntas Frecuentes */
+    /* 9. Únete al Club + Preguntas Frecuentes */
     .club-faq-wrap {
       max-width: 1280px;
       margin: 0 auto;
@@ -668,7 +740,7 @@
       color: var(--text-muted);
     }
 
-    /* 9. POP-UP SUSCRIPCIÓN + RULETA (Solo aparece al entrar o desde el club) */
+    /* 10. POP-UP SUSCRIPCIÓN + RULETA */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -795,7 +867,7 @@
       font-size: 0.78rem;
     }
 
-    /* 10. Drawer Carrito */
+    /* 11. Drawer Carrito */
     .cart-overlay {
       display: none;
       position: fixed;
@@ -921,8 +993,8 @@
       nav { display: none; }
       .hero, .spotlight-grid, .club-faq-wrap { grid-template-columns: 1fr; }
       .hero-left { padding: 3rem 1.5rem; border-right: none; }
-      .videos-grid { grid-template-columns: 1fr; }
-      .catalog-section, .inspiration-section, .club-faq-wrap, .spotlight-section { padding: 3rem 1.5rem; }
+      .videos-grid, .lookbook-grid { grid-template-columns: 1fr; }
+      .catalog-section, .inspiration-section, .lookbook-section, .club-faq-wrap, .spotlight-section { padding: 3rem 1.5rem; }
     }
   </style>
 </head>
@@ -939,9 +1011,9 @@
       <a href="#" class="brand-logo">ABBAS STUDIO</a>
 
       <nav>
-        <a href="#recien-llegados">Recién Llegados</a>
-        <a href="#destacado">Favoritos</a>
         <a href="#inspiracion">Inspiración de Atuendos</a>
+        <a href="#recien-llegados">Recién Llegados</a>
+        <a href="#lookbook">Editorial</a>
         <a href="#club">Información</a>
       </nav>
 
@@ -994,63 +1066,7 @@
     </div>
   </div>
 
-  <!-- 5. Recién Llegados -->
-  <section class="catalog-section" id="recien-llegados">
-    <div class="section-header">
-      <div>
-        <small>新着アイテム</small>
-        <h2>Recién Llegados</h2>
-      </div>
-      <div class="filter-pills">
-        <button class="pill-btn active" onclick="filterProducts('all', this)">Todo</button>
-        <button class="pill-btn" onclick="filterProducts('Bottoms', this)">Bottoms</button>
-        <button class="pill-btn" onclick="filterProducts('Tops', this)">Tops & Chaquetas</button>
-      </div>
-    </div>
-
-    <div class="products-grid" id="products-grid">
-      <!-- Renderizado desde JavaScript -->
-    </div>
-  </section>
-
-  <!-- 6. Producto Destacado con Guía de Tallas -->
-  <section class="spotlight-section" id="destacado">
-    <div class="spotlight-grid">
-      <div class="spotlight-media">
-        <img src="pantalon-cierres.png" alt="Jean Modular Cierres Longitudinales">
-      </div>
-      <div class="spotlight-details">
-        <span class="eyebrow">LOS MÁS VENDIDOS</span>
-        <h2>Jean Modular Cierres Longitudinales</h2>
-        <div class="price-line">
-          <span class="price-now">$114.990 CLP</span>
-          <span class="price-old">$129.990 CLP</span>
-        </div>
-        <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Silueta ultra amplia en denim lavado ácido con pretina en pico y cierres metálicos frontales completos que permiten transformar la caída de la pierna.
-        </p>
-        <div class="measurements-box">
-          <strong>TALLA</strong><br>
-          • S: Cintura 36 Cm | Largo 104 Cm<br>
-          • M: Cintura 39 Cm | Largo 106 Cm<br>
-          • L: Cintura 42 Cm | Largo 108 Cm
-        </div>
-        <div class="buy-row" style="max-width: 340px;">
-          <div class="top-controls">
-            <select class="size-select" id="spotlight-size">
-              <option value="S">S</option>
-              <option value="M" selected>M</option>
-              <option value="L">L</option>
-            </select>
-            <button class="btn-add-red" onclick="addSpotlight(false)">Agregar al carrito</button>
-          </div>
-          <button class="btn-buy-now-red" onclick="addSpotlight(true)">Comprar ahora</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. INSPIRACIÓN DE ATUENDOS (Videos horizontales 16:9: video1.mp4, video2.mp4 y video3.mp4) -->
+  <!-- 5. INSPIRACIÓN DE ATUENDOS (Más arriba y en horizontal 16:9: video1.mp4, video2.mp4 y video3.mp4) -->
   <section class="inspiration-section" id="inspiracion">
     <div class="inspiration-header">
       <small>スタイリング</small>
@@ -1090,7 +1106,106 @@
     </div>
   </section>
 
-  <!-- 8. Únete al Club + Preguntas Frecuentes -->
+  <!-- 6. Recién Llegados -->
+  <section class="catalog-section" id="recien-llegados">
+    <div class="section-header">
+      <div>
+        <small>新着アイテム</small>
+        <h2>Recién Llegados</h2>
+      </div>
+      <div class="filter-pills">
+        <button class="pill-btn active" onclick="filterProducts('all', this)">Todo</button>
+        <button class="pill-btn" onclick="filterProducts('Bottoms', this)">Bottoms</button>
+        <button class="pill-btn" onclick="filterProducts('Tops', this)">Tops & Chaquetas</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Renderizado desde JavaScript -->
+    </div>
+  </section>
+
+  <!-- 7. LOOKBOOK / MODELOS USANDO LAS PRENDAS (foto1.jpeg, foto2.jpeg, foto3.jpeg) -->
+  <section class="lookbook-section" id="lookbook">
+    <div class="lookbook-header">
+      <div>
+        <small>ルックブック</small>
+        <h2>Editorial — En Movimiento</h2>
+      </div>
+      <span class="eyebrow" style="margin-bottom:0;">ABBAS STUDIO 2026</span>
+    </div>
+
+    <div class="lookbook-grid">
+      <div class="lookbook-card">
+        <div class="lookbook-img-wrap">
+          <img src="foto1.jpeg" alt="Lookbook ABBAS STUDIO 01">
+        </div>
+        <div class="lookbook-caption">
+          <span>Archivo 01</span>
+          <span>Cápsula Denim</span>
+        </div>
+      </div>
+
+      <div class="lookbook-card">
+        <div class="lookbook-img-wrap">
+          <img src="foto2.jpeg" alt="Lookbook ABBAS STUDIO 02">
+        </div>
+        <div class="lookbook-caption">
+          <span>Archivo 02</span>
+          <span>Silueta Workwear</span>
+        </div>
+      </div>
+
+      <div class="lookbook-card">
+        <div class="lookbook-img-wrap">
+          <img src="foto3.jpeg" alt="Lookbook ABBAS STUDIO 03">
+        </div>
+        <div class="lookbook-caption">
+          <span>Archivo 03</span>
+          <span>Corte Contemporáneo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Producto Destacado con Guía de Tallas -->
+  <section class="spotlight-section" id="destacado">
+    <div class="spotlight-grid">
+      <div class="spotlight-media">
+        <img src="pantalon-cierres.png" alt="Jean Modular Cierres Longitudinales">
+      </div>
+      <div class="spotlight-details">
+        <span class="eyebrow">LOS MÁS VENDIDOS</span>
+        <h2>Jean Modular Cierres Longitudinales</h2>
+        <div class="price-line">
+          <span class="price-now">$114.990 CLP</span>
+          <span class="price-old">$129.990 CLP</span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">
+          Silueta ultra amplia en denim lavado ácido con pretina en pico y cierres metálicos frontales completos que permiten transformar la caída de la pierna.
+        </p>
+        <div class="measurements-box">
+          <strong>TALLA</strong><br>
+          • S: Cintura 36 Cm | Largo 104 Cm<br>
+          • M: Cintura 39 Cm | Largo 106 Cm<br>
+          • L: Cintura 42 Cm | Largo 108 Cm
+        </div>
+        <div class="buy-row" style="max-width: 340px;">
+          <div class="top-controls">
+            <select class="size-select" id="spotlight-size">
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+            </select>
+            <button class="btn-add-red" onclick="addSpotlight(false)">Agregar al carrito</button>
+          </div>
+          <button class="btn-buy-now-red" onclick="addSpotlight(true)">Comprar ahora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Únete al Club + Preguntas Frecuentes -->
   <section class="club-faq-wrap" id="club">
     <div class="club-box">
       <span class="sparkle">✦ ESTE ES TU LUGAR ✦</span>
@@ -1129,7 +1244,7 @@
     </div>
   </section>
 
-  <!-- 9. POP-UP SUSCRIPCIÓN + RULETA (Único lugar donde aparece la ruleta) -->
+  <!-- 10. POP-UP SUSCRIPCIÓN + RULETA -->
   <div class="modal-overlay" id="subscribe-modal">
     <div class="popup-card">
       <button class="close-popup" onclick="closeModal()" aria-label="Cerrar">&times;</button>
@@ -1161,7 +1276,7 @@
     </div>
   </div>
 
-  <!-- 10. Drawer Carrito -->
+  <!-- 11. Drawer Carrito -->
   <div class="cart-overlay" id="cart-overlay">
     <div class="cart-drawer">
       <div>
