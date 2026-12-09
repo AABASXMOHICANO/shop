@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AABAS X MOHICANO — Contemporary Japanese Workwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-raw: #f3f1ec;
+      --bg-surface: #ffffff;
+      --indigo-deep: #141923;
+      --indigo-wash: #263244;
+      --charcoal: #181818;
+      --rust-red: #9e2a2b;
+      --gold-thread: #b5945b;
+      --text-muted: #5a5d62;
+      --border-stitch: #d5d1c8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-raw);
+      color: var(--charcoal);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Detalle de costura Sashiko decorativa */
+    .sashiko-line {
+      border-bottom: 1px dashed var(--border-stitch);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(20, 25, 35, 0.96);
+      color: #f3f1ec;
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(181, 148, 91, 0.3);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .brand-title span {
+      color: var(--rust-red);
+      margin: 0 0.25rem;
+    }
+
+    .kanji-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--gold-thread);
+      border: 1px solid rgba(181, 148, 91, 0.4);
+      padding: 0.15rem 0.5rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: #d8d5ce;
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold-thread);
+    }
+
+    .cart-btn {
+      background-color: var(--rust-red);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .cart-btn:hover {
+      background-color: #7d2021;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: var(--indigo-deep);
+      color: #f3f1ec;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: 84vh;
+      border-bottom: 2px solid var(--charcoal);
+    }
+
+    .hero-text {
+      padding: 4.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px dashed rgba(243, 241, 236, 0.2);
+    }
+
+    .hero-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold-thread);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 4.8vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: #c7c5be;
+      max-width: 520px;
+      margin-bottom: 2.2rem;
+      font-weight: 300;
+    }
+
+    .hero-pillars {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pillar-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.4rem 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #f3f1ec;
+      color: var(--indigo-deep);
+      padding: 0.9rem 2rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-thread);
+      color: #fff;
+    }
+
+    .hero-visual {
+      position: relative;
+      background: linear-gradient(rgba(20, 25, 35, 0.25), rgba(20, 25, 35, 0.55)),
+                  url('https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=1200&q=85') center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      padding: 2.5rem;
+    }
+
+    .spec-box {
+      background: rgba(20, 25, 35, 0.92);
+      border: 1px solid var(--gold-thread);
+      padding: 1.2rem 1.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: #e5e2da;
+      width: 100%;
+    }
+
+    .spec-box strong {
+      color: var(--gold-thread);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Sección Concepto & Estética */
+    .concept-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 5rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      border-bottom: 1px dashed var(--border-stitch);
+    }
+
+    .concept-card {
+      background: var(--bg-surface);
+      padding: 2rem;
+      border: 1px solid var(--border-stitch);
+    }
+
+    .concept-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--rust-red);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .concept-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .concept-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Catálogo */
+    .catalog-section {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 4.5rem 3rem;
+    }
+
+    .catalog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 2px solid var(--charcoal);
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .catalog-top h2 {
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .catalog-top p {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--charcoal);
+      padding: 0.45rem 1rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--indigo-deep);
+      color: #fff;
+      border-color: var(--indigo-deep);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2.2rem;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stitch);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(20, 25, 35, 0.08);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #e5e2dc;
+      overflow: hidden;
+      border-bottom: 1px dashed var(--border-stitch);
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--indigo-deep);
+      color: #f3f1ec;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .tier-badge.protagonico {
+      background: var(--rust-red);
+    }
+
+    .modular-tag {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--charcoal);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid var(--charcoal);
+    }
+
+    .product-info {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-category {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+
+    .product-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border-stitch);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    select.size-picker {
+      border: 1px solid var(--charcoal);
+      background: var(--bg-raw);
+      padding: 0.4rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .add-cart-btn {
+      background: var(--indigo-deep);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .add-cart-btn:hover {
+      background: var(--rust-red);
+    }
+
+    /* Sección Etiqueta & Simbología Japonesa */
+    .label-section {
+      background-color: #111317;
+      color: #f3f1ec;
+      padding: 5rem 3rem;
+      border-top: 2px solid var(--gold-thread);
+      border-bottom: 2px solid var(--gold-thread);
+    }
+
+    .label-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* Recreación visual de la etiqueta tejida del PDF */
+    .woven-tag {
+      background: #18191c;
+      border: 2px solid #3a352c;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      font-family: 'Cinzel', serif;
+    }
+
+    .woven-tag::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(181, 148, 91, 0.45);
+      pointer-events: none;
+    }
+
+    .tag-header {
+      color: var(--rust-red);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--gold-thread);
+      letter-spacing: 0.25em;
+      margin-bottom: 1.8rem;
+    }
+
+    .tag-emblem {
+      border-top: 1px solid rgba(181, 148, 91, 0.3);
+      border-bottom: 1px solid rgba(181, 148, 91, 0.3);
+      padding: 1.5rem 0;
+      margin-bottom: 1.5rem;
+      color: #d6c5a3;
+    }
+
+    .tag-emblem .kanji-art {
+      font-size: 2.4rem;
+      letter-spacing: 0.3rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--gold-thread);
+    }
+
+    .tag-footer {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: #9e9b93;
+      line-height: 1.8;
+    }
+
+    .symbolism-content h2 {
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      color: var(--gold-thread);
+    }
+
+    .symbolism-content > p {
+      color: #c8c5bd;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .symbol-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .symbol-item {
+      border-left: 2px solid var(--rust-red);
+      padding-left: 1.2rem;
+    }
+
+    .symbol-item h4 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      color: #fff;
+    }
+
+    .symbol-item p {
+      font-size: 0.88rem;
+      color: #a9a69e;
+    }
+
+    /* Drawer Carrito */
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 200;
+      justify-content: flex-end;
+    }
+
+    .cart-panel {
+      background: var(--bg-raw);
+      width: 100%;
+      max-width: 450px;
+      height: 100%;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 2px solid var(--indigo-deep);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--charcoal);
+      margin-bottom: 1.2rem;
+    }
+
+    .cart-header h3 {
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .cart-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+      border-bottom: 1px dashed var(--border-stitch);
+      gap: 0.8rem;
+    }
+
+    .cart-row h4 {
+      font-size: 0.9rem;
+    }
+
+    .cart-row span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .del-btn {
+      background: none;
+      border: 1px solid var(--rust-red);
+      color: var(--rust-red);
+      padding: 0.25rem 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .checkout-box {
+      border-top: 2px solid var(--charcoal);
+      padding-top: 1.2rem;
+    }
+
+    .checkout-box input {
+      width: 100%;
+      padding: 0.65rem;
+      margin-bottom: 0.7rem;
+      border: 1px solid var(--charcoal);
+      background: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 0.8rem 0 1rem;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      background: var(--indigo-deep);
+      color: #fff;
+      border: none;
+      padding: 0.95rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .confirm-btn:hover {
+      background: var(--rust-red);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--indigo-deep);
+      color: #b5b3ac;
+      padding: 3rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      header { padding: 1rem 1.5rem; }
+      nav a { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-text { padding: 3rem 1.5rem; border-right: none; }
+      .concept-section { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+      .catalog-section { padding: 3rem 1.5rem; }
+      .label-container { grid-template-columns: 1fr; gap: 2.5rem; }
+      .symbol-grid { grid-template-columns: 1fr; }
+      footer { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación -->
+  <header>
+    <div class="brand-lockup">
+      <div class="brand-title">AABAS <span>X</span> MOHICANO</div>
+      <span class="kanji-badge">SASHIKO • DENIM</span>
+    </div>
+    <nav>
+      <a href="#concepto">Manifiesto</a>
+      <a href="#coleccion">Archivo Prendas</a>
+      <a href="#etiqueta">Etiqueta & Origen</a>
+      <button class="cart-btn" onclick="toggleCart()">Bolsa [<span id="cart-count">0</span>]</button>
+    </nav>
+  </header>
+
+  <!-- Hero Principal -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-eyebrow">Contemporary Japanese Workwear • Chile 2026</span>
+      <h1>El denim como sistema modular y reparable.</h1>
+      <p>
+        La colaboración entre <strong>AABAS</strong> y <strong>MOHICANO</strong> reinterpreta la indumentaria de trabajo japonesa bajo una lógica de multifuncionalidad, transformación estructural y circularidad textil.
+      </p>
+      <div class="hero-pillars">
+        <span class="pillar-tag">01 / Multifuncionalidad</span>
+        <span class="pillar-tag">02 / Reparación Sashiko</span>
+        <span class="pillar-tag">03 / Calce Unisex</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#coleccion" class="btn-primary">Explorar Colección</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="spec-box">
+        <strong>EXPANSIÓN DE UNIVERSO MOHICANO</strong>
+        De la especialización en jeans hacia un sistema completo de vestuario utilitario: chaquetas transformables, pantalones cargo arquitectónicos y aprovechamiento de excedentes textiles.
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilares de Diseño del PDF -->
+  <section class="concept-section" id="concepto">
+    <div class="concept-card">
+      <span class="concept-num">PILAR 01 // ORIGEN</span>
+      <h3>Workwear Japonés</h3>
+      <p>
+        Inspirado en la vestimenta de artesanos y constructores japoneses (<em>光和仮設工業</em>): siluetas amplias para el movimiento, bolsillos utilitarios de alta capacidad y refuerzos estructurales.
+      </p>
+    </div>
+    <div class="concept-card">
+      <span class="concept-num">PILAR 02 // DISEÑO</span>
+      <h3>Doble y Triple Función</h3>
+      <p>
+        La prenda no es un objeto cerrado. Chaquetas de denim que se transforman en chalecos mediante mangas desmontables y pantalones convertibles en bermudas para adaptarse a cada contexto.
+      </p>
+    </div>
+    <div class="concept-card">
+      <span class="concept-num">PILAR 03 // CIRCULARIDAD</span>
+      <h3>Sustentabilidad Activa</h3>
+      <p>
+        Reutilización de excedentes y prendas en desuso de Mohicano. Incorporación de costuras visibles y técnicas tradicionales de refuerzo <em>Sashiko</em> para prolongar la vida útil del textil.
+      </p>
+    </div>
+  </section>
+
+  <!-- Catálogo de Productos -->
+  <section class="catalog-section" id="coleccion">
+    <div class="catalog-top">
+      <div>
+        <h2>Línea de Productos</h2>
+        <p>MIX DE COLECCIÓN: BÁSICO • INTERMEDIO • PROTAGÓNICO • ACCESORIOS</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterItems('all', this)">Todo (8)</button>
+        <button class="filter-btn" onclick="filterItems('Tops', this)">Tops & Chaquetas</button>
+        <button class="filter-btn" onclick="filterItems('Bottoms', this)">Bottoms</button>
+        <button class="filter-btn" onclick="filterItems('Accesorios', this)">Accesorios</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Renderizado dinámico con JS -->
+    </div>
+  </section>
+
+  <!-- Simbología de la Etiqueta Oficial -->
+  <section class="label-section" id="etiqueta">
+    <div class="label-container">
+      <div class="woven-tag">
+        <div class="tag-header">AABAS X MOHICANO</div>
+        <div class="tag-sub">QUALITY CLOTHING</div>
+        <div class="tag-emblem">
+          <span class="kanji-art">龍 • 力士</span>
+          <div>SUMO & DRAGÓN EDITION</div>
+        </div>
+        <div class="tag-footer">
+          TRADE MARK • SASHIKO DENIM<br>
+          PATENTADO EN CHILE, NOV 30 2026<br>
+          CAMBIOS SOLO 30 DÍAS CON BOLETA
+        </div>
+      </div>
+
+      <div class="symbolism-content">
+        <h2>Identidad de Etiqueta</h2>
+        <p>
+          Cada pieza de la cápsula incorpora nuestra etiqueta tejida con simbología tradicional japonesa reinterpretada en clave denim, reflejando el compromiso con la durabilidad frente al descarte rápido.
+        </p>
+        <div class="symbol-grid">
+          <div class="symbol-item">
+            <h4>El Sumo: Resistencia y Tradición</h4>
+            <p>
+              Representa la fuerza, la disciplina y la perseverancia. Cualidades propias del workwear diseñado para resistir el uso constante priorizando comodidad y durabilidad.
+            </p>
+          </div>
+          <div class="symbol-item">
+            <h4>El Dragón: Protección y Longevidad</h4>
+            <p>
+              Asociado en la cultura japonesa con la sabiduría y la protección. Simboliza prendas creadas para acompañar al usuario durante años y evolucionar con el desgaste.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel lateral del Carrito -->
+  <div class="cart-overlay" id="cart-overlay">
+    <div class="cart-panel">
+      <div>
+        <div class="cart-header">
+          <h3>Bolsa AABAS X MOHICANO</h3>
+          <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-list" id="cart-list"></div>
+      </div>
+
+      <div class="checkout-box">
+        <input type="text" id="buyer-name" placeholder="Nombre y Apellido">
+        <input type="text" id="buyer-address" placeholder="Dirección de envío (Chile)">
+        <div class="total-line">
+          <span>TOTAL</span>
+          <span>$<span id="cart-total">0</span></span>
+        </div>
+        <button class="confirm-btn" onclick="completePurchase()">Finalizar Compra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div>AABAS X MOHICANO — CONTEMPORARY JAPANESE WORKWEAR</div>
+    <div>DISEÑO DE VESTUARIO • PROYECTO UNIVERSITARIO 2026</div>
+  </footer>
+
+  <script>
+    // Prendas basadas en los bocetos y estructura del PDF (Ariadna Pino, Andrea Díaz, Bastián Zúñiga)
+    const collection = [
+      {
+        id: 1,
+        name: "Chaqueta Denim Desmontable 'Dragón'",
+        category: "Tops",
+        tier: "Protagónico",
+        modular: "2 en 1: Chaleco",
+        desc: "Denim carbón lavado con gráfica dorsal de dragón japonés y mangas desmontables mediante cierres ocultos.",
+        price: 129970,
+        image: "https://images.unsplash.com/photo-1551537482-f2075a1d41f2?w=800&q=80"
+      },
+      {
+        id: 2,
+        name: "Cargo Barrel Sashiko Índigo",
+        category: "Bottoms",
+        tier: "Protagónico",
+        modular: "Ajuste Tobillo",
+        desc: "Silueta amplia tipo barrel leg con paneles laterales bordados en patrón sashiko, bolsillos cargo y jaretas ajustables.",
+        price: 98990,
+        image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&q=80"
+      },
+      {
+        id: 3,
+        name: "Kimono Workwear Sobrecamisa",
+        category: "Tops",
+        tier: "Intermedio",
+        modular: "Doble Uso",
+        desc: "Cruza la estructura del haori tradicional japonés con denim crudo de alto gramaje, amarres frontales y bolsillos utilitarios.",
+        price: 89990,
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80"
+      },
+      {
+        id: 4,
+        name: "Pantalón Carpenter Convertible",
+        category: "Bottoms",
+        tier: "Intermedio",
+        modular: "2 en 1: Bermuda",
+        desc: "Inspirado en los uniformes de construcción japoneses. Cierres en rodilla para transformar en bermuda y refuerzos remachados.",
+        price: 84990,
+        image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&q=80"
+      },
+      {
+        id: 5,
+        name: "Chaqueta Cropped Costura Visible",
+        category: "Tops",
+        tier: "Básico",
+        modular: "Unisex",
+        desc: "Denim índigo profundo con pespuntes en hilo dorado contraste, hebilla trasera de ajuste y botones metálicos.",
+        price: 79990,
+        image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=800&q=80"
+      },
+      {
+        id: 6,
+        name: "Polera Pesada Sashiko Patch",
+        category: "Tops",
+        tier: "Básico",
+        modular: "Algodón 300g",
+        desc: "Polera boxy fit en algodón orgánico con aplicación de bolsillo en denim reciclado y bordado de refuerzo.",
+        price: 49990,
+        image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&q=80"
+      },
+      {
+        id: 7,
+        name: "Cinturón Utilitario & Bolso Modular",
+        category: "Accesorios",
+        tier: "Accesorios",
+        modular: "Bolsillos Extraíbles",
+        desc: "Sistema de transporte fabricado con excedentes de denim lavado y estampado botánico japonés. Múltiples compartimentos.",
+        price: 44990,
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80"
+      },
+      {
+        id: 8,
+        name: "Tote Bag Utilitaria Denim Carbón",
+        category: "Accesorios",
+        tier: "Accesorios",
+        modular: "Upcycling",
+        desc: "Bolso de alta resistencia confeccionado a partir de retazos de producción Mohicano, con bolsillos cargo frontales.",
+        price: 39990,
+        image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800&q=80"
+      }
+    ];
+
+    let cart = [];
+
+    function renderCollection(category = 'all') {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = '';
+
+      const items = category === 'all' 
+        ? collection 
+        : collection.filter(p => p.category === category);
+
+      items.forEach(item => {
+        const badgeClass = item.tier === 'Protagónico' ? 'tier-badge protagonico' : 'tier-badge';
+        grid.innerHTML += `
+          <article class="product-card">
+            <div class="product-media">
+              <span class="${badgeClass}">${item.tier}</span>
+              <span class="modular-tag">${item.modular}</span>
+              <img src="${item.image}" alt="${item.name}">
+            </div>
+            <div class="product-info">
+              <span class="product-category">${item.category} • AABAS X MOHICANO</span>
+              <h3 class="product-name">${item.name}</h3>
+              <p class="product-desc">${item.desc}</p>
+              <div class="product-footer">
+                <span class="price">$${item.price.toLocaleString('es-CL')}</span>
+                <div class="controls">
+                  <select class="size-picker" id="size-${item.id}">
+                    <option value="S">S</option>
+                    <option value="M" selected>M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                  </select>
+                  <button class="add-cart-btn" onclick="addToCart(${item.id})">+ Añadir</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+    }
+
+    function filterItems(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCollection(cat);
+    }
+
+    function addToCart(id) {
+      const item = collection.find(p => p.id === id);
+      const size = document.getElementById(`size-${id}`).value;
+      cart.push({ ...item, size });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-count').innerText = cart.length;
+      const list = document.getElementById('cart-list');
+      list.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        list.innerHTML = '<p style="color:#666; font-size:0.88rem; margin-top:2rem;">Tu bolsa está vacía. Selecciona una pieza del archivo.</p>';
+      } else {
+        cart.forEach((item, idx) => {
+          total += item.price;
+          list.innerHTML += `
+            <div class="cart-row">
+              <div>
+                <h4>${item.name}</h4>
+                <span>Talla ${item.size} • $${item.price.toLocaleString('es-CL')}</span>
+              </div>
+              <button class="del-btn" onclick="removeFromCart(${idx})">Quitar</button>
+            </div>
+          `;
+        });
+      }
+
+      document.getElementById('cart-total').innerText = total.toLocaleString('es-CL');
+    }
+
+    function toggleCart(open = null) {
+      const overlay = document.getElementById('cart-overlay');
+      if (open === true) {
+        overlay.style.display = 'flex';
+      } else {
+        overlay.style.display = overlay.style.display === 'flex' ? 'none' : 'flex';
+      }
+      updateCartUI();
+    }
+
+    function completePurchase() {
+      const name = document.getElementById('buyer-name').value.trim();
+      const address = document.getElementById('buyer-address').value.trim();
+
+      if (cart.length === 0) {
+        alert('Agrega al menos una prenda a tu bolsa.');
+        return;
+      }
+      if (!name || !address) {
+        alert('Ingresa tu nombre y dirección para generar la orden.');
+        return;
+      }
+
+      alert(`GRACIAS POR TU COMPRA, ${name.toUpperCase()}\n\nPedido AABAS X MOHICANO registrado para despacho a: ${address}.\nCambios válidos hasta 30 días con boleta.`);
+      cart = [];
+      document.getElementById('buyer-name').value = '';
+      document.getElementById('buyer-address').value = '';
+      updateCartUI();
+      toggleCart();
+    }
+
+    renderCollection();
+  </script>
+</body>
+</html>
