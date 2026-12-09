@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AABAS X MOHICANO — 現代日本のワークウェア</title>
+  <!-- Tipografías Japonesas y Editoriales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+JP:wght@400;600;900&family=Shippori+Mincho:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --washi-bg: #f4f1ea;
+      --washi-card: #faf8f4;
+      --ai-indigo: #131c2e;      /* Azul índigo japonés (Ai-iro) */
+      --sumi-ink: #161616;       /* Tinta negra Sumi */
+      --hanko-red: #b82927;      /* Rojo sello tradicional */
+      --kinari-gold: #a88952;    /* Hilo crudo / dorado antiguo */
+      --slate-muted: #5a5d62;
+      --stitch-border: #cfc9bc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--washi-bg);
+      /* Sutil textura de papel japonés */
+      background-image: radial-gradient(rgba(19, 28, 46, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      color: var(--sumi-ink);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Patrón tradicional Seigaiha (Olas) en bordes */
+    .wave-divider {
+      height: 12px;
+      background-color: var(--ai-indigo);
+      background-image: radial-gradient(circle at 10px 12px, transparent 8px, var(--kinari-gold) 9px, transparent 10px);
+      background-size: 20px 12px;
+      opacity: 0.85;
+    }
+
+    /* Header Estilo Noren (Cortina japonesa) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--ai-indigo);
+      color: var(--washi-bg);
+      padding: 0.9rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--kinari-gold);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hanko-seal {
+      border: 2px solid var(--hanko-red);
+      color: var(--hanko-red);
+      background: rgba(184, 41, 39, 0.12);
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.45rem;
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+    }
+
+    .brand-name span {
+      color: var(--hanko-red);
+    }
+
+    nav {
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: #e5e0d5;
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--kinari-gold);
+    }
+
+    .cart-trigger {
+      background: var(--hanko-red);
+      color: #fff;
+      border: 1px solid #d94a48;
+      padding: 0.55rem 1.2rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cart-trigger:hover {
+      background: #941e1c;
+    }
+
+    /* Hero Editorial con Escritura Vertical (Tategaki) */
+    .hero {
+      display: grid;
+      grid-template-columns: 70px 1.1fr 0.9fr;
+      min-height: 85vh;
+      background-color: var(--ai-indigo);
+      color: var(--washi-bg);
+      border-bottom: 1px solid var(--sumi-ink);
+    }
+
+    .vertical-jp-strip {
+      border-right: 1px dashed rgba(244, 241, 234, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.5rem;
+      color: var(--kinari-gold);
+      padding: 2rem 0;
+    }
+
+    .hero-content {
+      padding: 4.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px dashed rgba(244, 241, 234, 0.25);
+    }
+
+    .hero-jp-subtitle {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.95rem;
+      color: var(--kinari-gold);
+      letter-spacing: 0.25em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(2.5rem, 4.4vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #c9c5bc;
+      max-width: 500px;
+      margin-bottom: 2.2rem;
+    }
+
+    .sashiko-tags {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .sashiko-tags span {
+      border: 1px dashed rgba(244, 241, 234, 0.45);
+      padding: 0.35rem 0.85rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+    }
+
+    .btn-jp {
+      display: inline-block;
+      width: fit-content;
+      background: var(--washi-bg);
+      color: var(--ai-indigo);
+      padding: 0.95rem 2.2rem;
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--washi-bg);
+      transition: all 0.25s;
+    }
+
+    .btn-jp:hover {
+      background: transparent;
+      color: var(--washi-bg);
+    }
+
+    /* Vitrina Hero mostrando dos de tus prendas reales */
+    .hero-showcase {
+      background: var(--washi-bg);
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .showcase-frame {
+      border: 1px solid var(--sumi-ink);
+      background: #fff;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      box-shadow: 10px 10px 0px var(--kinari-gold);
+    }
+
+    .showcase-frame img {
+      width: 100%;
+      height: 360px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .showcase-caption {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--stitch-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--sumi-ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+    }
+
+    /* Filosofía Japonesa */
+    .philosophy-bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4.5rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      border-bottom: 1px dashed var(--stitch-border);
+    }
+
+    .phi-box {
+      background: var(--washi-card);
+      border: 1px solid var(--stitch-border);
+      padding: 2rem;
+      position: relative;
+    }
+
+    .phi-kanji {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2rem;
+      color: var(--hanko-red);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .phi-box h3 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .phi-box p {
+      font-size: 0.9rem;
+      color: var(--slate-muted);
+    }
+
+    /* Catálogo de Prendas */
+    .catalog-section {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 4.5rem 3rem;
+    }
+
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--sumi-ink);
+      padding-bottom: 1.2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .catalog-header h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 2.2rem;
+    }
+
+    .catalog-header span {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.9rem;
+      color: var(--hanko-red);
+      display: block;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--washi-card);
+      border: 1px solid var(--sumi-ink);
+      padding: 0.5rem 1.1rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--ai-indigo);
+      color: #fff;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2.4rem;
+    }
+
+    .garment-card {
+      background: #ffffff;
+      border: 1px solid var(--stitch-border);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .garment-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(19, 28, 46, 0.09);
+      border-color: var(--ai-indigo);
+    }
+
+    /* Contenedor optimizado para las fichas frente/espalda en fondo blanco */
+    .garment-img-box {
+      position: relative;
+      height: 320px;
+      background-color: #ffffff;
+      padding: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px dashed var(--stitch-border);
+      overflow: hidden;
+    }
+
+    .garment-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+
+    .garment-card:hover .garment-img-box img {
+      transform: scale(1.05);
+    }
+
+    .jp-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--ai-indigo);
+      color: var(--washi-bg);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      padding: 0.25rem 0.6rem;
+      letter-spacing: 0.06em;
+    }
+
+    .jp-badge.protagonico {
+      background: var(--hanko-red);
+    }
+
+    .view-note {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: #888;
+    }
+
+    .garment-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      background: var(--washi-card);
+    }
+
+    .garment-jp-code {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.78rem;
+      color: var(--hanko-red);
+      margin-bottom: 0.25rem;
+    }
+
+    .garment-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+
+    .garment-desc {
+      font-size: 0.85rem;
+      color: var(--slate-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .garment-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--stitch-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ai-indigo);
+    }
+
+    .buy-controls {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .size-select {
+      border: 1px solid var(--sumi-ink);
+      background: #fff;
+      padding: 0.4rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .add-btn {
+      background: var(--ai-indigo);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--hanko-red);
+    }
+
+    /* Sección Etiqueta Oficial Sumo & Dragón */
+    .seal-section {
+      background-color: var(--ai-indigo);
+      color: var(--washi-bg);
+      padding: 5rem 3rem;
+      border-top: 2px solid var(--kinari-gold);
+    }
+
+    .seal-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .tag-artifact {
+      background: #141414;
+      border: 2px solid var(--kinari-gold);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .tag-artifact::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(168, 137, 82, 0.5);
+      pointer-events: none;
+    }
+
+    .tag-brand {
+      color: var(--hanko-red);
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .tag-kanji-hero {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2.6rem;
+      color: var(--kinari-gold);
+      margin: 1.4rem 0;
+      letter-spacing: 0.4rem;
+    }
+
+    .tag-details {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: #b5b0a6;
+      line-height: 1.8;
+    }
+
+    .seal-info h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 2.2rem;
+      color: var(--kinari-gold);
+      margin-bottom: 1rem;
+    }
+
+    .seal-info > p {
+      color: #d4d0c7;
+      margin-bottom: 2rem;
+    }
+
+    .dual-lore {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .lore-card {
+      border-left: 2px solid var(--hanko-red);
+      padding-left: 1.2rem;
+    }
+
+    .lore-card h4 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .lore-card p {
+      font-size: 0.88rem;
+      color: #b5b0a6;
+    }
+
+    /* Drawer Carrito */
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 200;
+      justify-content: flex-end;
+    }
+
+    .cart-drawer {
+      background: var(--washi-bg);
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 3px solid var(--hanko-red);
+    }
+
+    .cart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--sumi-ink);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .cart-top h3 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.25rem;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px dashed var(--stitch-border);
+      gap: 0.8rem;
+    }
+
+    .cart-row img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--stitch-border);
+      padding: 2px;
+    }
+
+    .cart-row-info {
+      flex: 1;
+    }
+
+    .cart-row-info h4 {
+      font-size: 0.88rem;
+    }
+
+    .cart-row-info span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--slate-muted);
+    }
+
+    .rm-btn {
+      background: none;
+      border: 1px solid var(--hanko-red);
+      color: var(--hanko-red);
+      padding: 0.2rem 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .checkout-area {
+      border-top: 2px solid var(--sumi-ink);
+      padding-top: 1.2rem;
+    }
+
+    .checkout-area input {
+      width: 100%;
+      padding: 0.65rem;
+      margin-bottom: 0.7rem;
+      border: 1px solid var(--sumi-ink);
+      background: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0.8rem 0 1rem;
+    }
+
+    .order-btn {
+      width: 100%;
+      background: var(--hanko-red);
+      color: #fff;
+      border: none;
+      padding: 0.95rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .order-btn:hover {
+      background: #8f1d1b;
+    }
+
+    footer {
+      background: #0d131f;
+      color: #a8a49c;
+      padding: 2.5rem 3rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.76rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid rgba(168, 137, 82, 0.3);
+    }
+
+    @media (max-width: 920px) {
+      header { padding: 1rem 1.5rem; }
+      nav a { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .vertical-jp-strip { display: none; }
+      .hero-content { padding: 3rem 1.5rem; border-right: none; }
+      .philosophy-bar { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+      .catalog-section { padding: 3rem 1.5rem; }
+      .seal-grid { grid-template-columns: 1fr; }
+      .dual-lore { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand-box">
+      <div class="hanko-seal">刺し子<br>藍染</div>
+      <div class="brand-name">AABAS <span>X</span> MOHICANO</div>
+    </div>
+    <nav>
+      <a href="#filosofia">Filosofía</a>
+      <a href="#coleccion">Archivo Colección</a>
+      <a href="#etiqueta">Sello & Origen</a>
+      <button class="cart-trigger" onclick="toggleCart()">BOLSA [<span id="cart-count">0</span>]</button>
+    </nav>
+  </header>
+
+  <div class="wave-divider"></div>
+
+  <!-- Hero con escritura vertical japonesa -->
+  <section class="hero">
+    <div class="vertical-jp-strip">現代日本のワークウェア • 藍染</div>
+    
+    <div class="hero-content">
+      <span class="hero-jp-subtitle">現代日本のワークウェア // CONTEMPORARY JAPANESE WORKWEAR</span>
+      <h1>Arquitectura textil, índigo y reparación.</h1>
+      <p>
+        La alianza entre <strong>AABAS</strong> y <strong>MOHICANO</strong> reinterpreta la indumentaria tradicional japonesa (<em>Hakama, Kimono y Workwear</em>) bajo sistemas modulares, siluetas escultóricas y circularidad del denim[cite: 1, 2].
+      </p>
+      <div class="sashiko-tags">
+        <span>#SASHIKO_REPAIR</span>
+        <span>#MODULAR_DENIM</span>
+        <span>#HAKAMA_SILHOUETTE</span>
+        <span>#UPCYCLING_CHILE</span>
+      </div>
+      <a href="#coleccion" class="btn-jp">Ver Archivo de Prendas →</a>
+    </div>
+
+    <div class="hero-showcase">
+      <div class="showcase-frame">
+        <img src="chaqueta-kimono.png" alt="Chaqueta Kimono Denim AABAS x MOHICANO">
+        <div class="showcase-caption">
+          <span>PIEZA DESTACADA // 08</span>
+          <strong>CHAQUETA KIMONO DENIM</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filosofía Japonesa -->
+  <section class="philosophy-bar" id="filosofia">
+    <div class="phi-box">
+      <span class="phi-kanji">袴 • 構造</span>
+      <h3>Morfología Hakama & Kimono</h3>
+      <p>
+        Volúmenes amplios, pliegues profundos, mangas kimono y sobrefaldas asimétricas que liberan el movimiento del cuerpo sin perder estructura[cite: 1, 2, 23, 24, 30].
+      </p>
+    </div>
+    <div class="phi-box">
+      <span class="phi-kanji">変 • 可変性</span>
+      <h3>Sistemas Transformables</h3>
+      <p>
+        Cierres longitudinales, pretinas reversibles y bastas ajustables permiten modificar la silueta y adaptar cada prenda a distintos usos[cite: 1, 2, 24, 26, 27].
+      </p>
+    </div>
+    <div class="phi-box">
+      <span class="phi-kanji">藍 • 循環</span>
+      <h3>Cultura del Índigo y Longevidad</h3>
+      <p>
+        Inspirado en el espíritu <em>Mottainai</em> (no desperdiciar): denim de alto gramaje diseñado para envejecer con carácter y prolongar su ciclo de vida[cite: 1, 3, 6].
+      </p>
+    </div>
+  </section>
+
+  <!-- Catálogo con tus 8 diseños reales -->
+  <section class="catalog-section" id="coleccion">
+    <div class="catalog-header">
+      <div>
+        <span>アーカイブ・コレクション // ARCHIVO 2026</span>
+        <h2>Colección AABAS X MOHICANO</h2>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterGarments('all', this)">Todo (8)</button>
+        <button class="filter-btn" onclick="filterGarments('Bottoms', this)">Bottoms (5)</button>
+        <button class="filter-btn" onclick="filterGarments('Tops', this)">Tops & Chaquetas (3)</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Se llena automáticamente con tus 8 prendas -->
+    </div>
+  </section>
+
+  <!-- Sello y Etiqueta Oficial -->
+  <section class="seal-section" id="etiqueta">
+    <div class="seal-grid">
+      <div class="tag-artifact">
+        <div class="tag-brand">AABAS X MOHICANO</div>
+        <div class="tag-kanji-hero">龍 • 力士</div>
+        <div class="tag-details">
+          QUALITY CLOTHING • SASHIKO DENIM<br>
+          EL DRAGÓN (PROTECCIÓN) & EL SUMO (RESISTENCIA)<br>
+          PATENTADO EN CHILE, NOV 30 2026[cite: 6]
+        </div>
+      </div>
+
+      <div class="seal-info">
+        <h2>Simbología de Etiqueta</h2>
+        <p>
+          Cada prenda lleva nuestra etiqueta tejida inspirada en el grabado tradicional japonés, celebrando la unión entre la tradición textil nipona y la manufactura denim de Mohicano[cite: 1, 6].
+        </p>
+        <div class="dual-lore">
+          <div class="lore-card">
+            <h4>力士 — El Sumo (Resistencia)</h4>
+            <p>Representa fuerza, disciplina y perseverancia: prendas construidas para resistir el desgaste diario[cite: 6].</p>
+          </div>
+          <div class="lore-card">
+            <h4>龍 — El Dragón (Longevidad)</h4>
+            <p>Símbolo de protección y sabiduría que acompaña al usuario durante años frente al descarte rápido[cite: 6].</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drawer Carrito -->
+  <div class="cart-overlay" id="cart-overlay">
+    <div class="cart-drawer">
+      <div>
+        <div class="cart-top">
+          <h3>Bolsa de Compra // 買い物袋</h3>
+          <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+      </div>
+
+      <div class="checkout-area">
+        <input type="text" id="client-name" placeholder="Nombre completo">
+        <input type="text" id="client-address" placeholder="Dirección de despacho">
+        <div class="total-row">
+          <span>TOTAL</span>
+          <span>$<span id="cart-total">0</span></span>
+        </div>
+        <button class="order-btn" onclick="checkoutOrder()">Confirmar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div>AABAS X MOHICANO — 現代日本のワークウェア</div>
+    <div>DISEÑO DE VESTUARIO • PROYECTO UNIVERSITARIO 2026</div>
+  </footer>
+
+  <script>
+    // Tus 8 prendas exactas mapeadas a los nombres de archivo
+    const garments = [
+      {
+        id: 1,
+        jpCode: "壱 // MODELO 01",
+        name: "Chaqueta Kimono Denim Índigo",
+        category: "Tops",
+        tier: "Protagónico",
+        desc: "Corte cropped estructurado con mangas amplias de inspiración kimono, botones metálicos y pespuntes contraste[cite: 30].",
+        price: 119990,
+        image: "chaqueta-kimono.png"
+      },
+      {
+        id: 2,
+        jpCode: "弐 // MODELO 02",
+        name: "Pantalón Hakama Sobrefalda Carbón",
+        category: "Bottoms",
+        tier: "Protagónico",
+        desc: "Denim negro lavado con panel asimétrico envolvente en cintura tipo hakama y terminación desgastada en bastas[cite: 23].",
+        price: 109990,
+        image: "pantalon-peplum.png"
+      },
+      {
+        id: 3,
+        jpCode: "参 // MODELO 03",
+        name: "Jean Modular Cierres Longitudinales",
+        category: "Bottoms",
+        tier: "Protagónico",
+        desc: "Silueta ultra amplia en lavado ácido claro con pretina en pico y cierres frontales completos para apertura dinámica[cite: 27].",
+        price: 114990,
+        image: "pantalon-cierres.png"
+      },
+      {
+        id: 4,
+        jpCode: "四 // MODELO 04",
+        name: "Pantalón Plisado Basta Ancha Índigo",
+        category: "Bottoms",
+        tier: "Intermedio",
+        desc: "Inspirado en el pantalón de oficio japonés: pinzas frontales profundas, doble botón en pretina y botamanga doblada en contraste[cite: 24].",
+        price: 94990,
+        image: "pantalon-hakama.png"
+      },
+      {
+        id: 5,
+        jpCode: "伍 // MODELO 05",
+        name: "Pantalón Arquitectónico Pliegues Sumi",
+        category: "Bottoms",
+        tier: "Intermedio",
+        desc: "Denim negro carbón de caída fluida con pliegues laterales abotonados desde la cintura que generan volumen escultórico[cite: 25].",
+        price: 98990,
+        image: "pantalon-pliegues.png"
+      },
+      {
+        id: 6,
+        jpCode: "六 // MODELO 06",
+        name: "Jean Campana Remaches & Pretina Doble",
+        category: "Bottoms",
+        tier: "Intermedio",
+        desc: "Corte flare de tiro medio con pretina doblada en denim claro, líneas de remaches metálicos y basta en contraste[cite: 26].",
+        price: 89990,
+        image: "jean-campana.png"
+      },
+      {
+        id: 7,
+        jpCode: "七 // MODELO 07",
+        name: "Top Cuello Mao & Cintas Utilitarias",
+        category: "Tops",
+        tier: "Básico",
+        desc: "Chaleco ajustado en denim gris lavado con cuello alto, cierre posterior completo y cintas laterales colgantes[cite: 28].",
+        price: 69990,
+        image: "top-cuello-alto.png"
+      },
+      {
+        id: 8,
+        jpCode: "八 // MODELO 08",
+        name: "Top Drapeado Cierre Asimétrico",
+        category: "Tops",
+        tier: "Básico",
+        desc: "Diseño entallado en denim celeste lavado con cuello drapeado envolvente y cierre diagonal expuesto[cite: 29].",
+        price: 74990,
+        image: "top-drapeado.png"
+      }
+    ];
+
+    let cart = [];
+
+    function renderGarments(filter = 'all') {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = '';
+
+      const items = filter === 'all' 
+        ? garments 
+        : garments.filter(g => g.category === filter);
+
+      items.forEach(item => {
+        const badgeClass = item.tier === 'Protagónico' ? 'jp-badge protagonico' : 'jp-badge';
+        grid.innerHTML += `
+          <article class="garment-card">
+            <div class="garment-img-box">
+              <span class="${badgeClass}">${item.tier}</span>
+              <span class="view-note">FRENTE / ESPALDA</span>
+              <img src="${item.image}" alt="${item.name}">
+            </div>
+            <div class="garment-body">
+              <span class="garment-jp-code">${item.jpCode} • ${item.category}</span>
+              <h3 class="garment-title">${item.name}</h3>
+              <p class="garment-desc">${item.desc}</p>
+              <div class="garment-footer">
+                <span class="price">$${item.price.toLocaleString('es-CL')}</span>
+                <div class="buy-controls">
+                  <select class="size-select" id="size-${item.id}">
+                    <option value="S">S</option>
+                    <option value="M" selected>M</option>
+                    <option value="L">L</option>
+                  </select>
+                  <button class="add-btn" onclick="addToCart(${item.id})">+ AÑADIR</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+    }
+
+    function filterGarments(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGarments(cat);
+    }
+
+    function addToCart(id) {
+      const product = garments.find(g => g.id === id);
+      const size = document.getElementById(`size-${id}`).value;
+      cart.push({ ...product, size });
+      updateCart();
+      toggleCart(true);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      document.getElementById('cart-count').innerText = cart.length;
+      const container = document.getElementById('cart-items');
+      container.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color:#666; font-size:0.88rem; margin-top:2rem;">Tu bolsa está vacía.</p>';
+      } else {
+        cart.forEach((item, idx) => {
+          total += item.price;
+          container.innerHTML += `
+            <div class="cart-row">
+              <img src="${item.image}" alt="${item.name}">
+              <div class="cart-row-info">
+                <h4>${item.name}</h4>
+                <span>Talla ${item.size} • $${item.price.toLocaleString('es-CL')}</span>
+              </div>
+              <button class="rm-btn" onclick="removeFromCart(${idx})">Quitar</button>
+            </div>
+          `;
+        });
+      }
+
+      document.getElementById('cart-total').innerText = total.toLocaleString('es-CL');
+    }
+
+    function toggleCart(forceOpen = null) {
+      const overlay = document.getElementById('cart-overlay');
+      if (forceOpen === true) {
+        overlay.style.display = 'flex';
+      } else {
+        overlay.style.display = overlay.style.display === 'flex' ? 'none' : 'flex';
+      }
+      updateCart();
+    }
+
+    function checkoutOrder() {
+      const name = document.getElementById('client-name').value.trim();
+      const address = document.getElementById('client-address').value.trim();
+
+      if (cart.length === 0) {
+        alert('Agrega al menos una prenda a tu bolsa.');
+        return;
+      }
+      if (!name || !address) {
+        alert('Por favor ingresa tu nombre y dirección.');
+        return;
+      }
+
+      alert(`ありがとう / GRACIAS POR TU COMPRA, ${name.toUpperCase()}\n\nTu pedido AABAS X MOHICANO será despachado a: ${address}.`);
+      cart = [];
+      document.getElementById('client-name').value = '';
+      document.getElementById('client-address').value = '';
+      updateCart();
+      toggleCart();
+    }
+
+    renderGarments();
+  </script>
+</body>
+</html>
