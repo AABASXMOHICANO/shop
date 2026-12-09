@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ABBAS STUDIO — 現代日本のワークウェア</title>
+  <title>ABBAS STUDIO — Tienda Oficial</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;900&family=Shippori+Mincho:wght@600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg-white: #ffffff;
-      --surface-light: #fafafa;
-      --ink-black: #0d0d0d;
-      --hanko-red: #d92323;
-      --hanko-red-dark: #a81818;
-      --border-thin: #e2e2e2;
-      --text-gray: #555555;
+      --surface-gray: #f7f7f7;
+      --ink-black: #000000;
+      --border-light: #e5e5e5;
+      --text-muted: #666666;
+      --action-red: #d91e1e;       /* Único color rojo: carteles en movimiento y botones de compra */
+      --action-red-hover: #b31414;
     }
 
     * {
@@ -32,189 +32,122 @@
     body {
       background-color: var(--bg-white);
       color: var(--ink-black);
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.5;
       overflow-x: hidden;
     }
 
-    /* Cursor interactivo minimalista en desktop */
-    .custom-cursor {
-      width: 14px;
-      height: 14px;
-      border: 1.5px solid var(--hanko-red);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: width 0.2s, height 0.2s, background-color 0.2s;
-    }
-
-    .custom-cursor.active {
-      width: 34px;
-      height: 34px;
-      background-color: rgba(217, 35, 35, 0.12);
-    }
-
-    @media (hover: none) {
-      .custom-cursor { display: none; }
-    }
-
-    /* Cartel superior rojo */
-    .red-banner-top {
-      background-color: var(--hanko-red);
+    /* 1. Barra superior estilo Plasticinazul (Negra con letras blancas) */
+    .top-bar {
+      background-color: var(--ink-black);
       color: #ffffff;
       text-align: center;
-      padding: 0.5rem 1rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      padding: 0.55rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
     }
 
-    /* Header Minimalista Blanco */
+    /* 2. Header Blanco Minimalista */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(255, 255, 255, 0.94);
+      background-color: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--ink-black);
-      padding: 1rem 3rem;
+      border-bottom: 1px solid var(--border-light);
+      padding: 1rem 2.5rem;
     }
 
     .header-inner {
-      max-width: 1380px;
+      max-width: 1360px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+    .brand-logo {
       text-decoration: none;
       color: var(--ink-black);
-    }
-
-    .hanko-box {
-      background-color: var(--hanko-red);
-      color: #ffffff;
-      font-family: 'Noto Serif JP', serif;
-      font-weight: 900;
-      font-size: 0.72rem;
-      padding: 0.22rem 0.42rem;
-      line-height: 1.05;
-      letter-spacing: 0.05em;
-    }
-
-    .brand-title {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 1.5rem;
       font-weight: 800;
-      letter-spacing: 0.24em;
+      font-size: 1.35rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-logo span.jp-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--ink-black);
+      padding: 0.1rem 0.35rem;
     }
 
     nav {
       display: flex;
-      gap: 2rem;
+      gap: 1.8rem;
       align-items: center;
     }
 
     nav a {
       text-decoration: none;
       color: var(--ink-black);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      position: relative;
+      transition: opacity 0.2s;
     }
 
-    nav a::after {
-      content: "";
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0%;
-      height: 2px;
-      background: var(--hanko-red);
-      transition: width 0.25s ease;
+    nav a:hover {
+      opacity: 0.6;
     }
 
-    nav a:hover::after {
-      width: 100%;
-    }
-
-    .header-btns {
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 0.8rem;
     }
 
-    .wheel-trigger-btn {
+    .btn-header-outline {
       background: #ffffff;
-      color: var(--hanko-red);
-      border: 1.5px solid var(--hanko-red);
-      padding: 0.5rem 0.9rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
+      color: var(--ink-black);
+      border: 1px solid var(--ink-black);
+      padding: 0.5rem 0.95rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
-      animation: pulseRed 2.5s infinite;
     }
 
-    .wheel-trigger-btn:hover {
-      background: var(--hanko-red);
-      color: #ffffff;
-    }
-
-    @keyframes pulseRed {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 35, 35, 0.35); }
-      50% { box-shadow: 0 0 0 6px rgba(217, 35, 35, 0); }
-    }
-
-    .cart-btn {
+    .btn-header-outline:hover {
       background: var(--ink-black);
       color: #ffffff;
-      border: 1.5px solid var(--ink-black);
+    }
+
+    .btn-cart-header {
+      background: var(--ink-black);
+      color: #ffffff;
+      border: 1px solid var(--ink-black);
       padding: 0.5rem 1.1rem;
-      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
-    .cart-btn:hover {
-      background: var(--hanko-red);
-      border-color: var(--hanko-red);
-    }
-
-    /* Hero Minimalista Blanco con Carteles Rojos y Movimiento */
+    /* 3. Hero Editorial Blanco & Negro */
     .hero {
-      max-width: 1380px;
+      max-width: 1360px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 64px 1.05fr 0.95fr;
-      min-height: 78vh;
-      border-bottom: 1px solid var(--ink-black);
-    }
-
-    .jp-side-rail {
-      border-right: 1px solid var(--border-thin);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      writing-mode: vertical-rl;
-      font-family: 'Noto Serif JP', serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.45rem;
-      color: var(--hanko-red);
-      font-weight: 900;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 76vh;
+      border-bottom: 1px solid var(--border-light);
     }
 
     .hero-left {
@@ -222,43 +155,49 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      border-right: 1px solid var(--border-thin);
+      border-right: 1px solid var(--border-light);
+      position: relative;
     }
 
-    .red-label {
-      display: inline-block;
-      width: fit-content;
-      background: var(--hanko-red);
-      color: #ffffff;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.25rem 0.7rem;
+    .jp-vertical {
+      position: absolute;
+      right: 1.2rem;
+      top: 2rem;
+      writing-mode: vertical-rl;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.35rem;
+      color: #999999;
+    }
+
+    .eyebrow-black {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
     }
 
     .hero-left h1 {
-      font-family: 'Shippori Mincho', serif;
-      font-size: clamp(2.6rem, 4.5vw, 4.3rem);
+      font-size: clamp(2.4rem, 4.2vw, 3.8rem);
       font-weight: 800;
-      line-height: 1.06;
+      line-height: 1.08;
       letter-spacing: -0.02em;
-      margin-bottom: 1.3rem;
+      margin-bottom: 1.2rem;
       color: var(--ink-black);
     }
 
     .hero-left p {
-      color: var(--text-gray);
-      font-size: 1rem;
-      max-width: 460px;
-      margin-bottom: 2.2rem;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 450px;
+      margin-bottom: 2rem;
     }
 
-    .hero-cta {
+    .hero-btns {
       display: flex;
-      gap: 1rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
     }
 
@@ -267,278 +206,239 @@
       color: #ffffff;
       padding: 0.9rem 2rem;
       text-decoration: none;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      transition: background 0.2s, transform 0.2s;
+      border: 1px solid var(--ink-black);
+      transition: opacity 0.2s;
     }
 
     .btn-black:hover {
-      background: var(--hanko-red);
-      transform: translateY(-2px);
+      opacity: 0.85;
     }
 
-    .btn-red-outline {
+    .btn-white {
       background: #ffffff;
-      color: var(--hanko-red);
-      border: 1.5px solid var(--hanko-red);
+      color: var(--ink-black);
       padding: 0.9rem 1.8rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      border: 1px solid var(--ink-black);
       cursor: pointer;
       transition: all 0.2s;
     }
 
-    .btn-red-outline:hover {
-      background: var(--hanko-red);
+    .btn-white:hover {
+      background: var(--ink-black);
       color: #ffffff;
     }
 
-    /* Vitrina flotante interactiva en el Hero */
     .hero-right {
       padding: 3rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       background: #ffffff;
     }
 
-    .floating-showcase {
-      border: 1.5px solid var(--ink-black);
-      background: #ffffff;
-      padding: 1.8rem;
+    .hero-showcase {
+      border: 1px solid var(--border-light);
+      padding: 1.5rem;
       max-width: 420px;
       width: 100%;
-      position: relative;
-      animation: floatGarment 4.5s ease-in-out infinite;
+      text-align: center;
+      animation: floatGentle 4.5s ease-in-out infinite;
     }
 
-    @keyframes floatGarment {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
     }
 
-    .floating-showcase .corner-stamp {
-      position: absolute;
-      top: -14px;
-      right: 16px;
-      background: var(--hanko-red);
-      color: #ffffff;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.25rem 0.75rem;
-    }
-
-    .floating-showcase img {
+    .hero-showcase img {
       width: 100%;
       height: 350px;
       object-fit: contain;
-      display: block;
     }
 
-    .showcase-meta {
-      margin-top: 1rem;
+    .hero-showcase-caption {
+      margin-top: 0.9rem;
       padding-top: 0.8rem;
-      border-top: 1px solid var(--ink-black);
+      border-top: 1px solid var(--border-light);
       display: flex;
       justify-content: space-between;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-    }
-
-    /* Cinta Roja en Movimiento (Marquee) */
-    .red-marquee {
-      background-color: var(--hanko-red);
-      color: #ffffff;
-      padding: 0.7rem 0;
-      overflow: hidden;
-      white-space: nowrap;
-      border-bottom: 1px solid var(--ink-black);
-      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.14em;
     }
 
-    .marquee-inner {
+    /* 4. CARTEL EN MOVIMIENTO ROJO (Marquee estilo Plasticinazul en rojo) */
+    .red-marquee {
+      background-color: var(--action-red);
+      color: #ffffff;
+      padding: 0.75rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .marquee-track {
       display: inline-block;
-      animation: slideMarquee 22s linear infinite;
+      animation: scrollMarquee 22s linear infinite;
     }
 
-    .marquee-inner span {
+    .marquee-track span {
       margin: 0 2rem;
     }
 
-    @keyframes slideMarquee {
+    @keyframes scrollMarquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Catálogo Minimalista Blanco */
-    .catalog-wrap {
-      max-width: 1380px;
+    /* 5. Sección Recién Llegados */
+    .catalog-section {
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 4.5rem 3rem;
+      padding: 4.5rem 2.5rem;
     }
 
-    .catalog-top {
+    .section-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      border-bottom: 1.5px solid var(--ink-black);
-      padding-bottom: 1rem;
-      margin-bottom: 2.8rem;
+      margin-bottom: 2.5rem;
       flex-wrap: wrap;
       gap: 1rem;
     }
 
-    .catalog-top h2 {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 2.2rem;
+    .section-header h2 {
+      font-size: 1.9rem;
       font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
     }
 
-    .catalog-top small {
-      font-family: 'Noto Serif JP', serif;
-      color: var(--hanko-red);
-      font-size: 0.88rem;
+    .section-header small {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
       display: block;
+      margin-bottom: 0.2rem;
     }
 
-    .filter-group {
+    .filter-pills {
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
     }
 
-    .filter-btn {
+    .pill-btn {
       background: #ffffff;
       color: var(--ink-black);
-      border: 1px solid var(--ink-black);
+      border: 1px solid var(--border-light);
       padding: 0.45rem 1rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
     }
 
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--hanko-red);
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--ink-black);
       color: #ffffff;
-      border-color: var(--hanko-red);
+      border-color: var(--ink-black);
     }
 
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 2.2rem;
+      gap: 2.2rem 1.8rem;
     }
 
     .product-card {
       background: #ffffff;
-      border: 1px solid var(--border-thin);
+      border: 1px solid var(--border-light);
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .product-card:hover {
+      transform: translateY(-4px);
       border-color: var(--ink-black);
-      transform: translateY(-6px);
-      box-shadow: 6px 6px 0 var(--hanko-red);
     }
 
-    .card-img-box {
+    .img-box {
       position: relative;
       height: 310px;
       background: #ffffff;
-      padding: 1.2rem;
+      padding: 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-bottom: 1px solid var(--border-thin);
-      cursor: pointer;
+      border-bottom: 1px solid var(--border-light);
       overflow: hidden;
     }
 
-    .card-img-box img {
+    .img-box img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.35s ease;
     }
 
-    .product-card:hover .card-img-box img {
-      transform: scale(1.07);
+    .product-card:hover .img-box img {
+      transform: scale(1.04);
     }
 
-    .red-poster-badge {
+    /* Etiqueta negra minimalista en la foto */
+    .tag-black {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: var(--hanko-red);
+      background: var(--ink-black);
       color: #ffffff;
-      font-family: 'IBM Plex Mono', monospace;
       font-size: 0.68rem;
       font-weight: 700;
       padding: 0.22rem 0.6rem;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
-    .quick-view-hint {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: #ffffff;
-      border: 1px solid var(--ink-black);
-      color: var(--ink-black);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.66rem;
-      padding: 0.2rem 0.5rem;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: all 0.2s ease;
-    }
-
-    .product-card:hover .quick-view-hint {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .card-content {
-      padding: 1.3rem;
+    .card-body {
+      padding: 1.2rem;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
-    .jp-num {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 0.74rem;
-      color: var(--hanko-red);
+    .jp-code {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.72rem;
+      color: var(--text-muted);
       margin-bottom: 0.2rem;
     }
 
-    .card-content h3 {
-      font-size: 1.05rem;
+    .card-body h3 {
+      font-size: 0.98rem;
       font-weight: 700;
-      margin-bottom: 0.4rem;
-      color: var(--ink-black);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
     }
 
-    .card-content p {
-      font-size: 0.84rem;
-      color: var(--text-gray);
+    .card-body p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
       margin-bottom: 1rem;
     }
 
-    .price-block {
+    .price-line {
       margin-top: auto;
       display: flex;
       align-items: baseline;
@@ -547,20 +447,24 @@
     }
 
     .price-now {
-      font-family: 'IBM Plex Mono', monospace;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 0.96rem;
       color: var(--ink-black);
     }
 
-    .price-before {
-      font-family: 'IBM Plex Mono', monospace;
+    .price-old {
       font-size: 0.8rem;
       color: #999999;
       text-decoration: line-through;
     }
 
-    .action-bar {
+    .buy-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .top-controls {
       display: flex;
       gap: 0.45rem;
     }
@@ -569,87 +473,238 @@
       border: 1px solid var(--ink-black);
       background: #ffffff;
       color: var(--ink-black);
-      padding: 0.45rem;
-      font-family: 'IBM Plex Mono', monospace;
+      padding: 0.5rem;
       font-size: 0.78rem;
+      font-weight: 600;
     }
 
-    .add-cart-btn {
+    /* Botones rojos únicamente para Agregar al carrito y Comprar ahora */
+    .btn-add-red {
       flex: 1;
-      background: var(--ink-black);
+      background-color: var(--action-red);
       color: #ffffff;
-      border: none;
+      border: 1px solid var(--action-red);
       padding: 0.55rem 0.8rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
       cursor: pointer;
       transition: background 0.2s;
     }
 
-    .add-cart-btn:hover {
-      background: var(--hanko-red);
+    .btn-add-red:hover {
+      background-color: var(--action-red-hover);
     }
 
-    /* Sección FAQ + Carteles Rojos Minimalistas */
-    .info-section {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 3.5rem 3rem 5rem;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 3.5rem;
-      border-top: 1px solid var(--ink-black);
-    }
-
-    .red-poster-card {
-      background: #ffffff;
-      border: 2px solid var(--hanko-red);
-      padding: 2.5rem 2rem;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .red-poster-card .stamp-top {
-      background: var(--hanko-red);
-      color: #ffffff;
-      font-family: 'IBM Plex Mono', monospace;
+    .btn-buy-now-red {
+      width: 100%;
+      background-color: #ffffff;
+      color: var(--action-red);
+      border: 1.5px solid var(--action-red);
+      padding: 0.5rem 0.8rem;
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.3rem 0.8rem;
-      width: fit-content;
-      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .red-poster-card h3 {
-      font-family: 'Shippori Mincho', serif;
+    .btn-buy-now-red:hover {
+      background-color: var(--action-red);
+      color: #ffffff;
+    }
+
+    /* 6. Producto Destacado con Guía de Tallas (Formato Plasticinazul) */
+    .spotlight-section {
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 4.5rem 2.5rem;
+      background: #ffffff;
+    }
+
+    .spotlight-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .spotlight-media {
+      border: 1px solid var(--border-light);
+      padding: 2rem;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .spotlight-media img {
+      max-width: 100%;
+      max-height: 410px;
+      object-fit: contain;
+    }
+
+    .spotlight-details h2 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0.4rem 0 0.7rem;
+    }
+
+    .measurements-box {
+      background: var(--surface-gray);
+      border-left: 3px solid var(--ink-black);
+      padding: 0.9rem 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      margin: 1.2rem 0 1.6rem;
+      color: var(--ink-black);
+    }
+
+    /* 7. INSPIRACIÓN DE ATUENDOS (Videos 1, 2 y 3 estilo Plasticinazul) */
+    .inspiration-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4.5rem 2.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .inspiration-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .inspiration-header small {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .inspiration-header h2 {
       font-size: 1.9rem;
-      margin-bottom: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
     }
 
-    .red-poster-card p {
-      color: var(--text-gray);
-      font-size: 0.92rem;
-      margin-bottom: 1.6rem;
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
     }
 
-    .faq-wrap h3 {
-      font-family: 'Shippori Mincho', serif;
+    .video-card {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      background: #000000;
+      border: 1px solid var(--ink-black);
+      overflow: hidden;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+      color: #ffffff;
+      padding: 1.5rem 1rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* 8. Únete al Club + Preguntas Frecuentes (Formato Plasticinazul en B&N) */
+    .club-faq-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 3.5rem;
+    }
+
+    .club-box {
+      border: 1.5px solid var(--ink-black);
+      padding: 2.6rem 2.2rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .club-box .sparkle {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .club-box h3 {
       font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+
+    .club-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .club-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .club-form input {
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--ink-black);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .club-form button {
+      background: var(--ink-black);
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    .faq-box h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
       margin-bottom: 1.2rem;
+      text-transform: uppercase;
     }
 
     details {
-      border-bottom: 1px solid var(--ink-black);
+      border-bottom: 1px solid var(--border-light);
       padding: 1rem 0;
     }
 
     summary {
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -659,9 +714,8 @@
 
     summary::after {
       content: "+";
-      color: var(--hanko-red);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
     }
 
     details[open] summary::after {
@@ -670,195 +724,143 @@
 
     details p {
       margin-top: 0.7rem;
-      font-size: 0.88rem;
-      color: var(--text-gray);
+      font-size: 0.86rem;
+      color: var(--text-muted);
     }
 
-    /* POP-UP INTERACTIVO CON RULETA FUKUBIKI */
-    .modal-backdrop {
+    /* 9. POP-UP SUSCRIPCIÓN + RULETA EN BLANCO Y NEGRO */
+    .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(13, 13, 13, 0.72);
+      background: rgba(0, 0, 0, 0.68);
       z-index: 300;
       justify-content: center;
       align-items: center;
       padding: 1rem;
     }
 
-    .popup-container {
+    .popup-card {
       background: #ffffff;
       border: 2px solid var(--ink-black);
-      box-shadow: 10px 10px 0 var(--hanko-red);
-      max-width: 520px;
+      max-width: 490px;
       width: 100%;
       padding: 2.4rem 2rem;
       position: relative;
       text-align: center;
-      animation: popScale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes popScale {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .close-modal {
+    .close-popup {
       position: absolute;
-      top: 12px;
-      right: 16px;
+      top: 10px;
+      right: 15px;
       background: none;
       border: none;
-      font-size: 1.8rem;
+      font-size: 1.7rem;
       cursor: pointer;
       color: var(--ink-black);
     }
 
-    .popup-red-tag {
-      background: var(--hanko-red);
-      color: #ffffff;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.25rem 0.75rem;
-      display: inline-block;
-      margin-bottom: 0.8rem;
+    .popup-card h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0.5rem 0 0.7rem;
     }
 
-    .popup-container h3 {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 1.75rem;
-      line-height: 1.18;
-      margin-bottom: 0.6rem;
-    }
-
-    .popup-container p {
+    .popup-card p {
       font-size: 0.88rem;
-      color: var(--text-gray);
-      margin-bottom: 1.4rem;
+      color: var(--text-muted);
+      margin-bottom: 1.3rem;
     }
 
-    .sub-form {
+    .popup-form {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
-    .sub-form input {
-      padding: 0.8rem 1rem;
-      border: 1.5px solid var(--ink-black);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.92rem;
+    .popup-form input {
+      padding: 0.8rem;
+      border: 1px solid var(--ink-black);
       text-align: center;
+      font-size: 0.9rem;
     }
 
-    .sub-form button {
-      background: var(--hanko-red);
+    .popup-form button {
+      background: var(--ink-black);
       color: #ffffff;
       border: none;
-      padding: 0.9rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.82rem;
+      padding: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      font-size: 0.8rem;
       text-transform: uppercase;
+      letter-spacing: 0.08em;
       cursor: pointer;
-      transition: background 0.2s;
     }
 
-    .sub-form button:hover {
-      background: var(--ink-black);
-    }
-
-    /* Contenedor de la Ruleta */
     .wheel-stage {
       display: none;
       flex-direction: column;
       align-items: center;
-      margin-top: 0.5rem;
     }
 
-    .wheel-wrapper {
+    .wheel-wrap {
       position: relative;
-      width: 270px;
-      height: 270px;
+      width: 260px;
+      height: 260px;
       margin: 1rem auto;
     }
 
-    .wheel-pointer {
+    .wheel-arrow {
       position: absolute;
-      top: -14px;
+      top: -12px;
       left: 50%;
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 14px solid transparent;
-      border-right: 14px solid transparent;
-      border-top: 24px solid var(--hanko-red);
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid var(--ink-black);
       z-index: 10;
     }
 
-    canvas#prize-wheel {
+    canvas#wheel-canvas {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      border: 3px solid var(--ink-black);
+      border: 2px solid var(--ink-black);
       transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.18, 1);
     }
 
-    .spin-btn {
+    .spin-trigger {
       background: var(--ink-black);
       color: #ffffff;
       border: none;
-      padding: 0.85rem 2rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.82rem;
+      padding: 0.8rem 2rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      font-size: 0.8rem;
       text-transform: uppercase;
+      letter-spacing: 0.1em;
       cursor: pointer;
-      margin-top: 0.6rem;
     }
 
-    .spin-btn:hover {
-      background: var(--hanko-red);
-    }
-
-    .prize-announcement {
+    .prize-box {
       display: none;
       margin-top: 1rem;
-      padding: 1rem;
-      border: 1.5px solid var(--hanko-red);
-      background: #fff8f8;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.82rem;
+      padding: 0.9rem;
+      border: 1px solid var(--ink-black);
+      background: var(--surface-gray);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
     }
 
-    /* Quick View Modal */
-    .qv-box {
-      background: #ffffff;
-      border: 2px solid var(--ink-black);
-      max-width: 760px;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 2rem;
-      gap: 2rem;
-      position: relative;
-    }
-
-    .qv-box img {
-      width: 100%;
-      height: 340px;
-      object-fit: contain;
-    }
-
-    /* Drawer Carrito */
+    /* 10. Drawer Carrito */
     .cart-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(13, 13, 13, 0.65);
+      background: rgba(0, 0, 0, 0.6);
       z-index: 250;
       justify-content: flex-end;
     }
@@ -866,26 +868,21 @@
     .cart-drawer {
       background: #ffffff;
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
       height: 100%;
       padding: 1.8rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border-left: 2px solid var(--ink-black);
+      border-left: 1px solid var(--ink-black);
     }
 
-    .cart-header {
+    .cart-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1.5px solid var(--ink-black);
-      padding-bottom: 0.9rem;
-    }
-
-    .cart-header h3 {
-      font-family: 'Shippori Mincho', serif;
-      font-size: 1.25rem;
+      border-bottom: 1px solid var(--ink-black);
+      padding-bottom: 0.8rem;
     }
 
     .cart-list {
@@ -899,86 +896,80 @@
       align-items: center;
       gap: 0.8rem;
       padding: 0.8rem 0;
-      border-bottom: 1px solid var(--border-thin);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .cart-item img {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       object-fit: contain;
     }
 
-    .active-reward-pill {
+    .reward-tag {
       display: none;
-      background: #fff5f5;
-      border: 1px solid var(--hanko-red);
-      color: var(--hanko-red);
-      padding: 0.5rem 0.75rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 600;
+      background: var(--surface-gray);
+      border: 1px solid var(--ink-black);
+      padding: 0.5rem 0.7rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
       margin-bottom: 0.8rem;
     }
 
-    .cart-summary {
-      border-top: 1.5px solid var(--ink-black);
+    .cart-footer {
+      border-top: 1px solid var(--ink-black);
       padding-top: 0.9rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
     }
 
-    .cart-summary div {
+    .cart-footer div {
       display: flex;
       justify-content: space-between;
       margin-bottom: 0.35rem;
     }
 
-    .checkout-btn {
+    .btn-checkout-red {
       width: 100%;
       margin-top: 0.8rem;
-      background: var(--hanko-red);
+      background: var(--action-red);
       color: #ffffff;
       border: none;
       padding: 0.95rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      font-size: 0.82rem;
       text-transform: uppercase;
+      letter-spacing: 0.08em;
       cursor: pointer;
     }
 
-    .checkout-btn:hover {
-      background: var(--ink-black);
+    .btn-checkout-red:hover {
+      background: var(--action-red-hover);
     }
 
-    /* Toast Notification */
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 24px;
-      left: 24px;
+      bottom: 20px;
+      left: 20px;
       background: var(--ink-black);
       color: #ffffff;
-      border-left: 4px solid var(--hanko-red);
-      padding: 0.8rem 1.2rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.8rem;
       z-index: 400;
-      transform: translateY(120%);
-      transition: transform 0.3s ease;
+      transform: translateY(130%);
+      transition: transform 0.25s ease;
     }
 
     .toast.show {
       transform: translateY(0);
     }
 
-    /* Footer Blanco Minimalista */
+    /* Footer Blanco */
     footer {
-      border-top: 1px solid var(--ink-black);
+      border-top: 1px solid var(--border-light);
       background: #ffffff;
-      padding: 3rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.76rem;
+      padding: 3rem 2.5rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -988,325 +979,376 @@
     @media (max-width: 880px) {
       header { padding: 0.9rem 1.2rem; }
       nav { display: none; }
-      .hero { grid-template-columns: 1fr; }
-      .jp-side-rail { display: none; }
+      .hero, .spotlight-grid, .club-faq-wrap { grid-template-columns: 1fr; }
       .hero-left { padding: 3rem 1.5rem; border-right: none; }
-      .info-section, .qv-box { grid-template-columns: 1fr; }
-      .catalog-wrap { padding: 3rem 1.5rem; }
+      .videos-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+      .catalog-section, .inspiration-section, .club-faq-wrap { padding: 3rem 1.5rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Cursor personalizado -->
-  <div class="custom-cursor" id="cursor"></div>
-
-  <!-- Cartel superior rojo -->
-  <div class="red-banner-top">
-    ENVÍO GRATIS EN PEDIDOS SOBRE $100.000 CLP • GIRA LA RULETA Y GANA PREMIOS EXCLUSIVOS
+  <!-- 1. Barra superior -->
+  <div class="top-bar">
+    Envío Gratis en Pedidos sobre $100.000 CLP 📦 Diseño desde Chile 🇯🇵🇨🇱
   </div>
 
-  <!-- Header -->
+  <!-- 2. Header -->
   <header>
     <div class="header-inner">
-      <a href="#" class="brand">
-        <span class="hanko-box">藍染<br>工房</span>
-        <span class="brand-title">ABBAS STUDIO</span>
+      <a href="#" class="brand-logo">
+        <span class="jp-sub">工房</span>
+        <span>ABBAS STUDIO</span>
       </a>
 
       <nav>
-        <a href="#coleccion">Colección</a>
-        <a href="#club-info">Envíos & Taller</a>
-        <a href="javascript:void(0)" onclick="openSubscribeModal()">Ruleta de Premios</a>
+        <a href="#recien-llegados">Recién Llegados</a>
+        <a href="#destacado">Favoritos</a>
+        <a href="#inspiracion">Inspiración de Atuendos</a>
+        <a href="#club">Club Abbas</a>
       </nav>
 
-      <div class="header-btns">
-        <button class="wheel-trigger-btn" onclick="openSubscribeModal()">◎ RULETA PREMIOS</button>
-        <button class="cart-btn" onclick="toggleCart()">CARRITO [<span id="cart-count">0</span>]</button>
+      <div class="header-actions">
+        <button class="btn-header-outline" onclick="openModal()">Ruleta Premios</button>
+        <button class="btn-cart-header" onclick="toggleCart()">Carrito (<span id="cart-count">0</span>)</button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Minimalista -->
+  <!-- 3. Hero Minimalista -->
   <section class="hero">
-    <div class="jp-side-rail">現代日本のワークウェア</div>
-
     <div class="hero-left">
-      <span class="red-label">CÁPSULA 2026 // EDICIÓN LIMITADA</span>
-      <h1>Sastrería denim de inspiración japonesa.</h1>
+      <span class="jp-vertical">現代日本のワークウェア</span>
+      <span class="eyebrow-black">CÁPSULA 2026 // CONTEMPORARY JAPANESE WORKWEAR</span>
+      <h1>Diseño de vestuario con estética japonesa.</h1>
       <p>
-        Siluetas escultóricas <em>Hakama</em>, cortes <em>Kimono</em> y construcción modular en denim de alto gramaje. Diseñado en Chile con estética minimalista y espíritu utilitario[cite: 1, 2].
+        Siluetas amplias <em>Hakama</em>, sastrería <em>Kimono</em> y denim estructural. Piezas modulares creadas para acompañarte y perdurar.
       </p>
-      <div class="hero-cta">
-        <a href="#coleccion" class="btn-black">Explorar Prendas</a>
-        <button class="btn-red-outline" onclick="openSubscribeModal()">Suscribirse y Girar Ruleta</button>
+      <div class="hero-btns">
+        <a href="#recien-llegados" class="btn-black">Ver Colección</a>
+        <button class="btn-white" onclick="openModal()">Suscribirse y Girar Ruleta</button>
       </div>
     </div>
 
     <div class="hero-right">
-      <div class="floating-showcase">
-        <span class="corner-stamp">PIEZA CLAVE // 01</span>
+      <div class="hero-showcase">
         <img src="chaqueta-kimono.png" alt="Chaqueta Kimono Denim ABBAS STUDIO">
-        <div class="showcase-meta">
+        <div class="hero-showcase-caption">
           <span>CHAQUETA KIMONO DENIM</span>
-          <strong>$119.990 CLP</strong>
+          <span>$119.990 CLP</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Cinta Roja en Movimiento -->
+  <!-- 4. Cartel Rojo en Movimiento (Marquee) -->
   <div class="red-marquee">
-    <div class="marquee-inner">
-      <span>■ ABBAS STUDIO CHILE</span>
-      <span>■ CONTEMPORARY JAPANESE WORKWEAR</span>
-      <span>■ STOCK LIMITADO</span>
-      <span>■ DESCUENTOS EN RULETA DE BIENVENIDA</span>
-      <span>■ DISEÑO MODULAR Y DURADERO</span>
-      <span>■ ABBAS STUDIO CHILE</span>
-      <span>■ CONTEMPORARY JAPANESE WORKWEAR</span>
-      <span>■ STOCK LIMITADO</span>
-      <span>■ DESCUENTOS EN RULETA DE BIENVENIDA</span>
-      <span>■ DISEÑO MODULAR Y DURADERO</span>
+    <div class="marquee-track">
+      <span>STOCK LIMITADO</span>
+      <span>•</span>
+      <span>DISEÑO NACIONAL</span>
+      <span>•</span>
+      <span>ENVÍOS A TODO CHILE</span>
+      <span>•</span>
+      <span>RETIROS GRATIS EN TALLER</span>
+      <span>•</span>
+      <span>STOCK LIMITADO</span>
+      <span>•</span>
+      <span>DISEÑO NACIONAL</span>
+      <span>•</span>
+      <span>ENVÍOS A TODO CHILE</span>
+      <span>•</span>
+      <span>RETIROS GRATIS EN TALLER</span>
+      <span>•</span>
     </div>
   </div>
 
-  <!-- Catálogo Principal -->
-  <main class="catalog-wrap" id="coleccion">
-    <div class="catalog-top">
+  <!-- 5. Recién Llegados -->
+  <section class="catalog-section" id="recien-llegados">
+    <div class="section-header">
       <div>
-        <small>新着コレクション // ARCHIVO DE PRENDAS</small>
+        <small>新着アイテム // ARCHIVO DE TEMPORADA</small>
         <h2>Recién Llegados</h2>
       </div>
-      <div class="filter-group">
-        <button class="filter-btn active" onclick="filterCatalog('all', this)">Todo (8)</button>
-        <button class="filter-btn" onclick="filterCatalog('Bottoms', this)">Bottoms (5)</button>
-        <button class="filter-btn" onclick="filterCatalog('Tops', this)">Tops & Chaquetas (3)</button>
+      <div class="filter-pills">
+        <button class="pill-btn active" onclick="filterProducts('all', this)">Ver Todo (8)</button>
+        <button class="pill-btn" onclick="filterProducts('Bottoms', this)">Bottoms</button>
+        <button class="pill-btn" onclick="filterProducts('Tops', this)">Tops & Chaquetas</button>
       </div>
     </div>
 
     <div class="products-grid" id="products-grid">
-      <!-- Se renderiza con JavaScript -->
+      <!-- Renderizado desde JavaScript -->
     </div>
-  </main>
+  </section>
 
-  <!-- Bloque Cartel Rojo + Preguntas Frecuentes -->
-  <section class="info-section" id="club-info">
-    <div class="red-poster-card">
-      <div>
-        <span class="stamp-top">福引 // RULETA DE BIENVENIDA</span>
-        <h3>¿Aún no giras la ruleta ABBAS STUDIO?</h3>
-        <p>
-          Ingresa tu correo en nuestro club minimalista y prueba tu suerte en la ruleta japonesa. Puedes ganar hasta un <strong>20% de descuento</strong>, <strong>envío gratis</strong> o un accesorio sorpresa en tu pedido.
-        </p>
+  <!-- 6. Producto Destacado con Guía de Tallas (Estilo Plasticinazul) -->
+  <section class="spotlight-section" id="destacado">
+    <div class="spotlight-grid">
+      <div class="spotlight-media">
+        <img src="pantalon-cierres.png" alt="Jean Modular Cierres Longitudinales">
       </div>
-      <button class="btn-red-outline" style="width:100%;" onclick="openSubscribeModal()">Abrir Ruleta Ahora →</button>
+      <div class="spotlight-details">
+        <span class="eyebrow-black">LOS MÁS VENDIDOS // EDICIÓN LIMITADA</span>
+        <h2>Jean Modular Cierres Longitudinales</h2>
+        <div class="price-line">
+          <span class="price-now">$114.990 CLP</span>
+          <span class="price-old">$129.990 CLP</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          Silueta ultra amplia en denim lavado ácido con pretina en pico y cierres metálicos frontales completos que permiten transformar la caída de la pierna.
+        </p>
+        <div class="measurements-box">
+          <strong>TALLA</strong><br>
+          • S: Cintura 36 Cm | Largo 104 Cm<br>
+          • M: Cintura 39 Cm | Largo 106 Cm<br>
+          • L: Cintura 42 Cm | Largo 108 Cm
+        </div>
+        <div class="buy-row" style="max-width: 340px;">
+          <div class="top-controls">
+            <select class="size-select" id="spotlight-size">
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+            </select>
+            <button class="btn-add-red" onclick="addSpotlight(false)">Agregar al carrito</button>
+          </div>
+          <button class="btn-buy-now-red" onclick="addSpotlight(true)">Comprar ahora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INSPIRACIÓN DE ATUENDOS (Con tus 3 videos: video1.mp4, video3.mp4 y video2.mp4) -->
+  <section class="inspiration-section" id="inspiracion">
+    <div class="inspiration-header">
+      <small>スタイリング // LOOKBOOK EN MOVIMIENTO</small>
+      <h2>Inspiración de atuendos</h2>
     </div>
 
-    <div class="faq-wrap">
-      <h3>Información & Políticas</h3>
+    <div class="videos-grid">
+      <div class="video-card">
+        <video src="video1.mp4" autoplay loop muted playsinline></video>
+        <div class="video-caption">
+          <span>LOOK 01 // KIMONO DENIM</span>
+          <span>ABBAS STUDIO</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <video src="video3.mp4" autoplay loop muted playsinline></video>
+        <div class="video-caption">
+          <span>LOOK 02 // HAKAMA SILHOUETTE</span>
+          <span>ABBAS STUDIO</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <video src="video2.mp4" autoplay loop muted playsinline></video>
+        <div class="video-caption">
+          <span>LOOK 03 // MODULAR WORKWEAR</span>
+          <span>ABBAS STUDIO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Únete al Club + Preguntas Frecuentes -->
+  <section class="club-faq-wrap" id="club">
+    <div class="club-box">
+      <span class="sparkle">✦ ESTE ES TU LUGAR ✦</span>
+      <h3>Únete al club</h3>
+      <p>
+        Suscríbete, gira nuestra ruleta y obtén un premio exclusivo en tu primera compra. Sé la primera persona en enterarte de lanzamientos y colecciones cápsula.
+      </p>
+      <form class="club-form" onsubmit="openModalWithEmail(event)">
+        <input type="text" placeholder="Tu nombre" required>
+        <input type="email" id="club-email-input" placeholder="Deja tu correo" required>
+        <button type="submit">Quiero unirme</button>
+      </form>
+    </div>
+
+    <div class="faq-box">
+      <h3>Preguntas frecuentes</h3>
       <details open>
-        <summary>Envíos a todo Chile 📦</summary>
-        <p>Despachamos a todo el país vía Bluexpress en 2 a 4 días hábiles. Envío gratuito en compras sobre $100.000 CLP o ganando el cupón en nuestra ruleta.</p>
+        <summary>Información envíos</summary>
+        <p>Realizamos envíos a todo Chile vía Bluexpress o Paket. El tiempo de despacho es de 2 a 4 días hábiles. Envío gratis en pedidos sobre $100.000 CLP.</p>
       </details>
       <details>
-        <summary>Cambios y Devoluciones 🔄</summary>
-        <p>Tienes 30 días desde tu compra para cambios de talla o modelo con tu boleta digital.</p>
+        <summary>Cambios y devoluciones</summary>
+        <p>Tienes 30 días desde tu compra para realizar cambios de talla o modelo presentando tu boleta digital.</p>
       </details>
       <details>
-        <summary>Cuidado del Denim & Costuras Sashiko 🧵</summary>
-        <p>Lavar por el revés con agua fría y secar a la sombra para mantener la intensidad del teñido y los detalles constructivos.</p>
+        <summary>Seguimiento pedido</summary>
+        <p>Al despachar tu compra recibirás un correo con el número de seguimiento para rastrear tu paquete en tiempo real.</p>
+      </details>
+      <details>
+        <summary>Cuidados en las prendas</summary>
+        <p>Recomendamos lavar por el revés en ciclo suave con agua fría y secar a la sombra para conservar los lavados y costuras.</p>
       </details>
     </div>
   </section>
 
-  <!-- POP-UP SUSCRIPCIÓN + RULETA INTERACTIVA -->
-  <div class="modal-backdrop" id="subscribe-modal">
-    <div class="popup-container">
-      <button class="close-modal" onclick="closeSubscribeModal()" aria-label="Cerrar">&times;</button>
-      
-      <!-- Paso 1: Suscripción -->
-      <div id="step-subscribe">
-        <span class="popup-red-tag">CLUB ABBAS STUDIO // 会員特典</span>
-        <h3>Suscríbete, ingresa tu correo y obtén un premio</h3>
+  <!-- 9. POP-UP SUSCRIPCIÓN + RULETA EN BLANCO Y NEGRO -->
+  <div class="modal-overlay" id="subscribe-modal">
+    <div class="popup-card">
+      <button class="close-popup" onclick="closeModal()" aria-label="Cerrar">&times;</button>
+
+      <!-- Paso 1: Formulario -->
+      <div id="modal-step-1">
+        <span class="eyebrow-black">✦ CLUB ABBAS STUDIO ✦</span>
+        <h3>Suscríbete, ingresa tu correo y obtén un descuento</h3>
         <p>
-          Registra tu correo electrónico para desbloquear la <strong>Ruleta Japonesa</strong> y ganar descuentos exclusivos o envío gratis al instante.
+          Ingresa tu correo electrónico para girar la ruleta y ganar descuentos o envío gratis en tu compra.
         </p>
-        <form class="sub-form" onsubmit="unlockWheel(event)">
-          <input type="email" id="subscriber-email" placeholder="tu.correo@ejemplo.cl" required>
-          <button type="submit">Desbloquear Ruleta →</button>
+        <form class="popup-form" onsubmit="goToWheel(event)">
+          <input type="email" id="popup-email" placeholder="Ingresa tu correo electrónico" required>
+          <button type="submit">Girar Ruleta</button>
         </form>
       </div>
 
-      <!-- Paso 2: Ruleta Giratoria -->
-      <div class="wheel-stage" id="step-wheel">
-        <span class="popup-red-tag">福引 // GIRA Y GANA</span>
-        <h3>¡Gira la ruleta de ABBAS STUDIO!</h3>
-        <div class="wheel-wrapper">
-          <div class="wheel-pointer"></div>
-          <canvas id="prize-wheel" width="300" height="300"></canvas>
+      <!-- Paso 2: Ruleta -->
+      <div class="wheel-stage" id="modal-step-2">
+        <span class="eyebrow-black">福引 // RULETA DE PREMIOS</span>
+        <h3>¡Gira y descubre tu premio!</h3>
+        <div class="wheel-wrap">
+          <div class="wheel-arrow"></div>
+          <canvas id="wheel-canvas" width="280" height="280"></canvas>
         </div>
-        <button class="spin-btn" id="spin-btn" onclick="spinWheel()">Girar Ruleta</button>
-        
-        <div class="prize-announcement" id="prize-result">
-          <!-- Resultado dinámico -->
-        </div>
+        <button class="spin-trigger" id="spin-btn" onclick="spinNow()">Girar ahora</button>
+        <div class="prize-box" id="prize-box"></div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Vista Rápida de Prenda -->
-  <div class="modal-backdrop" id="qv-modal">
-    <div class="qv-box">
-      <button class="close-modal" onclick="closeQuickView()">&times;</button>
-      <div style="display:flex;align-items:center;justify-content:center;border:1px solid #eee;padding:1rem;">
-        <img id="qv-img" src="" alt="">
-      </div>
-      <div style="display:flex;flex-direction:column;justify-content:center;">
-        <span class="red-label" id="qv-jp"></span>
-        <h3 id="qv-title" style="font-family:'Shippori Mincho',serif;font-size:1.6rem;margin-bottom:0.5rem;"></h3>
-        <p id="qv-price" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:1.15rem;margin-bottom:1rem;"></p>
-        <p id="qv-desc" style="font-size:0.9rem;color:#555;margin-bottom:1.5rem;"></p>
-        <div class="action-bar">
-          <select class="size-select" id="qv-size">
-            <option value="S">Talla S</option>
-            <option value="M" selected>Talla M</option>
-            <option value="L">Talla L</option>
-          </select>
-          <button class="add-cart-btn" id="qv-add-btn">Agregar al carrito</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Drawer Carrito -->
+  <!-- 10. Drawer Carrito -->
   <div class="cart-overlay" id="cart-overlay">
     <div class="cart-drawer">
       <div>
-        <div class="cart-header">
-          <h3>Carrito // 買い物袋</h3>
+        <div class="cart-head">
+          <h3>Tu Carrito</h3>
           <button onclick="toggleCart()" style="background:none;border:none;font-size:1.6rem;cursor:pointer;">&times;</button>
         </div>
         <div class="cart-list" id="cart-list"></div>
       </div>
 
       <div>
-        <div class="active-reward-pill" id="active-reward-pill"></div>
-        <div class="cart-summary">
+        <div class="reward-tag" id="reward-tag"></div>
+        <div class="cart-footer">
           <div>
             <span>Subtotal</span>
-            <span>$<span id="cart-subtotal">0</span> CLP</span>
+            <span>$<span id="subtotal-val">0</span> CLP</span>
           </div>
-          <div id="cart-discount-row" style="display:none;color:var(--hanko-red);font-weight:600;">
-            <span id="cart-discount-label">Premio Ruleta</span>
-            <span>-$<span id="cart-discount">0</span> CLP</span>
+          <div id="discount-row" style="display:none;font-weight:700;">
+            <span id="discount-label">Descuento</span>
+            <span>-$<span id="discount-val">0</span> CLP</span>
           </div>
-          <div style="font-size:1.05rem;font-weight:700;margin-top:0.5rem;border-top:1px solid #ddd;padding-top:0.5rem;">
-            <span>Total</span>
-            <span>$<span id="cart-total">0</span> CLP</span>
+          <div style="font-weight:800;font-size:1rem;margin-top:0.5rem;border-top:1px solid #eee;padding-top:0.5rem;">
+            <span>Total estimado</span>
+            <span>$<span id="total-val">0</span> CLP</span>
           </div>
         </div>
-        <button class="checkout-btn" onclick="completeCheckout()">Finalizar Compra</button>
+        <button class="btn-checkout-red" onclick="checkoutNow()">Comprar ahora</button>
       </div>
     </div>
   </div>
 
-  <!-- Notificación flotante -->
-  <div class="toast" id="toast-msg">Prenda añadida al carrito</div>
+  <!-- Notificación -->
+  <div class="toast" id="toast">Agregado al carrito</div>
 
   <!-- Footer -->
   <footer>
-    <div><strong>ABBAS STUDIO</strong> — 現代日本のワークウェア</div>
-    <div>DISEÑO DE VESTUARIO • CHILE 2026</div>
+    <div><strong>ABBAS STUDIO</strong> — Todos los derechos reservados © 2026</div>
+    <div>Diseño de Vestuario • Santiago, Chile</div>
   </footer>
 
   <script>
-    // 1. TUS 8 IMÁGENES EXACTAS
-    const catalog = [
+    // Catálogo conservando los mismos 8 nombres de archivo exactos
+    const products = [
       {
         id: 1,
-        jp: "壱 // PIEZA 01",
+        jp: "壱 // JUST IN",
         name: "Chaqueta Kimono Denim Índigo",
         category: "Tops",
-        badge: "Nuevo",
-        desc: "Corte cropped estructurado con mangas amplias de inspiración kimono y pespuntes contraste[cite: 30].",
+        tag: "Just In",
+        desc: "Corte cropped estructurado con mangas amplias de inspiración kimono y pespuntes contraste.",
         price: 119990,
         oldPrice: null,
         image: "chaqueta-kimono.png"
       },
       {
         id: 2,
-        jp: "弐 // PIEZA 02",
+        jp: "弐 // JUST IN",
         name: "Pantalón Hakama Sobrefalda Carbón",
         category: "Bottoms",
-        badge: "Destacado",
-        desc: "Denim negro lavado con panel asimétrico envolvente en cintura tipo hakama y basta desgastada[cite: 23].",
+        tag: "Just In",
+        desc: "Denim negro lavado con panel asimétrico envolvente en cintura tipo hakama y basta desgastada.",
         price: 109990,
         oldPrice: null,
         image: "pantalon-peplum.png"
       },
       {
         id: 3,
-        jp: "参 // PIEZA 03",
+        jp: "参 // FAVORITO",
         name: "Jean Modular Cierres Longitudinales",
         category: "Bottoms",
-        badge: "-12% OFF",
-        desc: "Silueta ultra amplia en lavado ácido claro con pretina en pico y cierres frontales completos[cite: 27].",
+        tag: "Oferta",
+        desc: "Silueta ultra amplia en lavado ácido claro con pretina en pico y cierres frontales completos.",
         price: 114990,
         oldPrice: 129990,
         image: "pantalon-cierres.png"
       },
       {
         id: 4,
-        jp: "四 // PIEZA 04",
+        jp: "四 // JUST IN",
         name: "Pantalón Plisado Basta Ancha Índigo",
         category: "Bottoms",
-        badge: "Nuevo",
-        desc: "Pinzas frontales profundas, doble botón en pretina y botamanga doblada en contraste claro[cite: 24].",
+        tag: "Just In",
+        desc: "Pinzas frontales profundas, doble botón en pretina y botamanga doblada en contraste claro.",
         price: 94990,
         oldPrice: null,
         image: "pantalon-hakama.png"
       },
       {
         id: 5,
-        jp: "伍 // PIEZA 05",
+        jp: "伍 // JUST IN",
         name: "Pantalón Arquitectónico Pliegues Sumi",
         category: "Bottoms",
-        badge: "Nuevo",
-        desc: "Denim negro carbón de caída fluida con pliegues laterales abotonados desde la cintura[cite: 25].",
+        tag: "Just In",
+        desc: "Denim negro carbón de caída fluida con pliegues laterales abotonados desde la cintura.",
         price: 98990,
         oldPrice: null,
         image: "pantalon-pliegues.png"
       },
       {
         id: 6,
-        jp: "六 // PIEZA 06",
+        jp: "六 // SALE OFF",
         name: "Jean Campana Remaches & Pretina Doble",
         category: "Bottoms",
-        badge: "-15% OFF",
-        desc: "Corte flare con pretina doblada en denim claro y líneas de remaches metálicos laterales[cite: 26].",
+        tag: "Oferta",
+        desc: "Corte flare con pretina doblada en denim claro y líneas de remaches metálicos laterales.",
         price: 84990,
         oldPrice: 99990,
         image: "jean-campana.png"
       },
       {
         id: 7,
-        jp: "七 // PIEZA 07",
+        jp: "七 // JUST IN",
         name: "Top Cuello Mao & Cintas Utilitarias",
         category: "Tops",
-        badge: "Nuevo",
-        desc: "Top estructurado en denim gris lavado con cierre posterior completo y cintas laterales colgantes[cite: 28].",
+        tag: "Just In",
+        desc: "Top estructurado en denim gris lavado con cierre posterior completo y cintas laterales colgantes.",
         price: 69990,
         oldPrice: null,
         image: "top-cuello-alto.png"
       },
       {
         id: 8,
-        jp: "八 // PIEZA 08",
+        jp: "八 // JUST IN",
         name: "Top Drapeado Cierre Asimétrico",
         category: "Tops",
-        badge: "Nuevo",
-        desc: "Diseño entallado en denim celeste lavado con cuello drapeado envolvente y cierre diagonal[cite: 29].",
+        tag: "Just In",
+        desc: "Diseño entallado en denim celeste lavado con cuello drapeado envolvente y cierre diagonal.",
         price: 74990,
         oldPrice: null,
         image: "top-drapeado.png"
@@ -1314,85 +1356,76 @@
     ];
 
     let cart = [];
-    let wonReward = null; // { label, type, value, code }
+    let activePrize = null;
 
-    // 2. RENDERIZAR PRODUCTOS
     function renderCatalog(filter = 'all') {
       const grid = document.getElementById('products-grid');
       grid.innerHTML = '';
-      const list = filter === 'all' ? catalog : catalog.filter(i => i.category === filter);
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
 
-      list.forEach(item => {
+      filtered.forEach(item => {
         grid.innerHTML += `
           <article class="product-card">
-            <div class="card-img-box" onclick="openQuickView(${item.id})">
-              <span class="red-poster-badge">${item.badge}</span>
+            <div class="img-box">
+              <span class="tag-black">${item.tag}</span>
               <img src="${item.image}" alt="${item.name}">
-              <span class="quick-view-hint">VISTA RÁPIDA +</span>
             </div>
-            <div class="card-content">
-              <span class="jp-num">${item.jp}</span>
+            <div class="card-body">
+              <span class="jp-code">${item.jp}</span>
               <h3>${item.name}</h3>
               <p>${item.desc}</p>
-              <div class="price-block">
+              <div class="price-line">
                 <span class="price-now">$${item.price.toLocaleString('es-CL')} CLP</span>
-                ${item.oldPrice ? `<span class="price-before">$${item.oldPrice.toLocaleString('es-CL')}</span>` : ''}
+                ${item.oldPrice ? `<span class="price-old">$${item.oldPrice.toLocaleString('es-CL')}</span>` : ''}
               </div>
-              <div class="action-bar">
-                <select class="size-select" id="size-${item.id}">
-                  <option value="S">S</option>
-                  <option value="M" selected>M</option>
-                  <option value="L">L</option>
-                </select>
-                <button class="add-cart-btn" onclick="addToCart(${item.id})">Añadir</button>
+              <div class="buy-row">
+                <div class="top-controls">
+                  <select class="size-select" id="size-${item.id}">
+                    <option value="S">S</option>
+                    <option value="M" selected>M</option>
+                    <option value="L">L</option>
+                  </select>
+                  <button class="btn-add-red" onclick="addProduct(${item.id}, false)">Agregar al carrito</button>
+                </div>
+                <button class="btn-buy-now-red" onclick="addProduct(${item.id}, true)">Comprar ahora</button>
               </div>
             </div>
           </article>
         `;
       });
-      bindCursorHover();
     }
 
-    function filterCatalog(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    function filterProducts(cat, btn) {
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderCatalog(cat);
     }
 
-    // 3. VISTA RÁPIDA
-    function openQuickView(id) {
-      const item = catalog.find(p => p.id === id);
-      document.getElementById('qv-img').src = item.image;
-      document.getElementById('qv-jp').innerText = item.jp;
-      document.getElementById('qv-title').innerText = item.name;
-      document.getElementById('qv-price').innerText = `$${item.price.toLocaleString('es-CL')} CLP`;
-      document.getElementById('qv-desc').innerText = item.desc;
-      document.getElementById('qv-add-btn').onclick = () => {
-        const size = document.getElementById('qv-size').value;
-        addItemDirect(item, size);
-        closeQuickView();
-      };
-      document.getElementById('qv-modal').style.display = 'flex';
-    }
-
-    function closeQuickView() {
-      document.getElementById('qv-modal').style.display = 'none';
-    }
-
-    // 4. CARRITO Y PREMIOS
-    function addToCart(id) {
-      const item = catalog.find(p => p.id === id);
+    function addProduct(id, openCartImmediately) {
+      const item = products.find(p => p.id === id);
       const size = document.getElementById(`size-${id}`).value;
-      addItemDirect(item, size);
-    }
-
-    function addItemDirect(item, size) {
       cart.push({ ...item, size });
       updateCart();
-      showToast(`✓ ${item.name} (Talla ${size}) añadido`);
+      if (openCartImmediately) {
+        toggleCart(true);
+      } else {
+        showToast(`✓ ${item.name} (${size}) agregado al carrito`);
+      }
     }
 
-    function removeFromCart(idx) {
+    function addSpotlight(openCartImmediately) {
+      const item = products.find(p => p.id === 3);
+      const size = document.getElementById('spotlight-size').value;
+      cart.push({ ...item, size });
+      updateCart();
+      if (openCartImmediately) {
+        toggleCart(true);
+      } else {
+        showToast(`✓ ${item.name} (${size}) agregado al carrito`);
+      }
+    }
+
+    function removeItem(idx) {
       cart.splice(idx, 1);
       updateCart();
     }
@@ -1404,7 +1437,7 @@
       let subtotal = 0;
 
       if (cart.length === 0) {
-        list.innerHTML = '<p style="color:#666;font-size:0.88rem;margin-top:2rem;">Tu carrito está vacío.</p>';
+        list.innerHTML = '<p style="color:#666;font-size:0.86rem;margin-top:2rem;">Tu carrito está vacío.</p>';
       } else {
         cart.forEach((item, idx) => {
           subtotal += item.price;
@@ -1412,182 +1445,164 @@
             <div class="cart-item">
               <img src="${item.image}" alt="${item.name}">
               <div style="flex:1;">
-                <h4 style="font-size:0.86rem;">${item.name}</h4>
-                <span style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:#555;">
-                  Talla ${item.size} • $${item.price.toLocaleString('es-CL')}
-                </span>
+                <h4 style="font-size:0.84rem;">${item.name}</h4>
+                <span style="font-size:0.75rem;color:#666;">Talla ${item.size} • $${item.price.toLocaleString('es-CL')} CLP</span>
               </div>
-              <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:var(--hanko-red);cursor:pointer;font-size:0.75rem;">Quitar</button>
+              <button onclick="removeItem(${idx})" style="background:none;border:none;color:#000;text-decoration:underline;cursor:pointer;font-size:0.74rem;">Quitar</button>
             </div>
           `;
         });
       }
 
       let discount = 0;
-      const rewardPill = document.getElementById('active-reward-pill');
-      const discountRow = document.getElementById('cart-discount-row');
+      const rewardTag = document.getElementById('reward-tag');
+      const discountRow = document.getElementById('discount-row');
 
-      if (wonReward) {
-        rewardPill.style.display = 'block';
-        rewardPill.innerText = `🎁 PREMIO ACTIVO: ${wonReward.label} (${wonReward.code})`;
-        if (wonReward.type === 'percent') {
-          discount = Math.round(subtotal * (wonReward.value / 100));
+      if (activePrize) {
+        rewardTag.style.display = 'block';
+        rewardTag.innerText = `PREMIO ACTIVO: ${activePrize.label} (${activePrize.code})`;
+        if (activePrize.type === 'percent') {
+          discount = Math.round(subtotal * (activePrize.value / 100));
           discountRow.style.display = 'flex';
-          document.getElementById('cart-discount-label').innerText = `Descuento (${wonReward.value}%)`;
+          document.getElementById('discount-label').innerText = `Descuento (${activePrize.value}%)`;
         } else {
           discountRow.style.display = 'none';
         }
       }
 
-      document.getElementById('cart-subtotal').innerText = subtotal.toLocaleString('es-CL');
-      document.getElementById('cart-discount').innerText = discount.toLocaleString('es-CL');
-      document.getElementById('cart-total').innerText = (subtotal - discount).toLocaleString('es-CL');
+      document.getElementById('subtotal-val').innerText = subtotal.toLocaleString('es-CL');
+      document.getElementById('discount-val').innerText = discount.toLocaleString('es-CL');
+      document.getElementById('total-val').innerText = (subtotal - discount).toLocaleString('es-CL');
     }
 
-    function toggleCart() {
+    function toggleCart(forceOpen = null) {
       const overlay = document.getElementById('cart-overlay');
-      overlay.style.display = overlay.style.display === 'flex' ? 'none' : 'flex';
+      overlay.style.display = forceOpen === true ? 'flex' : (overlay.style.display === 'flex' ? 'none' : 'flex');
       updateCart();
     }
 
-    function completeCheckout() {
+    function checkoutNow() {
       if (cart.length === 0) {
-        alert('Agrega al menos una prenda antes de finalizar.');
+        alert('Agrega al menos una prenda a tu carrito.');
         return;
       }
-      alert('¡ありがとう! Gracias por tu compra en ABBAS STUDIO. Tu pedido está confirmado.');
+      alert('¡Gracias por tu compra en ABBAS STUDIO! Tu pedido ha sido procesado con éxito.');
       cart = [];
       updateCart();
-      toggleCart();
+      toggleCart(false);
     }
 
     function showToast(msg) {
-      const toast = document.getElementById('toast-msg');
-      toast.innerText = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2600);
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    // 5. RULETA INTERACTIVA (FUKUBIKI)
-    const wheelSegments = [
-      { label: "10% OFF", type: "percent", value: 10, code: "ABBAS10", bg: "#ffffff", text: "#0d0d0d" },
-      { label: "ENVÍO GRATIS", type: "shipping", value: 0, code: "ENVIOFREE", bg: "#d92323", text: "#ffffff" },
-      { label: "15% OFF", type: "percent", value: 15, code: "ABBAS15", bg: "#0d0d0d", text: "#ffffff" },
-      { label: "REGALO SORPRESA", type: "gift", value: 0, code: "SASHIKOGIFT", bg: "#ffffff", text: "#d92323" },
-      { label: "20% OFF", type: "percent", value: 20, code: "ABBAS20", bg: "#d92323", text: "#ffffff" },
-      { label: "10% OFF", type: "percent", value: 10, code: "ABBAS10", bg: "#0d0d0d", text: "#ffffff" }
+    // Ruleta minimalista en Blanco y Negro
+    const prizes = [
+      { label: "10% OFF", type: "percent", value: 10, code: "ABBAS10", bg: "#ffffff", text: "#000000" },
+      { label: "ENVÍO GRATIS", type: "shipping", value: 0, code: "ENVIOFREE", bg: "#000000", text: "#ffffff" },
+      { label: "15% OFF", type: "percent", value: 15, code: "ABBAS15", bg: "#ffffff", text: "#000000" },
+      { label: "REGALO SORPRESA", type: "gift", value: 0, code: "ABBASGIFT", bg: "#000000", text: "#ffffff" },
+      { label: "20% OFF", type: "percent", value: 20, code: "ABBAS20", bg: "#ffffff", text: "#000000" },
+      { label: "5% OFF", type: "percent", value: 5, code: "ABBAS5", bg: "#000000", text: "#ffffff" }
     ];
 
-    let currentRotation = 0;
-    let hasSpun = false;
+    let spun = false;
 
     function drawWheel() {
-      const canvas = document.getElementById('prize-wheel');
+      const canvas = document.getElementById('wheel-canvas');
       const ctx = canvas.getContext('2d');
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
       const radius = cx;
-      const arc = (2 * Math.PI) / wheelSegments.length;
+      const arc = (2 * Math.PI) / prizes.length;
 
-      wheelSegments.forEach((seg, i) => {
+      prizes.forEach((seg, i) => {
         const angle = i * arc;
         ctx.beginPath();
         ctx.fillStyle = seg.bg;
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, radius, angle, angle + arc);
         ctx.fill();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = "#0d0d0d";
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#000000";
         ctx.stroke();
 
-        // Texto del segmento
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(angle + arc / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = seg.text;
-        ctx.font = "bold 11px 'IBM Plex Mono', monospace";
-        ctx.fillText(seg.label, radius - 16, 4);
+        ctx.font = "bold 10px 'Space Mono', monospace";
+        ctx.fillText(seg.label, radius - 14, 4);
         ctx.restore();
       });
 
-      // Centro rojo estilo sello Hanko
       ctx.beginPath();
-      ctx.arc(cx, cy, 22, 0, 2 * Math.PI);
-      ctx.fillStyle = "#d92323";
+      ctx.arc(cx, cy, 18, 0, 2 * Math.PI);
+      ctx.fillStyle = "#000000";
       ctx.fill();
       ctx.lineWidth = 2;
       ctx.strokeStyle = "#ffffff";
       ctx.stroke();
     }
 
-    function openSubscribeModal() {
+    function openModal() {
       document.getElementById('subscribe-modal').style.display = 'flex';
       drawWheel();
     }
 
-    function closeSubscribeModal() {
+    function closeModal() {
       document.getElementById('subscribe-modal').style.display = 'none';
     }
 
-    function unlockWheel(e) {
+    function openModalWithEmail(e) {
       e.preventDefault();
-      document.getElementById('step-subscribe').style.display = 'none';
-      document.getElementById('step-wheel').style.display = 'flex';
+      document.getElementById('modal-step-1').style.display = 'none';
+      document.getElementById('modal-step-2').style.display = 'flex';
+      openModal();
+    }
+
+    function goToWheel(e) {
+      e.preventDefault();
+      document.getElementById('modal-step-1').style.display = 'none';
+      document.getElementById('modal-step-2').style.display = 'flex';
       drawWheel();
     }
 
-    function spinWheel() {
-      if (hasSpun) return;
-      hasSpun = true;
-      const spinBtn = document.getElementById('spin-btn');
-      spinBtn.disabled = true;
-      spinBtn.style.opacity = '0.5';
+    function spinNow() {
+      if (spun) return;
+      spun = true;
+      const btn = document.getElementById('spin-btn');
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
 
-      const winIndex = Math.floor(Math.random() * wheelSegments.length);
-      const segDegrees = 360 / wheelSegments.length;
-      // Calcular ángulo para que el puntero superior (270deg) caiga en el centro del segmento ganador
-      const targetAngle = 360 * 5 + (270 - (winIndex * segDegrees + segDegrees / 2));
-      currentRotation = targetAngle;
+      const winIndex = Math.floor(Math.random() * prizes.length);
+      const segDeg = 360 / prizes.length;
+      const targetAngle = 360 * 5 + (270 - (winIndex * segDeg + segDeg / 2));
 
-      const canvas = document.getElementById('prize-wheel');
-      canvas.style.transform = `rotate(${currentRotation}deg)`;
+      const canvas = document.getElementById('wheel-canvas');
+      canvas.style.transform = `rotate(${targetAngle}deg)`;
 
       setTimeout(() => {
-        wonReward = wheelSegments[winIndex];
-        const resBox = document.getElementById('prize-result');
-        resBox.style.display = 'block';
-        resBox.innerHTML = `
-          ¡FELICIDADES! GANASTE:<br>
-          <strong style="font-size:1.1rem;color:var(--hanko-red);">${wonReward.label}</strong><br>
-          CÓDIGO: <strong>${wonReward.code}</strong><br>
-          <span style="font-size:0.72rem;color:#444;">(Ya lo aplicamos automáticamente a tu carrito)</span>
+        activePrize = prizes[winIndex];
+        const box = document.getElementById('prize-box');
+        box.style.display = 'block';
+        box.innerHTML = `
+          ¡GANASTE: <strong>${activePrize.label}</strong>!<br>
+          CÓDIGO: <strong>${activePrize.code}</strong><br>
+          <span>(Aplicado automáticamente en tu carrito)</span>
         `;
         updateCart();
-        showToast(`🎁 Premio ganado: ${wonReward.label}`);
       }, 4300);
     }
 
-    // 6. CURSOR INTERACTIVO
-    function bindCursorHover() {
-      const cursor = document.getElementById('cursor');
-      document.querySelectorAll('a, button, select, .card-img-box, summary').forEach(el => {
-        el.addEventListener('mouseenter', () => cursor.classList.add('active'));
-        el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
-      });
-    }
-
-    document.addEventListener('mousemove', (e) => {
-      const cursor = document.getElementById('cursor');
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-    });
-
-    // Inicializar
     window.addEventListener('load', () => {
       renderCatalog();
       setTimeout(() => {
-        openSubscribeModal();
+        openModal();
       }, 1800);
     });
   </script>
