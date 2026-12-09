@@ -38,6 +38,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    .zoomable-img {
+      cursor: zoom-in;
+    }
+
     /* 1. Barra superior minimalista */
     .top-bar {
       background-color: var(--ink-black);
@@ -75,11 +79,12 @@
       font-size: 1.25rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
+      cursor: pointer;
     }
 
     nav {
       display: flex;
-      gap: 2.2rem;
+      gap: 2rem;
       align-items: center;
     }
 
@@ -91,6 +96,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       transition: opacity 0.2s;
+      cursor: pointer;
     }
 
     nav a:hover {
@@ -181,6 +187,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       transition: opacity 0.2s;
+      cursor: pointer;
     }
 
     .btn-black:hover {
@@ -198,6 +205,7 @@
       max-width: 400px;
       width: 100%;
       text-align: center;
+      cursor: pointer;
     }
 
     .hero-showcase img {
@@ -249,7 +257,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* 5. INSPIRACIÓN DE ATUENDOS (Más arriba, videos horizontales 16:9) */
+    /* 5. VISUALIZACIÓN DE PRENDAS (Videos horizontales 16:9) */
     .inspiration-section {
       max-width: 1360px;
       margin: 0 auto;
@@ -314,7 +322,7 @@
       text-transform: uppercase;
     }
 
-    /* 6. Recién Llegados */
+    /* 6. Catálogo Completo (Prendas + Accesorios) */
     .catalog-section {
       max-width: 1360px;
       margin: 0 auto;
@@ -349,6 +357,7 @@
     .filter-pills {
       display: flex;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .pill-btn {
@@ -388,7 +397,7 @@
 
     .img-box {
       position: relative;
-      height: 300px;
+      height: 295px;
       background: #ffffff;
       padding: 1.2rem;
       display: flex;
@@ -396,6 +405,7 @@
       justify-content: center;
       border-bottom: 1px solid var(--border-hairline);
       overflow: hidden;
+      cursor: pointer;
     }
 
     .img-box img {
@@ -407,6 +417,26 @@
 
     .product-card:hover .img-box img {
       transform: scale(1.04);
+    }
+
+    .detail-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: #ffffff;
+      color: var(--ink-black);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.22rem 0.52rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .img-box:hover .detail-badge {
+      opacity: 1;
     }
 
     .tag-black {
@@ -429,11 +459,24 @@
       flex: 1;
     }
 
+    .card-cat-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
     .card-body h3 {
       font-size: 0.94rem;
       font-weight: 700;
       text-transform: uppercase;
       margin-bottom: 0.35rem;
+      cursor: pointer;
+    }
+
+    .card-body h3:hover {
+      text-decoration: underline;
     }
 
     .card-body p {
@@ -452,7 +495,7 @@
 
     .price-now {
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
     }
 
     .price-old {
@@ -519,7 +562,162 @@
       color: #ffffff;
     }
 
-    /* 7. LOOKBOOK EDITORIAL (foto1.jpeg, foto2.jpeg, foto3.jpeg) */
+    /* 7. PÁGINA INDIVIDUAL DE PRENDA / ACCESORIO (Vista Dedicada) */
+    #product-detail-view {
+      display: none;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 3rem 3rem 5rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .pdp-breadcrumb {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .btn-back-store {
+      background: #ffffff;
+      color: var(--ink-black);
+      border: 1px solid var(--ink-black);
+      padding: 0.45rem 1rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-back-store:hover {
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .pdp-media {
+      border: 1px solid var(--border-hairline);
+      padding: 2.5rem;
+      background: #ffffff;
+      text-align: center;
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    .pdp-media img {
+      max-width: 100%;
+      max-height: 490px;
+      object-fit: contain;
+    }
+
+    .pdp-info h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin: 0.4rem 0 0.8rem;
+    }
+
+    .pdp-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+    }
+
+    .pdp-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      line-height: 1.65;
+    }
+
+    .pdp-specs-list {
+      list-style: none;
+      margin-bottom: 1.8rem;
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1rem;
+    }
+
+    .pdp-specs-list li {
+      margin-bottom: 0.4rem;
+      color: var(--ink-black);
+    }
+
+    /* Tabla de tallas individual de cada prenda */
+    .size-table-wrap {
+      margin: 1.8rem 0;
+    }
+
+    .size-table-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .size-chart-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      text-align: left;
+    }
+
+    .size-chart-table th,
+    .size-chart-table td {
+      border: 1px solid var(--border-hairline);
+      padding: 0.6rem 0.8rem;
+    }
+
+    .size-chart-table th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .pdp-size-buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .pdp-size-pill {
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      color: var(--ink-black);
+      padding: 0.6rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pdp-size-pill.active {
+      border-color: var(--ink-black);
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    /* 8. LOOKBOOK EDITORIAL (foto1.jpeg, foto2.jpeg, foto3.jpeg) */
     .lookbook-section {
       max-width: 1360px;
       margin: 0 auto;
@@ -563,9 +761,11 @@
     }
 
     .lookbook-img-wrap {
+      position: relative;
       aspect-ratio: 3 / 4;
       overflow: hidden;
       background: var(--surface-subtle);
+      cursor: zoom-in;
     }
 
     .lookbook-img-wrap img {
@@ -589,48 +789,6 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-    }
-
-    /* 8. Producto Destacado con Guía de Tallas */
-    .spotlight-section {
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 5rem 3rem;
-    }
-
-    .spotlight-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .spotlight-media {
-      padding: 2rem;
-      text-align: center;
-    }
-
-    .spotlight-media img {
-      max-width: 100%;
-      max-height: 410px;
-      object-fit: contain;
-    }
-
-    .spotlight-details h2 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin: 0.35rem 0 0.7rem;
-    }
-
-    .measurements-box {
-      background: var(--surface-subtle);
-      border-left: 2px solid var(--ink-black);
-      padding: 0.9rem 1.2rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      margin: 1.2rem 0 1.6rem;
     }
 
     /* 9. Únete al Club + Preguntas Frecuentes */
@@ -740,7 +898,82 @@
       color: var(--text-muted);
     }
 
-    /* 10. POP-UP SUSCRIPCIÓN + RULETA */
+    /* 10. LIGHTBOX / VISOR DE IMAGEN AMPLIADA */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.97);
+      z-index: 500;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 2rem;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.5rem;
+      right: 2rem;
+      background: none;
+      border: 1px solid var(--ink-black);
+      width: 40px;
+      height: 40px;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--ink-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      z-index: 510;
+    }
+
+    .lightbox-close:hover {
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    .lightbox-img-container {
+      max-width: 90vw;
+      max-height: 80vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-container img {
+      max-width: 88vw;
+      max-height: 78vh;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+      cursor: zoom-in;
+    }
+
+    .lightbox-img-container img.zoomed {
+      transform: scale(1.75);
+      cursor: zoom-out;
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      text-align: center;
+    }
+
+    .lightbox-hint {
+      margin-top: 0.3rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* 11. POP-UP SUSCRIPCIÓN + RULETA */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -867,7 +1100,7 @@
       font-size: 0.78rem;
     }
 
-    /* 11. Drawer Carrito */
+    /* 12. Drawer Carrito */
     .cart-overlay {
       display: none;
       position: fixed;
@@ -991,10 +1224,10 @@
     @media (max-width: 900px) {
       header { padding: 1rem 1.2rem; }
       nav { display: none; }
-      .hero, .spotlight-grid, .club-faq-wrap { grid-template-columns: 1fr; }
+      .hero, .pdp-grid, .club-faq-wrap { grid-template-columns: 1fr; }
       .hero-left { padding: 3rem 1.5rem; border-right: none; }
       .videos-grid, .lookbook-grid { grid-template-columns: 1fr; }
-      .catalog-section, .inspiration-section, .lookbook-section, .club-faq-wrap, .spotlight-section { padding: 3rem 1.5rem; }
+      .catalog-section, .inspiration-section, .lookbook-section, .club-faq-wrap, #product-detail-view { padding: 3rem 1.5rem; }
     }
   </style>
 </head>
@@ -1008,248 +1241,262 @@
   <!-- 2. Header minimalista -->
   <header>
     <div class="header-inner">
-      <a href="#" class="brand-logo">ABBAS STUDIO</a>
+      <a onclick="goHome()" class="brand-logo">ABBAS STUDIO</a>
 
       <nav>
-        <a href="#inspiracion">Inspiración de Atuendos</a>
-        <a href="#recien-llegados">Recién Llegados</a>
-        <a href="#lookbook">Editorial</a>
-        <a href="#club">Información</a>
+        <a onclick="goHome('#visualizacion')">Visualización de Prendas</a>
+        <a onclick="goHome('#recien-llegados')">Colección</a>
+        <a onclick="goHome('#recien-llegados', 'Accesorios')">Accesorios</a>
+        <a onclick="goHome('#lookbook')">Editorial</a>
+        <a onclick="goHome('#club')">Información</a>
       </nav>
 
       <button class="btn-cart-header" onclick="toggleCart()">Carrito (<span id="cart-count">0</span>)</button>
     </div>
   </header>
 
-  <!-- 3. Hero Minimalista -->
-  <section class="hero">
-    <div class="hero-left">
-      <span class="jp-vertical">現代日本のワークウェア</span>
-      <span class="eyebrow">CÁPSULA 2026 // CONTEMPORARY JAPANESE WORKWEAR</span>
-      <h1>Diseño de vestuario con estética japonesa.</h1>
-      <p>
-        Siluetas amplias <em>Hakama</em>, sastrería <em>Kimono</em> y denim estructural. Piezas modulares creadas para acompañarte y perdurar.
-      </p>
-      <a href="#recien-llegados" class="btn-black">Explorar Colección</a>
-    </div>
+  <!-- CONTENEDOR PRINCIPAL DE INICIO -->
+  <div id="home-view">
+    <!-- 3. Hero Minimalista -->
+    <section class="hero">
+      <div class="hero-left">
+        <span class="jp-vertical">現代日本のワークウェア</span>
+        <span class="eyebrow">CÁPSULA 2026 // CONTEMPORARY JAPANESE WORKWEAR</span>
+        <h1>Diseño de vestuario con estética japonesa.</h1>
+        <p>
+          Siluetas amplias <em>Hakama</em>, sastrería <em>Kimono</em>, denim estructural y accesorios artesanales creados para acompañarte y perdurar.
+        </p>
+        <a href="#recien-llegados" class="btn-black">Explorar Colección</a>
+      </div>
 
-    <div class="hero-right">
-      <div class="hero-showcase">
-        <img src="chaqueta-kimono.png" alt="Chaqueta Kimono Denim ABBAS STUDIO">
-        <div class="hero-showcase-caption">
-          <span>CHAQUETA KIMONO DENIM</span>
-          <span>$119.990 CLP</span>
+      <div class="hero-right">
+        <div class="hero-showcase" onclick="openProductPage(1)">
+          <img src="chaqueta-kimono.png" alt="Chaqueta Kimono Denim ABBAS STUDIO">
+          <div class="hero-showcase-caption">
+            <span>CHAQUETA KIMONO DENIM</span>
+            <span>$69.990 CLP</span>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 4. Cartel Rojo en Movimiento (Marquee) -->
-  <div class="red-marquee">
-    <div class="marquee-track">
-      <span>STOCK LIMITADO</span>
-      <span>•</span>
-      <span>DISEÑO NACIONAL</span>
-      <span>•</span>
-      <span>ENVÍOS A TODO CHILE</span>
-      <span>•</span>
-      <span>RETIROS GRATIS EN TALLER</span>
-      <span>•</span>
-      <span>STOCK LIMITADO</span>
-      <span>•</span>
-      <span>DISEÑO NACIONAL</span>
-      <span>•</span>
-      <span>ENVÍOS A TODO CHILE</span>
-      <span>•</span>
-      <span>RETIROS GRATIS EN TALLER</span>
-      <span>•</span>
+    <!-- 4. Cartel Rojo en Movimiento (Marquee) -->
+    <div class="red-marquee">
+      <div class="marquee-track">
+        <span>STOCK LIMITADO</span>
+        <span>•</span>
+        <span>DISEÑO NACIONAL</span>
+        <span>•</span>
+        <span>ENVÍOS A TODO CHILE</span>
+        <span>•</span>
+        <span>RETIROS GRATIS EN TALLER</span>
+        <span>•</span>
+        <span>STOCK LIMITADO</span>
+        <span>•</span>
+        <span>DISEÑO NACIONAL</span>
+        <span>•</span>
+        <span>ENVÍOS A TODO CHILE</span>
+        <span>•</span>
+        <span>RETIROS GRATIS EN TALLER</span>
+        <span>•</span>
+      </div>
     </div>
+
+    <!-- 5. VISUALIZACIÓN DE PRENDAS (Videos horizontales 16:9) -->
+    <section class="inspiration-section" id="visualizacion">
+      <div class="inspiration-header">
+        <small>スタイリング</small>
+        <h2>Visualización de prendas</h2>
+      </div>
+
+      <div class="videos-grid">
+        <div class="video-card">
+          <div class="video-frame">
+            <video src="video1.mp4" autoplay loop muted playsinline></video>
+          </div>
+          <div class="video-meta">
+            <span>Look 01 — Kimono Denim</span>
+            <span>01</span>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-frame">
+            <video src="video2.mp4" autoplay loop muted playsinline></video>
+          </div>
+          <div class="video-meta">
+            <span>Look 02 — Hakama Silhouette</span>
+            <span>02</span>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-frame">
+            <video src="video3.mp4" autoplay loop muted playsinline></video>
+          </div>
+          <div class="video-meta">
+            <span>Look 03 — Modular Workwear</span>
+            <span>03</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Catálogo Completo (Prendas + Accesorios) -->
+    <section class="catalog-section" id="recien-llegados">
+      <div class="section-header">
+        <div>
+          <small>新着アイテム // PRENDAS & ACCESORIOS</small>
+          <h2>Colección Completa</h2>
+        </div>
+        <div class="filter-pills">
+          <button class="pill-btn active" data-cat="all" onclick="filterProducts('all', this)">Todo (18)</button>
+          <button class="pill-btn" data-cat="Bottoms" onclick="filterProducts('Bottoms', this)">Bottoms (5)</button>
+          <button class="pill-btn" data-cat="Tops" onclick="filterProducts('Tops', this)">Tops & Chaquetas (3)</button>
+          <button class="pill-btn" data-cat="Accesorios" onclick="filterProducts('Accesorios', this)">Accesorios (10)</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+        <!-- Renderizado desde JavaScript -->
+      </div>
+    </section>
+
+    <!-- 7. LOOKBOOK / MODELOS USANDO LAS PRENDAS -->
+    <section class="lookbook-section" id="lookbook">
+      <div class="lookbook-header">
+        <div>
+          <small>ルックブック</small>
+          <h2>Editorial — En Movimiento</h2>
+        </div>
+        <span class="eyebrow" style="margin-bottom:0;">ABBAS STUDIO 2026</span>
+      </div>
+
+      <div class="lookbook-grid">
+        <div class="lookbook-card">
+          <div class="lookbook-img-wrap" onclick="openLightbox('foto1.jpeg', 'Archivo 01 — Cápsula Denim')">
+            <img src="foto1.jpeg" alt="Lookbook ABBAS STUDIO 01">
+          </div>
+          <div class="lookbook-caption">
+            <span>Archivo 01</span>
+            <span>Cápsula Denim</span>
+          </div>
+        </div>
+
+        <div class="lookbook-card">
+          <div class="lookbook-img-wrap" onclick="openLightbox('foto2.jpeg', 'Archivo 02 — Silueta Workwear')">
+            <img src="foto2.jpeg" alt="Lookbook ABBAS STUDIO 02">
+          </div>
+          <div class="lookbook-caption">
+            <span>Archivo 02</span>
+            <span>Silueta Workwear</span>
+          </div>
+        </div>
+
+        <div class="lookbook-card">
+          <div class="lookbook-img-wrap" onclick="openLightbox('foto3.jpeg', 'Archivo 03 — Corte Contemporáneo')">
+            <img src="foto3.jpeg" alt="Lookbook ABBAS STUDIO 03">
+          </div>
+          <div class="lookbook-caption">
+            <span>Archivo 03</span>
+            <span>Corte Contemporáneo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Únete al Club + Preguntas Frecuentes -->
+    <section class="club-faq-wrap" id="club">
+      <div class="club-box">
+        <span class="sparkle">✦ ESTE ES TU LUGAR ✦</span>
+        <h3>Únete al club</h3>
+        <p>
+          Suscríbete y sé la primera persona en enterarte de lanzamientos exclusivos, colecciones cápsula y beneficios para miembros de ABBAS STUDIO.
+        </p>
+        <form class="club-form" onsubmit="subscribeFromClub(event)">
+          <input type="text" placeholder="Tu nombre" required>
+          <input type="email" placeholder="Deja tu correo" required>
+          <button type="submit">Quiero unirme</button>
+        </form>
+        <p id="club-confirm" style="display:none;margin-top:0.9rem;font-size:0.8rem;color:#000;font-weight:600;">
+          ✓ Te has suscrito a ABBAS STUDIO.
+        </p>
+      </div>
+
+      <div class="faq-box">
+        <h3>Preguntas frecuentes</h3>
+        <details open>
+          <summary>Información envíos</summary>
+          <p>Realizamos envíos a todo Chile vía Bluexpress o Paket. El tiempo de despacho es de 2 a 4 días hábiles. Envío gratis en pedidos sobre $100.000 CLP.</p>
+        </details>
+        <details>
+          <summary>Cambios y devoluciones</summary>
+          <p>Tienes 30 días desde tu compra para realizar cambios de talla o modelo presentando tu boleta digital.</p>
+        </details>
+        <details>
+          <summary>Seguimiento pedido</summary>
+          <p>Al despachar tu compra recibirás un correo con el número de seguimiento para rastrear tu paquete.</p>
+        </details>
+        <details>
+          <summary>Cuidados en las prendas</summary>
+          <p>Recomendamos lavar por el revés en ciclo suave con agua fría y secar a la sombra para mantener los lavados y costuras.</p>
+        </details>
+      </div>
+    </section>
   </div>
 
-  <!-- 5. INSPIRACIÓN DE ATUENDOS (Más arriba y en horizontal 16:9: video1.mp4, video2.mp4 y video3.mp4) -->
-  <section class="inspiration-section" id="inspiracion">
-    <div class="inspiration-header">
-      <small>スタイリング</small>
-      <h2>Visualización de atuendos</h2>
+  <!-- 9. PÁGINA INDIVIDUAL DE PRENDA / ACCESORIO (Con tabla de tallas y descripción completa) -->
+  <section id="product-detail-view">
+    <div class="pdp-breadcrumb">
+      <span id="pdp-breadcrumb-text">Inicio / Colección / Prenda</span>
+      <button class="btn-back-store" onclick="goHome('#recien-llegados')">← Volver a la tienda</button>
     </div>
 
-    <div class="videos-grid">
-      <div class="video-card">
-        <div class="video-frame">
-          <video src="video1.mp4" autoplay loop muted playsinline></video>
-        </div>
-        <div class="video-meta">
-          <span>Look 01 — Kimono Denim</span>
-          <span>01</span>
-        </div>
+    <div class="pdp-grid">
+      <div class="pdp-media" id="pdp-media-box">
+        <img id="pdp-img" src="" alt="">
       </div>
 
-      <div class="video-card">
-        <div class="video-frame">
-          <video src="video2.mp4" autoplay loop muted playsinline></video>
-        </div>
-        <div class="video-meta">
-          <span>Look 02 — Hakama Silhouette</span>
-          <span>02</span>
-        </div>
-      </div>
+      <div class="pdp-info">
+        <span class="eyebrow" id="pdp-category">CATEGORÍA</span>
+        <h1 id="pdp-title">Nombre de la prenda</h1>
+        <div class="pdp-price" id="pdp-price"></div>
+        <p class="pdp-desc" id="pdp-desc"></p>
 
-      <div class="video-card">
-        <div class="video-frame">
-          <video src="video3.mp4" autoplay loop muted playsinline></video>
+        <ul class="pdp-specs-list" id="pdp-specs"></ul>
+
+        <!-- Tabla de tallas específica de cada producto -->
+        <div class="size-table-wrap">
+          <span class="size-table-title" id="pdp-table-title">Guía de Tallas (cm)</span>
+          <table class="size-chart-table" id="pdp-size-table"></table>
         </div>
-        <div class="video-meta">
-          <span>Look 03 — Modular Workwear</span>
-          <span>03</span>
+
+        <span class="size-table-title">Selecciona tu talla</span>
+        <div class="pdp-size-buttons" id="pdp-size-selector"></div>
+
+        <div class="buy-row" style="max-width: 380px;">
+          <button class="btn-add-red" id="pdp-add-btn">Agregar al carrito</button>
+          <button class="btn-buy-now-red" id="pdp-buy-btn">Comprar ahora</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. Recién Llegados -->
-  <section class="catalog-section" id="recien-llegados">
-    <div class="section-header">
-      <div>
-        <small>新着アイテム</small>
-        <h2>Recién Llegados</h2>
-      </div>
-      <div class="filter-pills">
-        <button class="pill-btn active" onclick="filterProducts('all', this)">Todo</button>
-        <button class="pill-btn" onclick="filterProducts('Bottoms', this)">Bottoms</button>
-        <button class="pill-btn" onclick="filterProducts('Tops', this)">Tops & Chaquetas</button>
-      </div>
+  <!-- 10. LIGHTBOX / VISOR DE IMAGEN AMPLIADA -->
+  <div class="lightbox-overlay" id="lightbox-overlay" onclick="handleLightboxBackdrop(event)">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar imagen">&times;</button>
+    <div class="lightbox-img-container">
+      <img id="lightbox-img" src="" alt="" onclick="toggleImageZoom(event)">
     </div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <div class="lightbox-hint">Haz clic en la imagen para acercar o alejar • Presiona ESC para cerrar</div>
+  </div>
 
-    <div class="products-grid" id="products-grid">
-      <!-- Renderizado desde JavaScript -->
-    </div>
-  </section>
-
-  <!-- 7. LOOKBOOK / MODELOS USANDO LAS PRENDAS (foto1.jpeg, foto2.jpeg, foto3.jpeg) -->
-  <section class="lookbook-section" id="lookbook">
-    <div class="lookbook-header">
-      <div>
-        <small>ルックブック</small>
-        <h2>Editorial — En Movimiento</h2>
-      </div>
-      <span class="eyebrow" style="margin-bottom:0;">ABBAS STUDIO 2026</span>
-    </div>
-
-    <div class="lookbook-grid">
-      <div class="lookbook-card">
-        <div class="lookbook-img-wrap">
-          <img src="foto1.jpeg" alt="Lookbook ABBAS STUDIO 01">
-        </div>
-        <div class="lookbook-caption">
-          <span>Archivo 01</span>
-          <span>Cápsula Denim</span>
-        </div>
-      </div>
-
-      <div class="lookbook-card">
-        <div class="lookbook-img-wrap">
-          <img src="foto2.jpeg" alt="Lookbook ABBAS STUDIO 02">
-        </div>
-        <div class="lookbook-caption">
-          <span>Archivo 02</span>
-          <span>Silueta Workwear</span>
-        </div>
-      </div>
-
-      <div class="lookbook-card">
-        <div class="lookbook-img-wrap">
-          <img src="foto3.jpeg" alt="Lookbook ABBAS STUDIO 03">
-        </div>
-        <div class="lookbook-caption">
-          <span>Archivo 03</span>
-          <span>Corte Contemporáneo</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Producto Destacado con Guía de Tallas -->
-  <section class="spotlight-section" id="destacado">
-    <div class="spotlight-grid">
-      <div class="spotlight-media">
-        <img src="pantalon-cierres.png" alt="Jean Modular Cierres Longitudinales">
-      </div>
-      <div class="spotlight-details">
-        <span class="eyebrow">LOS MÁS VENDIDOS</span>
-        <h2>Jean Modular Cierres Longitudinales</h2>
-        <div class="price-line">
-          <span class="price-now">$114.990 CLP</span>
-          <span class="price-old">$129.990 CLP</span>
-        </div>
-        <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Silueta ultra amplia en denim lavado ácido con pretina en pico y cierres metálicos frontales completos que permiten transformar la caída de la pierna.
-        </p>
-        <div class="measurements-box">
-          <strong>TALLA</strong><br>
-          • S: Cintura 36 Cm | Largo 104 Cm<br>
-          • M: Cintura 39 Cm | Largo 106 Cm<br>
-          • L: Cintura 42 Cm | Largo 108 Cm
-        </div>
-        <div class="buy-row" style="max-width: 340px;">
-          <div class="top-controls">
-            <select class="size-select" id="spotlight-size">
-              <option value="S">S</option>
-              <option value="M" selected>M</option>
-              <option value="L">L</option>
-            </select>
-            <button class="btn-add-red" onclick="addSpotlight(false)">Agregar al carrito</button>
-          </div>
-          <button class="btn-buy-now-red" onclick="addSpotlight(true)">Comprar ahora</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Únete al Club + Preguntas Frecuentes -->
-  <section class="club-faq-wrap" id="club">
-    <div class="club-box">
-      <span class="sparkle">✦ ESTE ES TU LUGAR ✦</span>
-      <h3>Únete al club</h3>
-      <p>
-        Suscríbete y sé la primera persona en enterarte de lanzamientos exclusivos, colecciones cápsula y beneficios para miembros de ABBAS STUDIO.
-      </p>
-      <form class="club-form" onsubmit="subscribeFromClub(event)">
-        <input type="text" placeholder="Tu nombre" required>
-        <input type="email" placeholder="Deja tu correo" required>
-        <button type="submit">Quiero unirme</button>
-      </form>
-      <p id="club-confirm" style="display:none;margin-top:0.9rem;font-size:0.8rem;color:#000;font-weight:600;">
-        ✓ Te has suscrito a ABBAS STUDIO.
-      </p>
-    </div>
-
-    <div class="faq-box">
-      <h3>Preguntas frecuentes</h3>
-      <details open>
-        <summary>Información envíos</summary>
-        <p>Realizamos envíos a todo Chile vía Bluexpress o Paket. El tiempo de despacho es de 2 a 4 días hábiles. Envío gratis en pedidos sobre $100.000 CLP.</p>
-      </details>
-      <details>
-        <summary>Cambios y devoluciones</summary>
-        <p>Tienes 30 días desde tu compra para realizar cambios de talla o modelo presentando tu boleta digital.</p>
-      </details>
-      <details>
-        <summary>Seguimiento pedido</summary>
-        <p>Al despachar tu compra recibirás un correo con el número de seguimiento para rastrear tu paquete.</p>
-      </details>
-      <details>
-        <summary>Cuidados en las prendas</summary>
-        <p>Recomendamos lavar por el revés en ciclo suave con agua fría y secar a la sombra para mantener los lavados y costuras.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- 10. POP-UP SUSCRIPCIÓN + RULETA -->
+  <!-- 11. POP-UP SUSCRIPCIÓN + RULETA -->
   <div class="modal-overlay" id="subscribe-modal">
     <div class="popup-card">
       <button class="close-popup" onclick="closeModal()" aria-label="Cerrar">&times;</button>
 
-      <!-- Paso 1: Suscripción -->
       <div id="modal-step-1">
         <span class="eyebrow">ABBAS STUDIO</span>
         <h3>Suscríbete, ingresa tu correo y obtén un descuento</h3>
@@ -1262,7 +1509,6 @@
         </form>
       </div>
 
-      <!-- Paso 2: Ruleta -->
       <div class="wheel-stage" id="modal-step-2">
         <span class="eyebrow">PREMIO DE BIENVENIDA</span>
         <h3>Gira para descubrir tu descuento</h3>
@@ -1276,7 +1522,7 @@
     </div>
   </div>
 
-  <!-- 11. Drawer Carrito -->
+  <!-- 12. Drawer Carrito -->
   <div class="cart-overlay" id="cart-overlay">
     <div class="cart-drawer">
       <div>
@@ -1318,75 +1564,51 @@
   </footer>
 
   <script>
-    // Catálogo conservando los 8 nombres de archivo exactos
+    // Catálogo Completo:
+    // - Tops: entre $30.000 y $70.000 CLP
+    // - Bottoms: entre $50.000 y $90.000 CLP
+    // - Accesorios: los 10 artículos recién agregados
     const products = [
+      // TOPS ($30.000 - $70.000)
       {
         id: 1,
         name: "Chaqueta Kimono Denim Índigo",
         category: "Tops",
         tag: "Just In",
-        desc: "Corte cropped estructurado con mangas amplias de inspiración kimono y pespuntes contraste.",
-        price: 119990,
+        shortDesc: "Corte cropped estructurado con mangas amplias de inspiración kimono y pespuntes contraste.",
+        fullDesc: "Chaqueta cropped confeccionada en denim rígido de 13 oz teñido en índigo profundo. Sus mangas anchas estilo kimono y pespuntes en hilo tabaco ofrecen una silueta arquitectónica pensada para superponer sobre tops o poleras.",
+        specs: ["Composición: 100% Algodón Denim 13 oz", "Cierre frontal mediante lazos interiores y exteriores", "Pespuntes reforzados en tono contraste"],
+        sizes: ["S", "M", "L"],
+        sizeChart: {
+          headers: ["Talla", "Ancho Pecho", "Largo Total", "Manga"],
+          rows: [
+            ["S", "54 cm", "52 cm", "56 cm"],
+            ["M", "57 cm", "54 cm", "58 cm"],
+            ["L", "60 cm", "56 cm", "60 cm"]
+          ]
+        },
+        price: 69990,
         oldPrice: null,
         image: "chaqueta-kimono.png"
-      },
-      {
-        id: 2,
-        name: "Pantalón Hakama Sobrefalda Carbón",
-        category: "Bottoms",
-        tag: "Just In",
-        desc: "Denim negro lavado con panel asimétrico envolvente en cintura tipo hakama y basta desgastada.",
-        price: 109990,
-        oldPrice: null,
-        image: "pantalon-peplum.png"
-      },
-      {
-        id: 3,
-        name: "Jean Modular Cierres Longitudinales",
-        category: "Bottoms",
-        tag: "Oferta",
-        desc: "Silueta ultra amplia en lavado ácido claro con pretina en pico y cierres frontales completos.",
-        price: 114990,
-        oldPrice: 129990,
-        image: "pantalon-cierres.png"
-      },
-      {
-        id: 4,
-        name: "Pantalón Plisado Basta Ancha Índigo",
-        category: "Bottoms",
-        tag: "Just In",
-        desc: "Pinzas frontales profundas, doble botón en pretina y botamanga doblada en contraste claro.",
-        price: 94990,
-        oldPrice: null,
-        image: "pantalon-hakama.png"
-      },
-      {
-        id: 5,
-        name: "Pantalón Arquitectónico Pliegues Sumi",
-        category: "Bottoms",
-        tag: "Just In",
-        desc: "Denim negro carbón de caída fluida con pliegues laterales abotonados desde la cintura.",
-        price: 98990,
-        oldPrice: null,
-        image: "pantalon-pliegues.png"
-      },
-      {
-        id: 6,
-        name: "Jean Campana Remaches & Pretina Doble",
-        category: "Bottoms",
-        tag: "Oferta",
-        desc: "Corte flare con pretina doblada en denim claro y líneas de remaches metálicos laterales.",
-        price: 84990,
-        oldPrice: 99990,
-        image: "jean-campana.png"
       },
       {
         id: 7,
         name: "Top Cuello Mao & Cintas Utilitarias",
         category: "Tops",
         tag: "Just In",
-        desc: "Top estructurado en denim gris lavado con cierre posterior completo y cintas laterales colgantes.",
-        price: 69990,
+        shortDesc: "Top estructurado en denim gris lavado con cierre posterior completo y cintas laterales.",
+        fullDesc: "Top sin mangas de cuello alto estilo mao en denim lavado gris carbón. Presenta costuras verticales entalladas que estilizan el torso, cierre metálico posterior completo y cintas colgantes inspiradas en el workwear japonés.",
+        specs: ["Composición: 98% Algodón, 2% Elastano", "Cierre metálico YKK en espalda", "Lavado enzimático suave"],
+        sizes: ["S", "M", "L"],
+        sizeChart: {
+          headers: ["Talla", "Contorno Busto", "Cintura", "Largo"],
+          rows: [
+            ["S", "84 cm", "68 cm", "48 cm"],
+            ["M", "88 cm", "72 cm", "50 cm"],
+            ["L", "92 cm", "76 cm", "52 cm"]
+          ]
+        },
+        price: 44990,
         oldPrice: null,
         image: "top-cuello-alto.png"
       },
@@ -1395,15 +1617,327 @@
         name: "Top Drapeado Cierre Asimétrico",
         category: "Tops",
         tag: "Just In",
-        desc: "Diseño entallado en denim celeste lavado con cuello drapeado envolvente y cierre diagonal.",
-        price: 74990,
+        shortDesc: "Diseño entallado en denim celeste lavado con cuello drapeado envolvente y cierre diagonal.",
+        fullDesc: "Top de construcción asimétrica elaborado en denim celeste lavado a la piedra. Su cuello drapeado cae de forma orgánica sobre el escote mientras el cierre diagonal aporta un ajuste preciso y contemporáneo.",
+        specs: ["Composición: 100% Algodón Denim 10.5 oz", "Cierre frontal diagonal expuesto", "Terminaciones desgastadas sutiles"],
+        sizes: ["S", "M", "L"],
+        sizeChart: {
+          headers: ["Talla", "Contorno Busto", "Cintura", "Largo"],
+          rows: [
+            ["S", "82 cm", "66 cm", "49 cm"],
+            ["M", "86 cm", "70 cm", "51 cm"],
+            ["L", "90 cm", "74 cm", "53 cm"]
+          ]
+        },
+        price: 49990,
         oldPrice: null,
         image: "top-drapeado.png"
+      },
+
+      // BOTTOMS ($50.000 - $90.000)
+      {
+        id: 2,
+        name: "Pantalón Hakama Sobrefalda Carbón",
+        category: "Bottoms",
+        tag: "Destacado",
+        shortDesc: "Denim negro lavado con panel asimétrico envolvente en cintura tipo hakama y basta desgastada.",
+        fullDesc: "Pantalón híbrido de pierna ancha inspirado en los pliegues del hakama tradicional. Incorpora una sobrefalda asimétrica desmontable en la cintura y basta con acabado deshilachado artesanal.",
+        specs: ["Composición: 100% Algodón Denim 12.5 oz", "Panel envolvente con ajuste en cintura", "Corte holgado de caída recta"],
+        sizes: ["S", "M", "L"],
+        sizeChart: {
+          headers: ["Talla", "Cintura", "Cadera", "Largo Total"],
+          rows: [
+            ["S", "70 cm", "98 cm", "103 cm"],
+            ["M", "74 cm", "102 cm", "105 cm"],
+            ["L", "78 cm", "106 cm", "107 cm"]
+          ]
+        },
+        price: 84990,
+        oldPrice: null,
+        image: "pantalon-peplum.png"
+      },
+      {
+        id: 3,
+        name: "Jean Modular Cierres Longitudinales",
+        category: "Bottoms",
+        tag: "Favorito",
+        shortDesc: "Silueta ultra amplia en lavado ácido claro con pretina en pico y cierres frontales completos.",
+        fullDesc: "Pieza insignia de la cápsula 2026. Confeccionado en denim lavado ácido claro con pretina frontal en pico y cierres metálicos de extremo a extremo que permiten abrir las piernas para modificar su volumen.",
+        specs: ["Composición: 100% Algodón Denim 13.5 oz", "Cierres frontales dobles funcionales", "Pretina anatómica en V"],
+        sizes: ["S", "M", "L"],
+        sizeChart: {
+          headers: ["Talla", "Cintura", "Cadera", "Largo Total"],
+          rows: [
+            ["S", "72 cm", "100 cm", "104 cm"],
+            ["M", "78 cm", "106 cm", "106 cm"],
+            ["L", "84 cm", "112 cm", "108 cm"]
+          ]
+        },
+        price: 89990,
+        oldPrice: 99990,
+        image: "pantalon-cierres.png"
+      },
+      {
+        id: 4,
+        name: "Pantalón Plisado Basta Ancha Índigo",
+        category: "Bottoms",
+        tag: "Just In",
+        shortDesc: "Pinzas frontales profundas, doble botón en pretina y botamanga doblada en contraste claro.",
+        fullDesc: "Pantalón de sastrería denim en índigo oscuro con doble pinza frontal profunda, cierre de doble botón en pretina y basta ancha doblada que revela el revés claro del tejido.",
+        specs: ["Composición: 100% Algodón Denim 12 oz", "Doble pinza frontal estructurada", "Bolsillos laterales inclinados"],
+        sizes: ["S", "M", "L"],
+        sizeChart: {
+          headers: ["Talla", "Cintura", "Cadera", "Largo Total"],
+          rows: [
+            ["S", "70 cm", "96 cm", "102 cm"],
+            ["M", "75 cm", "101 cm", "104 cm"],
+            ["L", "80 cm", "106 cm", "106 cm"]
+          ]
+        },
+        price: 74990,
+        oldPrice: null,
+        image: "pantalon-hakama.png"
+      },
+      {
+        id: 5,
+        name: "Pantalón Arquitectónico Pliegues Sumi",
+        category: "Bottoms",
+        tag: "Just In",
+        shortDesc: "Denim negro carbón de caída fluida con pliegues laterales abotonados desde la cintura.",
+        fullDesc: "Diseño de volumen fluido en tono negro sumi con pliegues laterales asegurados mediante botones metálicos en la cadera. Ofrece movimiento amplio y cómodo sin perder estructura.",
+        specs: ["Composición: 100% Algodón Denim 11.5 oz", "Pliegues laterales con botonadura metálica", "Tiro alto estilizado"],
+        sizes: ["S", "M", "L"],
+        sizeChart: {
+          headers: ["Talla", "Cintura", "Cadera", "Largo Total"],
+          rows: [
+            ["S", "68 cm", "98 cm", "103 cm"],
+            ["M", "73 cm", "103 cm", "105 cm"],
+            ["L", "78 cm", "108 cm", "107 cm"]
+          ]
+        },
+        price: 79990,
+        oldPrice: null,
+        image: "pantalon-pliegues.png"
+      },
+      {
+        id: 6,
+        name: "Jean Campana Remaches & Pretina Doble",
+        category: "Bottoms",
+        tag: "Oferta",
+        shortDesc: "Corte flare con pretina doblada en denim claro y líneas de remaches metálicos laterales.",
+        fullDesc: "Jean de corte acampanado progresivo con pretina doblada en contraste claro y aplicaciones de remaches metálicos a lo largo de los costados.",
+        specs: ["Composición: 99% Algodón, 1% Elastano", "Remaches metálicos envejecidos", "Basta amplia tipo flare"],
+        sizes: ["S", "M", "L"],
+        sizeChart: {
+          headers: ["Talla", "Cintura", "Cadera", "Largo Total"],
+          rows: [
+            ["S", "68 cm", "92 cm", "104 cm"],
+            ["M", "73 cm", "97 cm", "106 cm"],
+            ["L", "78 cm", "102 cm", "108 cm"]
+          ]
+        },
+        price: 59990,
+        oldPrice: 69990,
+        image: "jean-campana.png"
+      },
+
+      // ACCESORIOS (10 piezas nuevas enviadas)
+      {
+        id: 9,
+        name: "Bolso Hobo Denim Geisha & Grulla",
+        category: "Accesorios",
+        tag: "Nuevo",
+        shortDesc: "Bolso hobo fruncido en denim azul lavado con grabado láser de geisha, grulla y asa trenzada.",
+        fullDesc: "Bolso de hombro de silueta suave y fruncida confeccionado en denim azul lavado. Presenta ilustración grabada a láser de geisha y grulla japonesa con flores de cerezo, además de asa rígida con trenzado artesanal.",
+        specs: ["Composición: 100% Algodón Denim + Asa trenzada", "Forro interior de algodón con bolsillo con cierre", "Herrajes metálicos envejecidos"],
+        sizes: ["Única"],
+        sizeChart: {
+          headers: ["Talla", "Ancho", "Alto", "Asa"],
+          rows: [
+            ["Única", "38 cm", "34 cm", "24 cm"]
+          ]
+        },
+        price: 54990,
+        oldPrice: null,
+        image: "bolso-geisha.png"
+      },
+      {
+        id: 10,
+        name: "Cinturón Utilitario Asimétrico Flores Sakura",
+        category: "Accesorios",
+        tag: "Nuevo",
+        shortDesc: "Cinturón-falda modular en denim negro lavado con bolsillos cargo y grabado floral.",
+        fullDesc: "Accesorio modular en denim negro lavado a la piedra con hebilla metálica, múltiples bolsillos tipo cargo utilitarios y grabado floral japonés en ambos extremos.",
+        specs: ["Composición: 100% Algodón Denim 12 oz", "Hebilla metálica ajustable con ojales", "4 bolsillos funcionales de acceso rápido"],
+        sizes: ["S/M", "M/L"],
+        sizeChart: {
+          headers: ["Talla", "Contorno Cintura", "Alto Panel"],
+          rows: [
+            ["S/M", "68 - 82 cm", "28 cm"],
+            ["M/L", "80 - 96 cm", "30 cm"]
+          ]
+        },
+        price: 42990,
+        oldPrice: null,
+        image: "cinturon-utilitario.png"
+      },
+      {
+        id: 11,
+        name: "Tote Bag Cargo Denim Carbón",
+        category: "Accesorios",
+        tag: "Nuevo",
+        shortDesc: "Bolso tote amplio en denim negro lavado con doble bolsillo frontal con cierres y broches.",
+        fullDesc: "Tote bag de gran capacidad en denim negro lavado con dos bolsillos frontales estilo cargo con cierres metálicos, tiradores anudados y broches a presión.",
+        specs: ["Composición: 100% Algodón Denim pesado", "Doble bolsillo frontal con cierre", "Asas largas reforzadas para hombro"],
+        sizes: ["Única"],
+        sizeChart: {
+          headers: ["Talla", "Ancho", "Alto", "Profundidad"],
+          rows: [
+            ["Única", "42 cm", "39 cm", "12 cm"]
+          ]
+        },
+        price: 49990,
+        oldPrice: null,
+        image: "tote-cargo.png"
+      },
+      {
+        id: 12,
+        name: "Bandolera Cruzada Dragón Sumi",
+        category: "Accesorios",
+        tag: "Nuevo",
+        shortDesc: "Sling bag ergonómica en denim negro lavado con patrón integral de dragón japonés.",
+        fullDesc: "Bolso cruzado estilo sling bag confeccionado en denim negro lavado con grabado integral de dragón japonés y nubes tradicionales. Incluye correa ancha ajustable y argolla metálica.",
+        specs: ["Composición: 100% Algodón Denim", "Correa regulable ambidiestra", "Compartimento principal + bolsillo frontal con cierre"],
+        sizes: ["Única"],
+        sizeChart: {
+          headers: ["Talla", "Ancho", "Alto", "Profundidad"],
+          rows: [
+            ["Única", "19 cm", "34 cm", "9 cm"]
+          ]
+        },
+        price: 45990,
+        oldPrice: null,
+        image: "bandolera-dragon.png"
+      },
+      {
+        id: 13,
+        name: "Bolso Arquitectónico Koi & Dragón Índigo",
+        category: "Accesorios",
+        tag: "Edición Limitada",
+        shortDesc: "Bolso estructural en denim azul lavado con grabado de carpas koi, doble asa y remaches.",
+        fullDesc: "Bolso de construcción geométrica con pliegues triangulares laterales, remaches metálicos superiores, doble juego de asas (mano y hombro) y grabado integral de peces koi y flores.",
+        specs: ["Composición: 100% Algodón Denim 13 oz", "Doble sistema de asas", "Bolsillo vertical con cierre frontal"],
+        sizes: ["Única"],
+        sizeChart: {
+          headers: ["Talla", "Ancho Base", "Alto", "Profundidad"],
+          rows: [
+            ["Única", "44 cm", "36 cm", "14 cm"]
+          ]
+        },
+        price: 59990,
+        oldPrice: null,
+        image: "bolso-koi.png"
+      },
+      {
+        id: 14,
+        name: "Gorro Docker Denim Olas Seigaiha",
+        category: "Accesorios",
+        tag: "Nuevo",
+        shortDesc: "Gorro sin visera en denim azul lavado con bordado Sashiko de olas japonesas Seigaiha.",
+        fullDesc: "Gorro estilo docker/miki confeccionado en denim azul lavado a la piedra con borde enrollado decorado con bordado tradicional japonés de olas Seigaiha y sutiles desgastes.",
+        specs: ["Composición: 100% Algodón Denim", "Bordado blanco estilo Sashiko", "Ajuste posterior regulable"],
+        sizes: ["Única"],
+        sizeChart: {
+          headers: ["Talla", "Circunferencia", "Altura Copa"],
+          rows: [
+            ["Única", "56 - 60 cm", "12 cm"]
+          ]
+        },
+        price: 29990,
+        oldPrice: null,
+        image: "gorro-seigaiha.jpg"
+      },
+      {
+        id: 15,
+        name: "Cinturón Obi Denim Índigo Oscuro",
+        category: "Accesorios",
+        tag: "Nuevo",
+        shortDesc: "Faja estilo Obi tradicional en denim índigo profundo con pespuntes tabaco y lazo largo.",
+        fullDesc: "Cinturón ancho tipo Obi japonés confeccionado en denim índigo oscuro con pespuntes en tono contraste. Permite estilizar chaquetas kimono, camisas amplias o pantalones de tiro alto.",
+        specs: ["Composición: 100% Algodón Denim 12 oz", "Cintas largas para anudar al frente o espalda", "Estructura firme que mantiene la forma"],
+        sizes: ["Única"],
+        sizeChart: {
+          headers: ["Talla", "Ancho Faja", "Largo Total Tiras"],
+          rows: [
+            ["Única", "14 cm", "235 cm"]
+          ]
+        },
+        price: 34990,
+        oldPrice: null,
+        image: "cinturon-obi.png"
+      },
+      {
+        id: 16,
+        name: "Bolso Nudo Japonés Azuma Sakura",
+        category: "Accesorios",
+        tag: "Nuevo",
+        shortDesc: "Bolso de mano estilo japonés anudado en denim índigo con bordado Sashiko de flores.",
+        fullDesc: "Inspirado en el tradicional Azuma Bukuro japonés, este bolso de mano se cierra pasando su asa larga por la más corta. Confeccionado en denim índigo oscuro con bordado Sashiko de cerezos y nubes.",
+        specs: ["Composición: 100% Algodón Denim", "Bordado Sashiko integral", "Cierre mediante nudo tradicional japonés"],
+        sizes: ["Única"],
+        sizeChart: {
+          headers: ["Talla", "Ancho", "Alto con Asa"],
+          rows: [
+            ["Única", "32 cm", "38 cm"]
+          ]
+        },
+        price: 36990,
+        oldPrice: null,
+        image: "bolso-nudo-sakura.jpg"
+      },
+      {
+        id: 17,
+        name: "Abanico Sensu Denim Koi & Sakura",
+        category: "Accesorios",
+        tag: "Edición Limitada",
+        shortDesc: "Abanico plegable artesanal con varillas de madera negra y tela denim negra estampada.",
+        fullDesc: "Abanico tradicional japonés Sensu reinterpretado en denim negro lavado con bordes deshilachados, ilustración de carpas koi y flores de cerezo, montado sobre varillas de bambú teñido en negro.",
+        specs: ["Materiales: Denim 100% Algodón + Bambú negro", "Bordes con acabado desflecado", "Incluye funda protectora minimalista"],
+        sizes: ["Única"],
+        sizeChart: {
+          headers: ["Talla", "Largo Cerrado", "Ancho Abierto"],
+          rows: [
+            ["Única", "23 cm", "42 cm"]
+          ]
+        },
+        price: 26990,
+        oldPrice: null,
+        image: "abanico-koi.jpg"
+      },
+      {
+        id: 18,
+        name: "Monedero Denim Kokeshi Distressed",
+        category: "Accesorios",
+        tag: "Nuevo",
+        shortDesc: "Estuche compacto con cierre en denim índigo desgastado e ilustración de muñeca Kokeshi.",
+        fullDesc: "Monedero y tarjetero con cierre superior metálico elaborado en denim índigo lavado con detalles desgastados artesanales e ilustración de muñeca tradicional Kokeshi y olas.",
+        specs: ["Composición: 100% Algodón Denim", "Cierre metálico bronce envejecido", "Forro interior resistente"],
+        sizes: ["Única"],
+        sizeChart: {
+          headers: ["Talla", "Ancho", "Alto"],
+          rows: [
+            ["Única", "15 cm", "10 cm"]
+          ]
+        },
+        price: 24990,
+        oldPrice: null,
+        image: "monedero-kokeshi.png"
       }
     ];
 
     let cart = [];
     let activePrize = null;
+    let selectedPdpSize = "M";
 
     function renderCatalog(filter = 'all') {
       const grid = document.getElementById('products-grid');
@@ -1411,15 +1945,18 @@
       const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
 
       filtered.forEach(item => {
+        const sizeOptions = item.sizes.map(s => `<option value="${s}" ${s === 'M' ? 'selected' : ''}>${s}</option>`).join('');
         grid.innerHTML += `
           <article class="product-card">
-            <div class="img-box">
+            <div class="img-box" onclick="openProductPage(${item.id})">
               <span class="tag-black">${item.tag}</span>
               <img src="${item.image}" alt="${item.name}">
+              <span class="detail-badge">Ver detalles +</span>
             </div>
             <div class="card-body">
-              <h3>${item.name}</h3>
-              <p>${item.desc}</p>
+              <span class="card-cat-label">${item.category}</span>
+              <h3 onclick="openProductPage(${item.id})">${item.name}</h3>
+              <p>${item.shortDesc}</p>
               <div class="price-line">
                 <span class="price-now">$${item.price.toLocaleString('es-CL')} CLP</span>
                 ${item.oldPrice ? `<span class="price-old">$${item.oldPrice.toLocaleString('es-CL')}</span>` : ''}
@@ -1427,9 +1964,7 @@
               <div class="buy-row">
                 <div class="top-controls">
                   <select class="size-select" id="size-${item.id}">
-                    <option value="S">S</option>
-                    <option value="M" selected>M</option>
-                    <option value="L">L</option>
+                    ${sizeOptions}
                   </select>
                   <button class="btn-add-red" onclick="addProduct(${item.id}, false)">Agregar al carrito</button>
                 </div>
@@ -1443,25 +1978,130 @@
 
     function filterProducts(cat, btn) {
       document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
       renderCatalog(cat);
     }
+
+    // ABRIR PÁGINA INDIVIDUAL DE CADA PRENDA / ACCESORIO
+    function openProductPage(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('home-view').style.display = 'none';
+      const pdp = document.getElementById('product-detail-view');
+      pdp.style.display = 'block';
+
+      document.getElementById('pdp-breadcrumb-text').innerText = `Inicio / ${item.category} / ${item.name}`;
+      document.getElementById('pdp-category').innerText = `${item.category} // ABBAS STUDIO`;
+      document.getElementById('pdp-title').innerText = item.name;
+
+      const priceHtml = `$${item.price.toLocaleString('es-CL')} CLP` +
+        (item.oldPrice ? ` <span class="price-old" style="font-size:0.95rem;">$${item.oldPrice.toLocaleString('es-CL')}</span>` : '');
+      document.getElementById('pdp-price').innerHTML = priceHtml;
+      document.getElementById('pdp-desc').innerText = item.fullDesc;
+
+      const img = document.getElementById('pdp-img');
+      img.src = item.image;
+      img.alt = item.name;
+      document.getElementById('pdp-media-box').onclick = () => {
+        openLightbox(item.image, `${item.name} — $${item.price.toLocaleString('es-CL')} CLP`);
+      };
+
+      // Especificaciones
+      const specsList = document.getElementById('pdp-specs');
+      specsList.innerHTML = item.specs.map(s => `<li>• ${s}</li>`).join('');
+
+      // Tabla de tallas individual
+      document.getElementById('pdp-table-title').innerText = item.category === 'Accesorios'
+        ? 'Dimensiones del Accesorio (cm)'
+        : 'Tabla de Tallas de la Prenda (cm)';
+
+      const table = document.getElementById('pdp-size-table');
+      const headHtml = `<thead><tr>${item.sizeChart.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>`;
+      const bodyHtml = `<tbody>${item.sizeChart.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      table.innerHTML = headHtml + bodyHtml;
+
+      // Botones de selección de talla
+      selectedPdpSize = item.sizes.includes('M') ? 'M' : item.sizes[0];
+      const selector = document.getElementById('pdp-size-selector');
+      selector.innerHTML = item.sizes.map(s => `
+        <button type="button" class="pdp-size-pill ${s === selectedPdpSize ? 'active' : ''}" onclick="selectPdpSize('${s}', this)">
+          ${s}
+        </button>
+      `).join('');
+
+      document.getElementById('pdp-add-btn').onclick = () => addProductDirect(item, selectedPdpSize, false);
+      document.getElementById('pdp-buy-btn').onclick = () => addProductDirect(item, selectedPdpSize, true);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectPdpSize(size, btn) {
+      selectedPdpSize = size;
+      document.querySelectorAll('.pdp-size-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function goHome(anchor = null, filterCat = null) {
+      document.getElementById('product-detail-view').style.display = 'none';
+      document.getElementById('home-view').style.display = 'block';
+
+      if (filterCat) {
+        const targetBtn = document.querySelector(`.pill-btn[data-cat="${filterCat}"]`);
+        filterProducts(filterCat, targetBtn);
+      }
+
+      if (anchor) {
+        const el = document.querySelector(anchor);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Lightbox / Visualizador de imagen ampliada
+    function openLightbox(src, caption) {
+      const overlay = document.getElementById('lightbox-overlay');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.classList.remove('zoomed');
+      img.src = src;
+      img.alt = caption;
+      cap.innerText = caption;
+      overlay.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      const overlay = document.getElementById('lightbox-overlay');
+      const img = document.getElementById('lightbox-img');
+      img.classList.remove('zoomed');
+      overlay.style.display = 'none';
+    }
+
+    function toggleImageZoom(e) {
+      e.stopPropagation();
+      e.target.classList.toggle('zoomed');
+    }
+
+    function handleLightboxBackdrop(e) {
+      if (e.target.id === 'lightbox-overlay' || e.target.classList.contains('lightbox-img-container')) {
+        closeLightbox();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
 
     function addProduct(id, openCartImmediately) {
       const item = products.find(p => p.id === id);
       const size = document.getElementById(`size-${id}`).value;
-      cart.push({ ...item, size });
-      updateCart();
-      if (openCartImmediately) {
-        toggleCart(true);
-      } else {
-        showToast(`✓ ${item.name} (${size}) agregado al carrito`);
-      }
+      addProductDirect(item, size, openCartImmediately);
     }
 
-    function addSpotlight(openCartImmediately) {
-      const item = products.find(p => p.id === 3);
-      const size = document.getElementById('spotlight-size').value;
+    function addProductDirect(item, size, openCartImmediately) {
       cart.push({ ...item, size });
       updateCart();
       if (openCartImmediately) {
