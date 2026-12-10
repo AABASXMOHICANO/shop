@@ -2280,13 +2280,13 @@
           <h3 style="font-size:1.25rem;font-weight:800;text-transform:uppercase;margin-bottom:1.3rem;">Editar mis datos</h3>
 
           <form class="auth-form" onsubmit="handleUpdateProfile(event)">
-            <div>
+<div>
               <label>Foto de perfil</label>
               <div class="avatar-upload-row">
                 <div class="avatar-preview-circle" id="edit-avatar-preview">AB</div>
                 <div class="avatar-upload-actions">
                   <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                    <label for="edit-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Cambiar foto</label>
+                    <label for="edit-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Subir / cambiar foto</label>
                     <button type="button" class="btn-upload-small" onclick="removeProfileAvatar()">Quitar foto</button>
                   </div>
                   <input type="file" id="edit-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event, 'edit')">
@@ -2298,6 +2298,11 @@
             <div>
               <label for="edit-name">Nombre completo</label>
               <input type="text" id="edit-name" required>
+            </div>
+
+            <div>
+              <label for="edit-birthdate">Fecha de nacimiento (no modificable)</label>
+              <input type="date" id="edit-birthdate" disabled>
             </div>
 
             <div>
