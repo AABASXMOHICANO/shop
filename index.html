@@ -118,11 +118,22 @@
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .btn-header-outline:hover {
       background: var(--ink-black);
       color: #ffffff;
+    }
+
+    .header-mini-avatar {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid currentColor;
     }
 
     /* 3. Hero Minimalista Japonés */
@@ -235,7 +246,7 @@
       color: var(--text-muted);
     }
 
-    /* 4. Cartel Rojo en Movimiento + Easter Egg Gato Corriendo y Saltando */
+    /* 4. Cartel Rojo en Movimiento + Easter Egg Gato Caminando Rápido y Fluido */
     .marquee-wrapper {
       position: relative;
       width: 100%;
@@ -267,94 +278,90 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Easter Egg: Gato negro ágil corriendo y saltando sobre la barra roja */
+    /* Easter Egg: Gato negro caminando rápido y fluido sobre el borde superior (sin saltar) */
     .cat-easter-egg {
       position: absolute;
-      top: -34px;
+      top: -33px;
       left: -80px;
       width: 72px;
-      height: 38px;
+      height: 36px;
       pointer-events: none;
       z-index: 25;
       display: none;
-      will-change: left, transform;
+      will-change: left;
     }
 
     .cat-easter-egg.walking {
       display: block;
-      animation: catSprintAcross 3.2s linear forwards;
+      animation: catWalkFastAcross 4.2s linear forwards;
     }
 
-    @keyframes catSprintAcross {
+    @keyframes catWalkFastAcross {
       0% { left: -80px; }
       100% { left: calc(100% + 80px); }
     }
 
-    @keyframes catJumpArc {
-      0%, 100% { transform: translateY(0px) rotate(2deg) scaleX(1.04) scaleY(0.95); }
-      15% { transform: translateY(-4px) rotate(-14deg) scaleX(1.06) scaleY(0.96); }
-      45% { transform: translateY(-22px) rotate(-6deg) scaleX(1.08) scaleY(0.94); }
-      62% { transform: translateY(-24px) rotate(4deg) scaleX(1.07) scaleY(0.95); }
-      88% { transform: translateY(-5px) rotate(14deg) scaleX(1.04) scaleY(0.97); }
+    /* Ligero balanceo horizontal y vertical mínimo al caminar (nunca cruza la línea roja) */
+    @keyframes catSmoothStride {
+      0%, 100% { transform: translateY(0px); }
+      25% { transform: translateY(-1.2px); }
+      50% { transform: translateY(0px); }
+      75% { transform: translateY(-1.2px); }
     }
 
-    @keyframes frontLegReach {
-      0%, 100% { transform: rotate(22deg); }
-      35% { transform: rotate(-48deg); }
-      70% { transform: rotate(-28deg); }
+    @keyframes frontLegWalkA {
+      0%, 100% { transform: rotate(24deg); }
+      50% { transform: rotate(-28deg); }
     }
 
-    @keyframes frontLegReachAlt {
-      0%, 100% { transform: rotate(10deg); }
-      35% { transform: rotate(-34deg); }
-      70% { transform: rotate(-16deg); }
-    }
-
-    @keyframes backLegPush {
+    @keyframes frontLegWalkB {
       0%, 100% { transform: rotate(-26deg); }
-      35% { transform: rotate(46deg); }
-      70% { transform: rotate(32deg); }
+      50% { transform: rotate(22deg); }
     }
 
-    @keyframes backLegPushAlt {
-      0%, 100% { transform: rotate(-12deg); }
-      35% { transform: rotate(34deg); }
-      70% { transform: rotate(20deg); }
+    @keyframes backLegWalkA {
+      0%, 100% { transform: rotate(-24deg); }
+      50% { transform: rotate(26deg); }
     }
 
-    @keyframes tailStream {
-      0%, 100% { transform: rotate(-12deg); }
-      50% { transform: rotate(16deg); }
+    @keyframes backLegWalkB {
+      0%, 100% { transform: rotate(24deg); }
+      50% { transform: rotate(-26deg); }
     }
 
-    .cat-jump-rig {
+    @keyframes tailSmoothWave {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    .cat-walk-rig {
       transform-origin: 38px 24px;
-      animation: catJumpArc 0.62s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+      animation: catSmoothStride 0.34s ease-in-out infinite;
     }
 
     .cat-front-leg-1 {
-      transform-origin: 50px 23px;
-      animation: frontLegReach 0.62s ease-in-out infinite;
+      transform-origin: 49px 22px;
+      animation: frontLegWalkA 0.34s ease-in-out infinite;
     }
 
     .cat-front-leg-2 {
-      transform-origin: 47px 23px;
-      animation: frontLegReachAlt 0.62s ease-in-out infinite;
+      transform-origin: 46px 22px;
+      animation: frontLegWalkB 0.34s ease-in-out infinite;
     }
 
     .cat-back-leg-1 {
-      transform-origin: 22px 23px;
-      animation: backLegPush 0.62s ease-in-out infinite;
+      transform-origin: 22px 22px;
+      animation: backLegWalkA 0.34s ease-in-out infinite;
     }
 
     .cat-back-leg-2 {
-      transform-origin: 25px 23px;
-      animation: backLegPushAlt 0.62s ease-in-out infinite;
+      transform-origin: 25px 22px;
+      animation: backLegWalkB 0.34s ease-in-out infinite;
     }
 
     .cat-tail-fluid {
       transform-origin: 18px 18px;
-      animation: tailStream 0.62s ease-in-out infinite;
+      animation: tailSmoothWave 0.68s ease-in-out infinite;
     }
 
     /* 5. VISUALIZACIÓN DE PRENDAS (Videos horizontales 16:9) */
@@ -519,7 +526,6 @@
       transform: scale(1.04);
     }
 
-    /* Botón de Favoritos en Tarjeta */
     .fav-btn-card {
       position: absolute;
       top: 10px;
@@ -893,7 +899,7 @@
       color: var(--action-red);
     }
 
-    /* 8. VISTA MI CUENTA (Registro, Inicio de Sesión, Pedidos y Favoritos) */
+    /* 8. VISTA MI CUENTA (Registro, Inicio de Sesión, Foto de Perfil, Datos, Pedidos y Favoritos) */
     #account-view {
       display: none;
       max-width: 1360px;
@@ -903,7 +909,7 @@
     }
 
     .auth-wrapper {
-      max-width: 440px;
+      max-width: 460px;
       margin: 1rem auto 3rem;
       border: 1px solid var(--ink-black);
       padding: 2.5rem 2.2rem;
@@ -938,7 +944,7 @@
     .auth-form {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.95rem;
     }
 
     .auth-form label {
@@ -951,7 +957,9 @@
       margin-bottom: 0.3rem;
     }
 
-    .auth-form input {
+    .auth-form input[type="text"],
+    .auth-form input[type="email"],
+    .auth-form input[type="password"] {
       width: 100%;
       padding: 0.78rem 0.9rem;
       border: 1px solid var(--border-hairline);
@@ -964,9 +972,107 @@
       border-color: var(--ink-black);
     }
 
+    /* Selector y vista previa de foto de perfil */
+    .avatar-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-subtle);
+    }
+
+    .avatar-preview-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-black);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .avatar-preview-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-upload-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .btn-upload-small {
+      display: inline-block;
+      width: fit-content;
+      border: 1px solid var(--ink-black);
+      background: #ffffff;
+      color: var(--ink-black);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .btn-upload-small:hover {
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    /* Medidor de seguridad de contraseña */
+    .pwd-strength-box {
+      margin-top: 0.45rem;
+      display: none;
+    }
+
+    .pwd-meter-track {
+      width: 100%;
+      height: 5px;
+      background: #eaeaea;
+      overflow: hidden;
+      margin-bottom: 0.32rem;
+    }
+
+    .pwd-meter-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .pwd-strength-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .pwd-strength-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 0.12rem;
+    }
+
     .auth-error {
       color: var(--action-red);
       font-size: 0.78rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .auth-success {
+      color: #157347;
+      font-size: 0.8rem;
       font-weight: 600;
       display: none;
     }
@@ -976,16 +1082,52 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.2rem;
       padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--border-hairline);
       margin-bottom: 2rem;
     }
 
+    .account-profile-summary {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .account-avatar-large {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-black);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .account-avatar-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     .account-nav-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.6rem;
       margin-bottom: 2.2rem;
+    }
+
+    .profile-edit-card {
+      max-width: 540px;
+      border: 1px solid var(--border-hairline);
+      padding: 2rem;
+      background: #ffffff;
     }
 
     .orders-list {
@@ -1787,29 +1929,42 @@
       </div>
     </section>
 
-    <!-- 4. Cartel Rojo en Movimiento + Easter Egg Silueta de Gato Corriendo y Saltando -->
+    <!-- 4. Cartel Rojo en Movimiento + Easter Egg Silueta de Gato Caminando Rápido y Fluido (Sin saltar) -->
     <div class="marquee-wrapper">
       <div class="cat-easter-egg" id="cat-easter-egg" aria-hidden="true">
-        <svg viewBox="0 0 80 42" width="72" height="38" xmlns="http://www.w3.org/2000/svg">
-          <g class="cat-jump-rig">
+        <svg viewBox="0 0 80 38" width="72" height="36" xmlns="http://www.w3.org/2000/svg">
+          <g class="cat-walk-rig">
+            <!-- Cola elegante y fluida -->
             <path class="cat-tail-fluid" d="M 19 18 C 11 16, 4 11, 2 5 C 1.5 3.5, 3.8 2.8, 4.8 4.5 C 7 9, 12 13.5, 20 15.5 Z" fill="#000000" />
+
+            <!-- Patas traseras apoyadas sobre el borde -->
             <g class="cat-back-leg-2">
-              <path d="M 24 22 L 19 29 L 13 33 C 12 33.8, 13.2 35.2, 14.5 34.4 L 22 30 L 26.5 23 Z" fill="#000000" />
+              <path d="M 24 22 L 22 29 L 19 34.5 C 18.8 35.3, 20.5 35.8, 21.4 35 L 25 29.5 L 26.8 22.5 Z" fill="#000000" />
             </g>
             <g class="cat-back-leg-1">
-              <path d="M 22 22 L 16 29 L 10 34 C 9 34.8, 10.3 36.2, 11.6 35.3 L 19.5 30.5 L 25 23 Z" fill="#000000" />
+              <path d="M 21 22 L 18 29 L 15 34.5 C 14.8 35.3, 16.5 35.8, 17.4 35 L 21.5 29.5 L 24 22.5 Z" fill="#000000" />
             </g>
+
+            <!-- Patas delanteras apoyadas sobre el borde -->
             <g class="cat-front-leg-2">
-              <path d="M 47 22 L 53 28 L 59 33 C 60 33.8, 58.8 35.2, 57.5 34.4 L 50.5 29.5 L 44.5 23 Z" fill="#000000" />
+              <path d="M 46 22 L 49 29 L 52 34.5 C 52.3 35.3, 50.6 35.8, 49.7 35 L 46 29.5 L 43.8 22.5 Z" fill="#000000" />
             </g>
             <g class="cat-front-leg-1">
-              <path d="M 50 22 L 57 28 L 64 33 C 65 33.8, 63.7 35.2, 62.4 34.4 L 54.5 29.5 L 47.5 23 Z" fill="#000000" />
+              <path d="M 49 22 L 53 29 L 56 34.5 C 56.3 35.3, 54.6 35.8, 53.7 35 L 49.5 29.5 L 46.8 22.5 Z" fill="#000000" />
             </g>
-            <path d="M 18 18.5 C 18 14.5, 25 13.5, 34 14.5 C 41 15.2, 47 13.8, 51 15.5 L 49.5 23.2 C 42 22.5, 31 22.5, 20 22.8 Z" fill="#000000" />
+
+            <!-- Cuerpo esbelto felino -->
+            <path d="M 18 18.5 C 18 14.5, 25 13.5, 34 14.5 C 41 15.2, 47 13.8, 51 15.5 L 49.5 23 C 42 22.3, 31 22.3, 20 22.6 Z" fill="#000000" />
+
+            <!-- Cuello y Cabeza estilizada -->
             <path d="M 46.5 16 C 48.5 12.5, 51 10.5, 54 10.5 L 54 18.5 L 47 19.5 Z" fill="#000000" />
             <ellipse cx="55.5" cy="12.2" rx="5.6" ry="4.6" fill="#000000" />
+
+            <!-- Orejas puntiagudas -->
             <polygon points="51.2,9.2 52.2,3.2 55.4,8" fill="#000000" />
             <polygon points="55.6,8 58.6,3.2 59.5,9.2" fill="#000000" />
+
+            <!-- Hocico y bigotes finos -->
             <ellipse cx="60.2" cy="13.2" rx="2.3" ry="1.7" fill="#000000" />
             <line x1="60.5" y1="13" x2="65.5" y2="12" stroke="#000000" stroke-width="0.65" stroke-linecap="round" />
             <line x1="60.5" y1="13.8" x2="65.2" y2="14.5" stroke="#000000" stroke-width="0.65" stroke-linecap="round" />
@@ -2022,7 +2177,7 @@
     </div>
   </section>
 
-  <!-- 10. VISTA MI CUENTA (Registro, Inicio de Sesión, Pedidos y Favoritos) -->
+  <!-- 10. VISTA MI CUENTA (Registro, Inicio de Sesión, Foto de Perfil, Editar Datos, Pedidos y Favoritos) -->
   <section id="account-view">
     <div class="pdp-breadcrumb">
       <span>Inicio / Mi Cuenta</span>
@@ -2053,6 +2208,18 @@
       <!-- Formulario Registrarse -->
       <form class="auth-form" id="register-form" style="display:none;" onsubmit="handleRegister(event)">
         <div>
+          <label>Foto de perfil (opcional)</label>
+          <div class="avatar-upload-row">
+            <div class="avatar-preview-circle" id="reg-avatar-preview">AB</div>
+            <div class="avatar-upload-actions">
+              <label for="reg-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Subir foto</label>
+              <input type="file" id="reg-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event, 'register')">
+              <span style="font-size:0.7rem;color:var(--text-muted);">JPG, PNG o WEBP</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
           <label for="reg-name">Nombre completo</label>
           <input type="text" id="reg-name" placeholder="Tu nombre" required>
         </div>
@@ -2062,7 +2229,14 @@
         </div>
         <div>
           <label for="reg-pass">Contraseña</label>
-          <input type="password" id="reg-pass" placeholder="Mínimo 4 caracteres" minlength="4" required>
+          <input type="password" id="reg-pass" placeholder="Crea una contraseña" minlength="4" required oninput="updatePasswordMeter(this.value, 'reg')">
+          <div class="pwd-strength-box" id="reg-pwd-box">
+            <div class="pwd-meter-track">
+              <div class="pwd-meter-fill" id="reg-pwd-fill"></div>
+            </div>
+            <span class="pwd-strength-text" id="reg-pwd-label"></span>
+            <span class="pwd-strength-hint" id="reg-pwd-hint"></span>
+          </div>
         </div>
         <p class="auth-error" id="register-error"></p>
         <button type="submit" class="btn-black" style="width:100%;text-align:center;">Crear cuenta</button>
@@ -2072,10 +2246,13 @@
     <!-- Panel de usuario con sesión iniciada -->
     <div id="account-dashboard" style="display:none;">
       <div class="account-header-bar">
-        <div>
-          <span class="eyebrow" style="margin-bottom:0.2rem;display:block;">PERFIL DE MIEMBRO</span>
-          <h2 id="account-welcome-title" style="font-size:1.6rem;font-weight:800;text-transform:uppercase;">Hola</h2>
-          <p id="account-user-email" style="font-size:0.82rem;color:var(--text-muted);"></p>
+        <div class="account-profile-summary">
+          <div class="account-avatar-large" id="account-dashboard-avatar">AB</div>
+          <div>
+            <span class="eyebrow" style="margin-bottom:0.2rem;display:block;">PERFIL DE MIEMBRO</span>
+            <h2 id="account-welcome-title" style="font-size:1.6rem;font-weight:800;text-transform:uppercase;">Hola</h2>
+            <p id="account-user-email" style="font-size:0.82rem;color:var(--text-muted);"></p>
+          </div>
         </div>
         <button class="btn-header-outline" onclick="handleLogout()">Cerrar sesión</button>
       </div>
@@ -2083,6 +2260,7 @@
       <div class="account-nav-tabs">
         <button class="pill-btn active" id="acc-tab-orders" onclick="switchDashboardTab('orders')">Mis Pedidos (<span id="orders-count-badge">0</span>)</button>
         <button class="pill-btn" id="acc-tab-favs" onclick="switchDashboardTab('favs')">Mis Favoritos (<span id="favs-count-badge">0</span>)</button>
+        <button class="pill-btn" id="acc-tab-profile" onclick="switchDashboardTab('profile')">Mis Datos</button>
       </div>
 
       <!-- Subsección Mis Pedidos -->
@@ -2093,6 +2271,58 @@
       <!-- Subsección Mis Favoritos -->
       <div id="dashboard-favs-panel" style="display:none;">
         <div class="products-grid" id="account-favs-grid"></div>
+      </div>
+
+      <!-- Subsección Editar Mis Datos y Foto de Perfil -->
+      <div id="dashboard-profile-panel" style="display:none;">
+        <div class="profile-edit-card">
+          <span class="eyebrow" style="display:block;margin-bottom:0.4rem;">CONFIGURACIÓN DE CUENTA</span>
+          <h3 style="font-size:1.25rem;font-weight:800;text-transform:uppercase;margin-bottom:1.3rem;">Editar mis datos</h3>
+
+          <form class="auth-form" onsubmit="handleUpdateProfile(event)">
+            <div>
+              <label>Foto de perfil</label>
+              <div class="avatar-upload-row">
+                <div class="avatar-preview-circle" id="edit-avatar-preview">AB</div>
+                <div class="avatar-upload-actions">
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                    <label for="edit-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Cambiar foto</label>
+                    <button type="button" class="btn-upload-small" onclick="removeProfileAvatar()">Quitar foto</button>
+                  </div>
+                  <input type="file" id="edit-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event, 'edit')">
+                  <span style="font-size:0.7rem;color:var(--text-muted);">Se guarda automáticamente en tu perfil</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="edit-name">Nombre completo</label>
+              <input type="text" id="edit-name" required>
+            </div>
+
+            <div>
+              <label for="edit-email">Correo electrónico</label>
+              <input type="email" id="edit-email" required>
+            </div>
+
+            <div>
+              <label for="edit-pass">Nueva contraseña (dejar en blanco para mantener la actual)</label>
+              <input type="password" id="edit-pass" placeholder="Escribe una nueva contraseña" minlength="4" oninput="updatePasswordMeter(this.value, 'edit')">
+              <div class="pwd-strength-box" id="edit-pwd-box">
+                <div class="pwd-meter-track">
+                  <div class="pwd-meter-fill" id="edit-pwd-fill"></div>
+                </div>
+                <span class="pwd-strength-text" id="edit-pwd-label"></span>
+                <span class="pwd-strength-hint" id="edit-pwd-hint"></span>
+              </div>
+            </div>
+
+            <p class="auth-error" id="edit-profile-error"></p>
+            <p class="auth-success" id="edit-profile-success"></p>
+
+            <button type="submit" class="btn-black" style="width:100%;text-align:center;">Guardar cambios</button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -2687,6 +2917,8 @@
     let catEasterEggTriggered = false;
     let currentFilter = 'all';
     let currentPdpId = null;
+    let pendingRegisterAvatar = null;
+    let pendingEditAvatar = undefined; // undefined = sin cambios, null = eliminar, string = nueva dataURL
 
     const USERS_STORAGE_KEY = 'abbas_studio_users_v1';
     const CURRENT_USER_KEY = 'abbas_studio_current_user_v1';
@@ -2713,6 +2945,149 @@
       if (!email) return null;
       const db = getUsersDB();
       return db[email] || null;
+    }
+
+    function getUserInitials(name) {
+      if (!name) return 'AB';
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function renderAvatarContent(containerEl, avatarUrl, name) {
+      if (!containerEl) return;
+      if (avatarUrl) {
+        containerEl.innerHTML = `<img src="${avatarUrl}" alt="${name || 'Perfil'}">`;
+      } else {
+        containerEl.innerText = getUserInitials(name);
+      }
+    }
+
+    // Procesar y comprimir imagen de perfil para guardar cómodamente en localStorage
+    function handleAvatarFileChange(event, mode) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxSize = 220;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            }
+          } else {
+            if (height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+          if (mode === 'register') {
+            pendingRegisterAvatar = compressedDataUrl;
+            const nameVal = document.getElementById('reg-name').value;
+            renderAvatarContent(document.getElementById('reg-avatar-preview'), compressedDataUrl, nameVal);
+          } else if (mode === 'edit') {
+            pendingEditAvatar = compressedDataUrl;
+            const nameVal = document.getElementById('edit-name').value;
+            renderAvatarContent(document.getElementById('edit-avatar-preview'), compressedDataUrl, nameVal);
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeProfileAvatar() {
+      pendingEditAvatar = null;
+      const nameVal = document.getElementById('edit-name').value;
+      renderAvatarContent(document.getElementById('edit-avatar-preview'), null, nameVal);
+    }
+
+    // Evaluador de seguridad de contraseña
+    function evaluatePasswordStrength(pwd) {
+      if (!pwd) return null;
+      let score = 0;
+      const missing = [];
+
+      if (pwd.length >= 8) {
+        score += 1;
+      } else {
+        missing.push('mínimo 8 caracteres');
+      }
+
+      if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) {
+        score += 1;
+      } else {
+        missing.push('mayúsculas y minúsculas');
+      }
+
+      if (/\d/.test(pwd)) {
+        score += 1;
+      } else {
+        missing.push('un número');
+      }
+
+      if (/[^A-Za-z0-9]/.test(pwd)) {
+        score += 1;
+      } else {
+        missing.push('un símbolo (!@#$...)');
+      }
+
+      if (pwd.length < 6 || score <= 1) {
+        return {
+          level: 'Poco segura',
+          color: '#d91e1e',
+          width: '33%',
+          hint: missing.length ? `Te recomendamos agregar: ${missing.slice(0, 2).join(', ')}.` : ''
+        };
+      } else if (score === 2 || score === 3) {
+        return {
+          level: 'Seguridad media',
+          color: '#d97706',
+          width: '66%',
+          hint: missing.length ? `Para hacerla más fuerte agrega: ${missing.join(', ')}.` : 'Contraseña aceptable.'
+        };
+      } else {
+        return {
+          level: 'Contraseña segura',
+          color: '#157347',
+          width: '100%',
+          hint: 'Excelente combinación de longitud, letras, números y símbolos.'
+        };
+      }
+    }
+
+    function updatePasswordMeter(value, prefix) {
+      const box = document.getElementById(`${prefix}-pwd-box`);
+      const fill = document.getElementById(`${prefix}-pwd-fill`);
+      const label = document.getElementById(`${prefix}-pwd-label`);
+      const hint = document.getElementById(`${prefix}-pwd-hint`);
+
+      if (!value) {
+        box.style.display = 'none';
+        return;
+      }
+
+      const result = evaluatePasswordStrength(value);
+      box.style.display = 'block';
+      fill.style.width = result.width;
+      fill.style.backgroundColor = result.color;
+      label.style.color = result.color;
+      label.innerText = `Nivel: ${result.level}`;
+      hint.innerText = result.hint;
     }
 
     function getActiveFavorites() {
@@ -2787,7 +3162,10 @@
       if (!btn) return;
       if (user) {
         const firstName = user.name.trim().split(' ')[0];
-        btn.innerText = `Mi cuenta (${firstName})`;
+        const avatarHtml = user.avatar
+          ? `<img src="${user.avatar}" alt="${firstName}" class="header-mini-avatar">`
+          : '';
+        btn.innerHTML = `${avatarHtml}<span>Mi cuenta (${firstName})</span>`;
       } else {
         btn.innerText = 'Mi cuenta';
       }
@@ -2837,7 +3215,6 @@
         return;
       }
 
-      // Migrar favoritos de invitado si tenía alguno
       let guestFavs = [];
       try {
         guestFavs = JSON.parse(localStorage.getItem(GUEST_FAVS_KEY)) || [];
@@ -2849,6 +3226,7 @@
         name,
         email,
         password,
+        avatar: pendingRegisterAvatar || null,
         orders: [],
         favorites: guestFavs
       };
@@ -2856,6 +3234,7 @@
       saveUsersDB(db);
       localStorage.setItem(CURRENT_USER_KEY, email);
       localStorage.removeItem(GUEST_FAVS_KEY);
+      pendingRegisterAvatar = null;
 
       updateHeaderAccountButton();
       renderCatalog(currentFilter);
@@ -2908,6 +3287,7 @@
       dashBox.style.display = 'block';
       document.getElementById('account-welcome-title').innerText = `Hola, ${user.name}`;
       document.getElementById('account-user-email').innerText = user.email;
+      renderAvatarContent(document.getElementById('account-dashboard-avatar'), user.avatar, user.name);
 
       renderAccountDashboard();
       switchDashboardTab(activeTab);
@@ -2916,20 +3296,92 @@
     function switchDashboardTab(tab) {
       const ordersBtn = document.getElementById('acc-tab-orders');
       const favsBtn = document.getElementById('acc-tab-favs');
+      const profileBtn = document.getElementById('acc-tab-profile');
+
       const ordersPanel = document.getElementById('dashboard-orders-panel');
       const favsPanel = document.getElementById('dashboard-favs-panel');
+      const profilePanel = document.getElementById('dashboard-profile-panel');
+
+      [ordersBtn, favsBtn, profileBtn].forEach(b => b.classList.remove('active'));
+      [ordersPanel, favsPanel, profilePanel].forEach(p => p.style.display = 'none');
 
       if (tab === 'orders') {
         ordersBtn.classList.add('active');
-        favsBtn.classList.remove('active');
         ordersPanel.style.display = 'block';
-        favsPanel.style.display = 'none';
-      } else {
+      } else if (tab === 'favs') {
         favsBtn.classList.add('active');
-        ordersBtn.classList.remove('active');
         favsPanel.style.display = 'block';
-        ordersPanel.style.display = 'none';
+      } else if (tab === 'profile') {
+        profileBtn.classList.add('active');
+        profilePanel.style.display = 'block';
+        loadProfileEditForm();
       }
+    }
+
+    function loadProfileEditForm() {
+      const user = getCurrentUser();
+      if (!user) return;
+      pendingEditAvatar = undefined;
+      document.getElementById('edit-name').value = user.name;
+      document.getElementById('edit-email').value = user.email;
+      document.getElementById('edit-pass').value = '';
+      document.getElementById('edit-pwd-box').style.display = 'none';
+      document.getElementById('edit-profile-error').style.display = 'none';
+      document.getElementById('edit-profile-success').style.display = 'none';
+      renderAvatarContent(document.getElementById('edit-avatar-preview'), user.avatar, user.name);
+    }
+
+    function handleUpdateProfile(e) {
+      e.preventDefault();
+      const oldEmail = getCurrentUserEmail();
+      if (!oldEmail) return;
+
+      const db = getUsersDB();
+      const user = db[oldEmail];
+      if (!user) return;
+
+      const newName = document.getElementById('edit-name').value.trim();
+      const newEmail = document.getElementById('edit-email').value.trim().toLowerCase();
+      const newPass = document.getElementById('edit-pass').value;
+
+      const errEl = document.getElementById('edit-profile-error');
+      const okEl = document.getElementById('edit-profile-success');
+      errEl.style.display = 'none';
+      okEl.style.display = 'none';
+
+      if (newEmail !== oldEmail && db[newEmail]) {
+        errEl.innerText = 'El nuevo correo ya está registrado por otra cuenta.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      const updatedUser = {
+        ...user,
+        name: newName,
+        email: newEmail,
+        password: newPass ? newPass : user.password,
+        avatar: pendingEditAvatar !== undefined ? pendingEditAvatar : user.avatar
+      };
+
+      if (newEmail !== oldEmail) {
+        delete db[oldEmail];
+      }
+      db[newEmail] = updatedUser;
+      saveUsersDB(db);
+      localStorage.setItem(CURRENT_USER_KEY, newEmail);
+
+      pendingEditAvatar = undefined;
+      document.getElementById('edit-pass').value = '';
+      document.getElementById('edit-pwd-box').style.display = 'none';
+
+      updateHeaderAccountButton();
+      document.getElementById('account-welcome-title').innerText = `Hola, ${updatedUser.name}`;
+      document.getElementById('account-user-email').innerText = updatedUser.email;
+      renderAvatarContent(document.getElementById('account-dashboard-avatar'), updatedUser.avatar, updatedUser.name);
+
+      okEl.innerText = '✓ Tus datos han sido actualizados correctamente.';
+      okEl.style.display = 'block';
+      showToast('✓ Perfil actualizado');
     }
 
     function renderAccountDashboard() {
@@ -3026,7 +3478,7 @@
       addProductDirect(item, size, color, false);
     }
 
-    // --- EASTER EGG GATO ---
+    // --- EASTER EGG GATO (Solo caminando rápido y fluido, sin saltar) ---
     function triggerCatEasterEggOnce() {
       if (catEasterEggTriggered) return;
       catEasterEggTriggered = true;
@@ -3392,14 +3844,12 @@
         return;
       }
 
-      // Calcular total final
       const subtotal = cart.reduce((acc, it) => acc + it.price, 0);
       const discount = (activePrize && activePrize.type === 'percent')
         ? Math.round(subtotal * (activePrize.value / 100))
         : 0;
       const finalTotal = subtotal - discount;
 
-      // Guardar pedido en la cuenta del usuario si tiene sesión iniciada
       const email = getCurrentUserEmail();
       if (email) {
         const db = getUsersDB();
@@ -3558,7 +4008,7 @@
         openModal();
       }, 1800);
 
-      // Easter Egg: Silueta de gato negro corriendo y saltando sobre la barra roja (1 sola vez)
+      // Easter Egg: Silueta de gato negro caminando rápido y fluido sobre la barra roja (1 sola vez)
       setTimeout(() => {
         triggerCatEasterEggOnce();
       }, 5500);
