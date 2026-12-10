@@ -278,6 +278,7 @@
       100% { transform: translateX(-50%); }
     }
 
+    /* Easter Egg: Gato negro caminando rápido y fluido sobre el borde superior (sin saltar) */
     .cat-easter-egg {
       position: absolute;
       top: -33px;
@@ -362,7 +363,7 @@
       animation: tailSmoothWave 0.68s ease-in-out infinite;
     }
 
-    /* 5. VISUALIZACIÓN DE PRENDAS */
+    /* 5. VISUALIZACIÓN DE PRENDAS (Videos horizontales 16:9) */
     .inspiration-section {
       max-width: 1360px;
       margin: 0 auto;
@@ -427,7 +428,7 @@
       text-transform: uppercase;
     }
 
-    /* 6. Catálogo Completo */
+    /* 6. Catálogo Completo (Prendas + Accesorios) */
     .catalog-section {
       max-width: 1360px;
       margin: 0 auto;
@@ -897,7 +898,7 @@
       color: var(--action-red);
     }
 
-    /* 8. VISTA MI CUENTA (Registro, Inicio de Sesión, Pedidos, Favoritos, Datos y Amigos) */
+    /* 8. VISTA MI CUENTA (Registro, Inicio de Sesión, Foto de Perfil, Datos, Pedidos, Favoritos y Amigos) */
     #account-view {
       display: none;
       max-width: 1360px;
@@ -1128,81 +1129,88 @@
       background: #ffffff;
     }
 
-    /* Estilos Sección Mis Amigos */
+    /* SECCIÓN MIS AMIGOS Y MENSAJERÍA */
     .friends-layout {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 2.2rem;
+      grid-template-columns: 360px 1fr;
+      gap: 2rem;
       align-items: start;
     }
 
-    .friends-panel-box {
+    .friends-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .friend-box {
       border: 1px solid var(--border-hairline);
-      padding: 1.6rem;
+      padding: 1.35rem;
       background: #ffffff;
-      margin-bottom: 1.4rem;
     }
 
     .friend-code-banner {
       border: 1px solid var(--ink-black);
       background: var(--surface-subtle);
-      padding: 1rem 1.2rem;
+      padding: 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-bottom: 1.4rem;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
     }
 
     .friend-code-value {
       font-family: 'Space Mono', monospace;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       letter-spacing: 0.08em;
     }
 
-    .add-friend-row {
+    .friend-add-form {
       display: flex;
       gap: 0.5rem;
+      margin-top: 0.6rem;
     }
 
-    .add-friend-row input {
+    .friend-add-form input {
       flex: 1;
-      padding: 0.72rem 0.9rem;
+      padding: 0.65rem 0.8rem;
       border: 1px solid var(--border-hairline);
       font-family: 'Space Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
     }
 
-    .add-friend-row input:focus {
+    .friend-add-form input:focus {
       outline: none;
       border-color: var(--ink-black);
     }
 
-    .friend-row-item {
+    .friend-list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.8rem;
-      padding: 0.85rem 0;
+      gap: 0.7rem;
+      padding: 0.75rem 0;
       border-bottom: 1px solid var(--border-hairline);
     }
 
-    .friend-row-item:last-child {
+    .friend-list-item:last-child {
       border-bottom: none;
+      padding-bottom: 0;
     }
 
-    .friend-mini-info {
+    .friend-user-meta {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
+      min-width: 0;
     }
 
-    .friend-mini-avatar {
-      width: 38px;
-      height: 38px;
+    .friend-avatar-sm {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--ink-black);
       background: var(--surface-subtle);
@@ -1211,122 +1219,157 @@
       justify-content: center;
       overflow: hidden;
       font-family: 'Space Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       flex-shrink: 0;
     }
 
-    .friend-mini-avatar img {
+    .friend-avatar-sm img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .btn-accept-sm {
+    .friend-req-actions {
+      display: flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .btn-accept-req {
       background: var(--ink-black);
       color: #ffffff;
       border: 1px solid var(--ink-black);
-      padding: 0.35rem 0.75rem;
-      font-size: 0.7rem;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
     }
 
-    .btn-reject-sm {
+    .btn-reject-req {
       background: #ffffff;
       color: var(--action-red);
       border: 1px solid var(--action-red);
-      padding: 0.35rem 0.75rem;
-      font-size: 0.7rem;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
     }
 
-    .chat-box-container {
+    .btn-chat-friend {
+      background: #ffffff;
+      color: var(--ink-black);
+      border: 1px solid var(--ink-black);
+      padding: 0.38rem 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-chat-friend.active,
+    .btn-chat-friend:hover {
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    /* Panel de Chat entre amigos */
+    .friend-chat-panel {
       border: 1px solid var(--ink-black);
       background: #ffffff;
       display: flex;
       flex-direction: column;
-      height: 460px;
+      height: 520px;
     }
 
-    .chat-box-header {
-      padding: 1rem 1.25rem;
+    .chat-panel-header {
+      padding: 1rem 1.3rem;
       border-bottom: 1px solid var(--border-hairline);
-      background: var(--surface-subtle);
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      justify-content: space-between;
+      background: var(--surface-subtle);
     }
 
     .chat-messages-area {
       flex: 1;
-      padding: 1.2rem;
+      padding: 1.3rem;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      background: #ffffff;
+      gap: 0.75rem;
+    }
+
+    .chat-empty-state {
+      margin: auto;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      max-width: 280px;
+    }
+
+    .chat-bubble-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 74%;
+    }
+
+    .chat-bubble-row.mine {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .chat-bubble-row.theirs {
+      align-self: flex-start;
+      align-items: flex-start;
     }
 
     .chat-bubble {
-      max-width: 78%;
-      padding: 0.65rem 0.9rem;
-      font-size: 0.83rem;
-      line-height: 1.4;
-      border: 1px solid var(--border-hairline);
+      padding: 0.65rem 0.95rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      border: 1px solid var(--ink-black);
+      word-break: break-word;
     }
 
-    .chat-bubble.mine {
-      align-self: flex-end;
+    .chat-bubble-row.mine .chat-bubble {
       background: var(--ink-black);
       color: #ffffff;
-      border-color: var(--ink-black);
     }
 
-    .chat-bubble.theirs {
-      align-self: flex-start;
+    .chat-bubble-row.theirs .chat-bubble {
       background: var(--surface-subtle);
       color: var(--ink-black);
     }
 
-    .chat-bubble-time {
-      display: block;
+    .chat-timestamp {
       font-family: 'Space Mono', monospace;
-      font-size: 0.62rem;
-      opacity: 0.65;
-      margin-top: 0.25rem;
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      margin-top: 0.22rem;
     }
 
-    .chat-input-form {
-      display: flex;
+    .chat-input-bar {
+      padding: 0.9rem 1.1rem;
       border-top: 1px solid var(--border-hairline);
+      display: flex;
+      gap: 0.6rem;
+      background: #ffffff;
     }
 
-    .chat-input-form input {
+    .chat-input-bar input {
       flex: 1;
-      border: none;
-      padding: 0.85rem 1rem;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border-hairline);
       font-family: inherit;
       font-size: 0.85rem;
     }
 
-    .chat-input-form input:focus {
+    .chat-input-bar input:focus {
       outline: none;
-    }
-
-    .chat-input-form button {
-      background: var(--ink-black);
-      color: #ffffff;
-      border: none;
-      padding: 0 1.4rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      cursor: pointer;
+      border-color: var(--ink-black);
     }
 
     .orders-list {
@@ -2073,6 +2116,7 @@
       .hero-left { padding: 3rem 1.5rem; border-right: none; }
       .videos-grid, .lookbook-grid { grid-template-columns: 1fr; }
       .catalog-section, .inspiration-section, .lookbook-section, .club-faq-wrap, #product-detail-view, #account-view { padding: 3rem 1.5rem; }
+      .friend-chat-panel { height: 420px; }
     }
   </style>
 </head>
@@ -2128,7 +2172,7 @@
       </div>
     </section>
 
-    <!-- 4. Cartel Rojo en Movimiento + Easter Egg Gato Caminando Rápido y Fluido -->
+    <!-- 4. Cartel Rojo en Movimiento + Easter Egg Silueta de Gato Caminando Rápido y Fluido (Sin saltar) -->
     <div class="marquee-wrapper">
       <div class="cat-easter-egg" id="cat-easter-egg" aria-hidden="true">
         <svg viewBox="0 0 80 38" width="72" height="36" xmlns="http://www.w3.org/2000/svg">
@@ -2363,7 +2407,7 @@
     </div>
   </section>
 
-  <!-- 10. VISTA MI CUENTA -->
+  <!-- 10. VISTA MI CUENTA (Registro, Inicio de Sesión, Pedidos, Favoritos, Mis Amigos y Mis Datos) -->
   <section id="account-view">
     <div class="pdp-breadcrumb">
       <span>Inicio / Mi Cuenta</span>
@@ -2391,7 +2435,7 @@
         <button type="submit" class="btn-black" style="width:100%;text-align:center;">Ingresar a mi cuenta</button>
       </form>
 
-      <!-- Formulario Registrarse (sin foto de perfil opcional) -->
+      <!-- Formulario Registrarse (sin foto de perfil, solo se carga desde Mis datos) -->
       <form class="auth-form" id="register-form" style="display:none;" onsubmit="handleRegister(event)">
         <div>
           <label for="reg-name">Nombre completo</label>
@@ -2448,64 +2492,67 @@
         <div class="products-grid" id="account-favs-grid"></div>
       </div>
 
-      <!-- Subsección Mis Amigos -->
+      <!-- Subsección Mis Amigos y Mensajería -->
       <div id="dashboard-friends-panel" style="display:none;">
         <div class="friends-layout">
-          <!-- Columna izquierda: Código, Agregar amigo, Solicitudes y Lista de amigos -->
-          <div>
-            <div class="friend-code-banner">
-              <div>
-                <span class="eyebrow" style="display:block;margin-bottom:0.2rem;">IDENTIFICADOR SOCIAL</span>
-                <div>Tu código de amigo es <span class="friend-code-value" id="my-friend-code-text">ABBAS-0000</span></div>
+          <div class="friends-sidebar">
+            <!-- Código de amigo propio -->
+            <div class="friend-box">
+              <span class="field-mini-label">Tu código de amigo es</span>
+              <div class="friend-code-banner">
+                <span class="friend-code-value" id="my-friend-code">ABBAS-0000</span>
+                <button type="button" class="btn-upload-small" onclick="copyFriendCode()">Copiar código</button>
               </div>
-              <button type="button" class="btn-header-outline" onclick="copyMyFriendCode()">Copiar código</button>
+              <p style="font-size:0.74rem;color:var(--text-muted);margin-top:0.55rem;">
+                Comparte este código para recibir solicitudes y conversar dentro de ABBAS STUDIO.
+              </p>
             </div>
 
-            <div class="friends-panel-box">
-              <span class="eyebrow" style="display:block;margin-bottom:0.5rem;">CONECTAR</span>
-              <h3 style="font-size:1rem;font-weight:800;text-transform:uppercase;margin-bottom:0.8rem;">Agregar amigo por código</h3>
-              <form class="add-friend-row" onsubmit="handleSendFriendRequest(event)">
-                <input type="text" id="friend-code-input" placeholder="Ej: ABBAS-4821" required>
-                <button type="submit" class="btn-black" style="padding:0.72rem 1.2rem;">Enviar solicitud</button>
+            <!-- Agregar amigo por código -->
+            <div class="friend-box">
+              <span class="field-mini-label">Agregar amigo por código</span>
+              <form class="friend-add-form" onsubmit="sendFriendRequestByCode(event)">
+                <input type="text" id="friend-code-input" placeholder="ABBAS-XXXX" required>
+                <button type="submit" class="btn-black" style="padding:0.65rem 1rem;">Enviar</button>
               </form>
               <p class="auth-error" id="friend-req-error" style="margin-top:0.5rem;"></p>
               <p class="auth-success" id="friend-req-success" style="margin-top:0.5rem;"></p>
             </div>
 
-            <div class="friends-panel-box">
-              <span class="eyebrow" style="display:block;margin-bottom:0.4rem;">BANDEJA DE ENTRADA</span>
-              <h3 style="font-size:1rem;font-weight:800;text-transform:uppercase;margin-bottom:0.7rem;">Solicitudes pendientes (<span id="pending-reqs-count">0</span>)</h3>
-              <div id="pending-requests-list"></div>
+            <!-- Solicitudes pendientes -->
+            <div class="friend-box">
+              <span class="field-mini-label">Solicitudes pendientes (<span id="pending-reqs-count">0</span>)</span>
+              <div id="pending-requests-list" style="margin-top:0.5rem;"></div>
             </div>
 
-            <div class="friends-panel-box">
-              <span class="eyebrow" style="display:block;margin-bottom:0.4rem;">COMUNIDAD</span>
-              <h3 style="font-size:1rem;font-weight:800;text-transform:uppercase;margin-bottom:0.7rem;">Tus amigos</h3>
-              <div id="friends-list-container"></div>
+            <!-- Lista de amigos -->
+            <div class="friend-box">
+              <span class="field-mini-label">Tus amigos (<span id="friends-list-count">0</span>)</span>
+              <div id="friends-list-container" style="margin-top:0.5rem;"></div>
             </div>
           </div>
 
-          <!-- Columna derecha: Mensajes entre amigos -->
-          <div>
-            <div class="chat-box-container">
-              <div class="chat-box-header" id="chat-box-header">
-                <span style="font-family:'Space Mono',monospace;font-size:0.76rem;color:var(--text-muted);">SELECCIONA UN AMIGO PARA ENVIAR MENSAJES</span>
-              </div>
-              <div class="chat-messages-area" id="chat-messages-area">
-                <p style="color:var(--text-muted);font-size:0.84rem;text-align:center;margin-top:3rem;">
-                  Agrega amigos con su código para conversar y compartir looks de ABBAS STUDIO.
-                </p>
-              </div>
-              <form class="chat-input-form" id="chat-input-form" style="display:none;" onsubmit="handleSendChatMessage(event)">
-                <input type="text" id="chat-message-input" placeholder="Escribe un mensaje..." required autocomplete="off">
-                <button type="submit">Enviar</button>
-              </form>
+          <!-- Panel de chat entre amigos -->
+          <div class="friend-chat-panel">
+            <div class="chat-panel-header" id="chat-panel-header">
+              <span style="font-family:'Space Mono',monospace;font-size:0.76rem;font-weight:700;text-transform:uppercase;">Mensajes entre amigos</span>
             </div>
+
+            <div class="chat-messages-area" id="chat-messages-area">
+              <div class="chat-empty-state">
+                Selecciona un amigo de tu lista para iniciar o continuar una conversación.
+              </div>
+            </div>
+
+            <form class="chat-input-bar" id="chat-input-form" style="display:none;" onsubmit="sendFriendMessage(event)">
+              <input type="text" id="chat-message-input" placeholder="Escribe un mensaje..." autocomplete="off" required>
+              <button type="submit" class="btn-black" style="padding:0.7rem 1.3rem;">Enviar</button>
+            </form>
           </div>
         </div>
       </div>
 
-      <!-- Subsección Editar Mis Datos y Foto de Perfil (único lugar para subir foto) -->
+      <!-- Subsección Editar Mis Datos y Foto de Perfil -->
       <div id="dashboard-profile-panel" style="display:none;">
         <div class="profile-edit-card">
           <span class="eyebrow" style="display:block;margin-bottom:0.4rem;">CONFIGURACIÓN DE CUENTA</span>
@@ -3139,7 +3186,7 @@
       }
     ];
 
-    // --- ESTADO GLOBAL Y GESTIÓN DE CUENTAS, AMIGOS Y MENSAJES (localStorage) ---
+    // --- ESTADO GLOBAL Y GESTIÓN DE CUENTAS / AMIGOS / MENSAJES (localStorage) ---
     let cart = [];
     let activePrize = null;
     let selectedPdpSize = "M";
@@ -3150,7 +3197,7 @@
     let currentFilter = 'all';
     let currentPdpId = null;
     let pendingEditAvatar = undefined;
-    let selectedChatFriendEmail = null;
+    let activeChatFriendEmail = null;
 
     const USERS_STORAGE_KEY = 'abbas_studio_users_v1';
     const CURRENT_USER_KEY = 'abbas_studio_current_user_v1';
@@ -3160,7 +3207,7 @@
     function generateUniqueFriendCode(db) {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let code = '';
-      const existingCodes = new Set(Object.values(db).map(u => u.friendCode));
+      const existingCodes = new Set(Object.values(db).map(u => u.friendCode).filter(Boolean));
       do {
         let suffix = '';
         for (let i = 0; i < 4; i++) {
@@ -3171,6 +3218,35 @@
       return code;
     }
 
+    function ensureUserStructure(user, db) {
+      let changed = false;
+      if (!user.friendCode) {
+        user.friendCode = generateUniqueFriendCode(db);
+        changed = true;
+      }
+      if (!Array.isArray(user.friends)) {
+        user.friends = [];
+        changed = true;
+      }
+      if (!Array.isArray(user.incomingRequests)) {
+        user.incomingRequests = [];
+        changed = true;
+      }
+      if (!Array.isArray(user.outgoingRequests)) {
+        user.outgoingRequests = [];
+        changed = true;
+      }
+      if (!Array.isArray(user.orders)) {
+        user.orders = [];
+        changed = true;
+      }
+      if (!Array.isArray(user.favorites)) {
+        user.favorites = [];
+        changed = true;
+      }
+      return changed;
+    }
+
     function getUsersDB() {
       let db = {};
       try {
@@ -3178,25 +3254,11 @@
       } catch {
         db = {};
       }
-      // Garantizar compatibilidad con cuentas creadas anteriormente (asignar friendCode, friends y pendingRequests si faltan)
-      let mutated = false;
-      Object.keys(db).forEach(email => {
-        if (!db[email].friendCode) {
-          db[email].friendCode = generateUniqueFriendCode(db);
-          mutated = true;
-        }
-        if (!Array.isArray(db[email].friends)) {
-          db[email].friends = [];
-          mutated = true;
-        }
-        if (!Array.isArray(db[email].pendingRequests)) {
-          db[email].pendingRequests = [];
-          mutated = true;
-        }
+      let dirty = false;
+      Object.values(db).forEach(u => {
+        if (ensureUserStructure(u, db)) dirty = true;
       });
-      if (mutated) {
-        saveUsersDB(db);
-      }
+      if (dirty) saveUsersDB(db);
       return db;
     }
 
@@ -3212,12 +3274,12 @@
       }
     }
 
-    function saveMessagesDB(msgDb) {
-      localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(msgDb));
+    function saveMessagesDB(msgs) {
+      localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(msgs));
     }
 
-    function getConversationKey(emailA, emailB) {
-      return [emailA.toLowerCase(), emailB.toLowerCase()].sort().join('__');
+    function getThreadKey(emailA, emailB) {
+      return [emailA.toLowerCase(), emailB.toLowerCase()].sort().join('::');
     }
 
     function getCurrentUserEmail() {
@@ -3247,7 +3309,7 @@
       }
     }
 
-    // Procesar y comprimir imagen de perfil exclusivamente desde "Mis Datos"
+    // Procesar y comprimir imagen de perfil (solo desde Mis datos)
     function handleAvatarFileChange(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -3500,16 +3562,15 @@
         guestFavs = [];
       }
 
-      const friendCode = generateUniqueFriendCode(db);
-
       db[email] = {
         name,
         email,
         password,
         avatar: null,
-        friendCode,
+        friendCode: generateUniqueFriendCode(db),
         friends: [],
-        pendingRequests: [],
+        incomingRequests: [],
+        outgoingRequests: [],
         orders: [],
         favorites: guestFavs
       };
@@ -3517,7 +3578,7 @@
       saveUsersDB(db);
       localStorage.setItem(CURRENT_USER_KEY, email);
       localStorage.removeItem(GUEST_FAVS_KEY);
-      selectedChatFriendEmail = null;
+      activeChatFriendEmail = null;
 
       updateHeaderAccountButton();
       renderCatalog(currentFilter);
@@ -3541,7 +3602,7 @@
       }
 
       localStorage.setItem(CURRENT_USER_KEY, email);
-      selectedChatFriendEmail = null;
+      activeChatFriendEmail = null;
       updateHeaderAccountButton();
       renderCatalog(currentFilter);
       renderAccountView('orders');
@@ -3550,7 +3611,7 @@
 
     function handleLogout() {
       localStorage.removeItem(CURRENT_USER_KEY);
-      selectedChatFriendEmail = null;
+      activeChatFriendEmail = null;
       updateHeaderAccountButton();
       renderCatalog(currentFilter);
       renderAccountView();
@@ -3571,7 +3632,7 @@
       authBox.style.display = 'none';
       dashBox.style.display = 'block';
       document.getElementById('account-welcome-title').innerText = `Hola, ${user.name}`;
-      document.getElementById('account-user-email').innerText = user.email;
+      document.getElementById('account-user-email').innerText = `${user.email} • Código: ${user.friendCode}`;
       renderAvatarContent(document.getElementById('account-dashboard-avatar'), user.avatar, user.name);
 
       renderAccountDashboard();
@@ -3601,7 +3662,7 @@
       } else if (tab === 'friends') {
         friendsBtn.classList.add('active');
         friendsPanel.style.display = 'block';
-        renderFriendsPanel();
+        renderFriendsSection();
       } else if (tab === 'profile') {
         profileBtn.classList.add('active');
         profilePanel.style.display = 'block';
@@ -3609,272 +3670,312 @@
       }
     }
 
-    // --- LÓGICA DE MIS AMIGOS Y MENSAJERÍA ---
-    function copyMyFriendCode() {
+    // --- FUNCIONES DE AMIGOS, CÓDIGO, SOLICITUDES Y MENSAJERÍA ---
+    function copyFriendCode() {
       const user = getCurrentUser();
-      if (!user) return;
+      if (!user || !user.friendCode) return;
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(user.friendCode).then(() => {
-          showToast(`✓ Código ${user.friendCode} copiado`);
+          showToast(`✓ Código copiado: ${user.friendCode}`);
         }).catch(() => {
-          showToast(`Tu código es ${user.friendCode}`);
+          fallbackCopyText(user.friendCode);
         });
       } else {
-        showToast(`Tu código es ${user.friendCode}`);
+        fallbackCopyText(user.friendCode);
       }
     }
 
-    function handleSendFriendRequest(e) {
+    function fallbackCopyText(text) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`✓ Código copiado: ${text}`);
+    }
+
+    function sendFriendRequestByCode(e) {
       e.preventDefault();
+      const myEmail = getCurrentUserEmail();
+      if (!myEmail) return;
+
       const inputEl = document.getElementById('friend-code-input');
+      const rawCode = inputEl.value.trim().toUpperCase();
       const errEl = document.getElementById('friend-req-error');
       const okEl = document.getElementById('friend-req-success');
       errEl.style.display = 'none';
       okEl.style.display = 'none';
 
-      const targetCode = inputEl.value.trim().toUpperCase();
-      const currentEmail = getCurrentUserEmail();
-      if (!currentEmail) return;
-
       const db = getUsersDB();
-      const me = db[currentEmail];
+      const me = db[myEmail];
       if (!me) return;
 
-      if (targetCode === me.friendCode) {
-        errEl.innerText = 'No puedes enviarte una solicitud a tu propio código.';
+      if (rawCode === me.friendCode) {
+        errEl.innerText = 'No puedes agregarte a ti mismo.';
         errEl.style.display = 'block';
         return;
       }
 
-      const targetEmail = Object.keys(db).find(em => db[em].friendCode === targetCode);
-      if (!targetEmail) {
-        errEl.innerText = 'No se encontró ninguna cuenta con ese código de amigo.';
+      const targetUser = Object.values(db).find(u => u.friendCode === rawCode);
+      if (!targetUser) {
+        errEl.innerText = 'No se encontró ningún usuario con ese código.';
         errEl.style.display = 'block';
         return;
       }
 
-      const targetUser = db[targetEmail];
-
-      if (me.friends.includes(targetEmail)) {
+      if (me.friends.includes(targetUser.email)) {
         errEl.innerText = `${targetUser.name} ya está en tu lista de amigos.`;
         errEl.style.display = 'block';
         return;
       }
 
-      if (targetUser.pendingRequests.includes(currentEmail)) {
-        errEl.innerText = 'Ya enviaste una solicitud pendiente a este usuario.';
+      if (me.outgoingRequests.includes(targetUser.email)) {
+        errEl.innerText = `Ya enviaste una solicitud pendiente a ${targetUser.name}.`;
         errEl.style.display = 'block';
         return;
       }
 
-      // Si el otro usuario ya nos había enviado solicitud, aceptarla automáticamente
-      if (me.pendingRequests.includes(targetEmail)) {
-        acceptFriendRequest(targetEmail);
+      // Si el otro usuario ya nos había enviado solicitud, se aceptan mutuamente
+      if (me.incomingRequests.includes(targetUser.email)) {
+        acceptFriendRequest(targetUser.email);
         inputEl.value = '';
-        okEl.innerText = `✓ ¡Ahora tú y ${targetUser.name} son amigos!`;
-        okEl.style.display = 'block';
         return;
       }
 
-      targetUser.pendingRequests.push(currentEmail);
+      me.outgoingRequests.push(targetUser.email);
+      targetUser.incomingRequests.push(me.email);
       saveUsersDB(db);
+
       inputEl.value = '';
-      okEl.innerText = `✓ Solicitud de amistad enviada a ${targetUser.name}.`;
+      okEl.innerText = `✓ Solicitud enviada a ${targetUser.name}.`;
       okEl.style.display = 'block';
+      renderFriendsSection();
       showToast(`Solicitud enviada a ${targetUser.name}`);
     }
 
     function acceptFriendRequest(senderEmail) {
-      const currentEmail = getCurrentUserEmail();
-      if (!currentEmail) return;
+      const myEmail = getCurrentUserEmail();
+      if (!myEmail) return;
+
       const db = getUsersDB();
-      const me = db[currentEmail];
+      const me = db[myEmail];
       const sender = db[senderEmail];
       if (!me || !sender) return;
 
-      me.pendingRequests = me.pendingRequests.filter(em => em !== senderEmail);
-      sender.pendingRequests = sender.pendingRequests.filter(em => em !== currentEmail);
+      me.incomingRequests = me.incomingRequests.filter(em => em !== senderEmail);
+      me.outgoingRequests = me.outgoingRequests.filter(em => em !== senderEmail);
+      sender.outgoingRequests = sender.outgoingRequests.filter(em => em !== myEmail);
+      sender.incomingRequests = sender.incomingRequests.filter(em => em !== myEmail);
 
       if (!me.friends.includes(senderEmail)) me.friends.push(senderEmail);
-      if (!sender.friends.includes(currentEmail)) sender.friends.push(currentEmail);
+      if (!sender.friends.includes(myEmail)) sender.friends.push(myEmail);
 
       saveUsersDB(db);
+      activeChatFriendEmail = senderEmail;
       renderAccountDashboard();
-      renderFriendsPanel();
-      showToast(`✓ Aceptaste la solicitud de ${sender.name}`);
+      renderFriendsSection();
+      showToast(`✓ Ahora eres amigo/a de ${sender.name}`);
     }
 
     function rejectFriendRequest(senderEmail) {
-      const currentEmail = getCurrentUserEmail();
-      if (!currentEmail) return;
+      const myEmail = getCurrentUserEmail();
+      if (!myEmail) return;
+
       const db = getUsersDB();
-      const me = db[currentEmail];
+      const me = db[myEmail];
+      const sender = db[senderEmail];
       if (!me) return;
 
-      me.pendingRequests = me.pendingRequests.filter(em => em !== senderEmail);
+      me.incomingRequests = me.incomingRequests.filter(em => em !== senderEmail);
+      if (sender) {
+        sender.outgoingRequests = sender.outgoingRequests.filter(em => em !== myEmail);
+      }
+
       saveUsersDB(db);
-      renderAccountDashboard();
-      renderFriendsPanel();
+      renderFriendsSection();
       showToast('Solicitud rechazada');
     }
 
-    function renderFriendsPanel() {
-      const currentEmail = getCurrentUserEmail();
-      if (!currentEmail) return;
+    function renderFriendsSection() {
+      const myEmail = getCurrentUserEmail();
+      if (!myEmail) return;
+
       const db = getUsersDB();
-      const me = db[currentEmail];
+      const me = db[myEmail];
       if (!me) return;
 
-      document.getElementById('my-friend-code-text').innerText = me.friendCode;
-      document.getElementById('friends-count-badge').innerText = me.friends.length;
-      document.getElementById('pending-reqs-count').innerText = me.pendingRequests.length;
+      document.getElementById('my-friend-code').innerText = me.friendCode;
 
-      // Render Solicitudes Pendientes
-      const pendingContainer = document.getElementById('pending-requests-list');
-      if (me.pendingRequests.length === 0) {
-        pendingContainer.innerHTML = `<p style="font-size:0.8rem;color:var(--text-muted);">No tienes solicitudes pendientes.</p>`;
+      const incoming = (me.incomingRequests || []).filter(em => db[em]);
+      const outgoing = (me.outgoingRequests || []).filter(em => db[em]);
+      const totalPending = incoming.length + outgoing.length;
+      document.getElementById('pending-reqs-count').innerText = totalPending;
+
+      const pendingEl = document.getElementById('pending-requests-list');
+      if (totalPending === 0) {
+        pendingEl.innerHTML = `<p style="font-size:0.78rem;color:var(--text-muted);">No tienes solicitudes pendientes.</p>`;
       } else {
-        pendingContainer.innerHTML = me.pendingRequests.map(senderEmail => {
-          const sender = db[senderEmail];
-          if (!sender) return '';
-          const avatarHtml = sender.avatar
-            ? `<img src="${sender.avatar}" alt="${sender.name}">`
-            : getUserInitials(sender.name);
-          return `
-            <div class="friend-row-item">
-              <div class="friend-mini-info">
-                <div class="friend-mini-avatar">${avatarHtml}</div>
-                <div>
-                  <strong style="font-size:0.84rem;">${sender.name}</strong><br>
-                  <span style="font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--text-muted);">${sender.friendCode}</span>
+        let html = '';
+        incoming.forEach(em => {
+          const u = db[em];
+          const avatarHtml = u.avatar ? `<img src="${u.avatar}" alt="${u.name}">` : getUserInitials(u.name);
+          html += `
+            <div class="friend-list-item">
+              <div class="friend-user-meta">
+                <div class="friend-avatar-sm">${avatarHtml}</div>
+                <div style="min-width:0;">
+                  <strong style="font-size:0.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.name}</strong>
+                  <span style="font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--text-muted);">${u.friendCode}</span>
                 </div>
               </div>
-              <div style="display:flex;gap:0.4rem;">
-                <button type="button" class="btn-accept-sm" onclick="acceptFriendRequest('${senderEmail}')">Aceptar</button>
-                <button type="button" class="btn-reject-sm" onclick="rejectFriendRequest('${senderEmail}')">Rechazar</button>
+              <div class="friend-req-actions">
+                <button type="button" class="btn-accept-req" onclick="acceptFriendRequest('${u.email}')">Aceptar</button>
+                <button type="button" class="btn-reject-req" onclick="rejectFriendRequest('${u.email}')">Rechazar</button>
               </div>
             </div>
           `;
-        }).join('');
+        });
+        outgoing.forEach(em => {
+          const u = db[em];
+          const avatarHtml = u.avatar ? `<img src="${u.avatar}" alt="${u.name}">` : getUserInitials(u.name);
+          html += `
+            <div class="friend-list-item">
+              <div class="friend-user-meta">
+                <div class="friend-avatar-sm">${avatarHtml}</div>
+                <div style="min-width:0;">
+                  <strong style="font-size:0.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.name}</strong>
+                  <span style="font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--text-muted);">Enviada • Esperando</span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        pendingEl.innerHTML = html;
       }
 
-      // Render Lista de Amigos
+      // Lista de amigos confirmados
+      const validFriends = (me.friends || []).filter(em => db[em]);
+      document.getElementById('friends-list-count').innerText = validFriends.length;
+      document.getElementById('friends-count-badge').innerText = validFriends.length;
+
       const friendsContainer = document.getElementById('friends-list-container');
-      if (me.friends.length === 0) {
-        friendsContainer.innerHTML = `<p style="font-size:0.8rem;color:var(--text-muted);">Aún no tienes amigos agregados.</p>`;
-        selectedChatFriendEmail = null;
-        renderFriendChat();
+      if (validFriends.length === 0) {
+        friendsContainer.innerHTML = `<p style="font-size:0.78rem;color:var(--text-muted);">Aún no tienes amigos agregados.</p>`;
+        activeChatFriendEmail = null;
       } else {
-        if (!selectedChatFriendEmail || !me.friends.includes(selectedChatFriendEmail)) {
-          selectedChatFriendEmail = me.friends[0];
+        if (!activeChatFriendEmail || !validFriends.includes(activeChatFriendEmail)) {
+          activeChatFriendEmail = validFriends[0];
         }
-        friendsContainer.innerHTML = me.friends.map(fEmail => {
-          const friend = db[fEmail];
-          if (!friend) return '';
-          const isSelected = fEmail === selectedChatFriendEmail;
-          const avatarHtml = friend.avatar
-            ? `<img src="${friend.avatar}" alt="${friend.name}">`
-            : getUserInitials(friend.name);
+        friendsContainer.innerHTML = validFriends.map(em => {
+          const f = db[em];
+          const avatarHtml = f.avatar ? `<img src="${f.avatar}" alt="${f.name}">` : getUserInitials(f.name);
+          const isActiveChat = activeChatFriendEmail === f.email;
           return `
-            <div class="friend-row-item" style="${isSelected ? 'background:var(--surface-subtle);padding-left:0.5rem;padding-right:0.5rem;' : ''}">
-              <div class="friend-mini-info">
-                <div class="friend-mini-avatar">${avatarHtml}</div>
-                <div>
-                  <strong style="font-size:0.84rem;">${friend.name}</strong><br>
-                  <span style="font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--text-muted);">${friend.friendCode}</span>
+            <div class="friend-list-item">
+              <div class="friend-user-meta">
+                <div class="friend-avatar-sm">${avatarHtml}</div>
+                <div style="min-width:0;">
+                  <strong style="font-size:0.82rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</strong>
+                  <span style="font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--text-muted);">${f.friendCode}</span>
                 </div>
               </div>
-              <button type="button" class="btn-header-outline" style="padding:0.35rem 0.7rem;font-size:0.68rem;${isSelected ? 'background:#000;color:#fff;' : ''}" onclick="openChatWithFriend('${fEmail}')">
-                ${isSelected ? 'Chateando' : 'Mensaje'}
-              </button>
+              <button type="button" class="btn-chat-friend ${isActiveChat ? 'active' : ''}" onclick="openFriendChat('${f.email}')">Mensaje</button>
             </div>
           `;
         }).join('');
-        renderFriendChat();
       }
+
+      renderFriendChatPanel();
     }
 
-    function openChatWithFriend(friendEmail) {
-      selectedChatFriendEmail = friendEmail;
-      renderFriendsPanel();
+    function openFriendChat(friendEmail) {
+      activeChatFriendEmail = friendEmail;
+      renderFriendsSection();
     }
 
-    function renderFriendChat() {
-      const headerEl = document.getElementById('chat-box-header');
+    function renderFriendChatPanel() {
+      const myEmail = getCurrentUserEmail();
+      const db = getUsersDB();
+      const headerEl = document.getElementById('chat-panel-header');
       const areaEl = document.getElementById('chat-messages-area');
       const formEl = document.getElementById('chat-input-form');
 
-      const currentEmail = getCurrentUserEmail();
-      if (!currentEmail || !selectedChatFriendEmail) {
-        headerEl.innerHTML = `<span style="font-family:'Space Mono',monospace;font-size:0.76rem;color:var(--text-muted);">SELECCIONA UN AMIGO PARA ENVIAR MENSAJES</span>`;
-        areaEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.84rem;text-align:center;margin-top:3rem;">Agrega amigos con su código para conversar y compartir looks de ABBAS STUDIO.</p>`;
+      if (!myEmail || !activeChatFriendEmail || !db[activeChatFriendEmail]) {
+        headerEl.innerHTML = `<span style="font-family:'Space Mono',monospace;font-size:0.76rem;font-weight:700;text-transform:uppercase;">Mensajes entre amigos</span>`;
+        areaEl.innerHTML = `<div class="chat-empty-state">Agrega un amigo por su código y acepta solicitudes para conversar aquí.</div>`;
         formEl.style.display = 'none';
         return;
       }
 
-      const db = getUsersDB();
-      const friend = db[selectedChatFriendEmail];
-      if (!friend) return;
-
-      const avatarHtml = friend.avatar
-        ? `<img src="${friend.avatar}" alt="${friend.name}">`
-        : getUserInitials(friend.name);
+      const friend = db[activeChatFriendEmail];
+      const avatarHtml = friend.avatar ? `<img src="${friend.avatar}" alt="${friend.name}">` : getUserInitials(friend.name);
 
       headerEl.innerHTML = `
-        <div class="friend-mini-avatar">${avatarHtml}</div>
-        <div>
-          <strong style="font-size:0.86rem;text-transform:uppercase;">${friend.name}</strong><br>
-          <span style="font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--text-muted);">${friend.friendCode}</span>
+        <div style="display:flex;align-items:center;gap:0.7rem;">
+          <div class="friend-avatar-sm">${avatarHtml}</div>
+          <div>
+            <strong style="font-size:0.86rem;display:block;text-transform:uppercase;">${friend.name}</strong>
+            <span style="font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--text-muted);">${friend.friendCode}</span>
+          </div>
         </div>
       `;
 
-      const msgDb = getMessagesDB();
-      const convKey = getConversationKey(currentEmail, selectedChatFriendEmail);
-      const messages = msgDb[convKey] || [];
+      formEl.style.display = 'flex';
+      const msgsDB = getMessagesDB();
+      const threadKey = getThreadKey(myEmail, activeChatFriendEmail);
+      const messages = msgsDB[threadKey] || [];
 
       if (messages.length === 0) {
-        areaEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.82rem;text-align:center;margin-top:2.5rem;">Envía el primer mensaje a ${friend.name}.</p>`;
+        areaEl.innerHTML = `<div class="chat-empty-state">Aún no hay mensajes con ${friend.name}. ¡Envía el primer saludo!</div>`;
       } else {
         areaEl.innerHTML = messages.map(m => {
-          const isMine = m.sender === currentEmail;
+          const isMine = m.sender === myEmail;
           return `
-            <div class="chat-bubble ${isMine ? 'mine' : 'theirs'}">
-              ${m.text}
-              <span class="chat-bubble-time">${m.time}</span>
+            <div class="chat-bubble-row ${isMine ? 'mine' : 'theirs'}">
+              <div class="chat-bubble">${escapeHtml(m.text)}</div>
+              <span class="chat-timestamp">${m.time}</span>
             </div>
           `;
         }).join('');
         areaEl.scrollTop = areaEl.scrollHeight;
       }
-
-      formEl.style.display = 'flex';
     }
 
-    function handleSendChatMessage(e) {
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function sendFriendMessage(e) {
       e.preventDefault();
+      const myEmail = getCurrentUserEmail();
+      if (!myEmail || !activeChatFriendEmail) return;
+
       const inputEl = document.getElementById('chat-message-input');
       const text = inputEl.value.trim();
-      const currentEmail = getCurrentUserEmail();
-      if (!text || !currentEmail || !selectedChatFriendEmail) return;
+      if (!text) return;
 
-      const msgDb = getMessagesDB();
-      const convKey = getConversationKey(currentEmail, selectedChatFriendEmail);
-      if (!Array.isArray(msgDb[convKey])) {
-        msgDb[convKey] = [];
-      }
+      const msgsDB = getMessagesDB();
+      const threadKey = getThreadKey(myEmail, activeChatFriendEmail);
+      if (!msgsDB[threadKey]) msgsDB[threadKey] = [];
 
       const now = new Date();
       const timeStr = now.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
 
-      msgDb[convKey].push({
-        sender: currentEmail,
+      msgsDB[threadKey].push({
+        sender: myEmail,
         text,
         time: timeStr
       });
 
-      saveMessagesDB(msgDb);
+      saveMessagesDB(msgsDB);
       inputEl.value = '';
-      renderFriendChat();
+      renderFriendChatPanel();
     }
 
     function loadProfileEditForm() {
@@ -3924,12 +4025,27 @@
 
       if (newEmail !== oldEmail) {
         delete db[oldEmail];
-        // Actualizar referencias en listas de amigos y solicitudes
-        Object.keys(db).forEach(em => {
-          db[em].friends = db[em].friends.map(f => f === oldEmail ? newEmail : f);
-          db[em].pendingRequests = db[em].pendingRequests.map(r => r === oldEmail ? newEmail : r);
+        // Actualizar referencias en listas de amigos y mensajes si cambió el correo
+        Object.values(db).forEach(other => {
+          other.friends = (other.friends || []).map(em => em === oldEmail ? newEmail : em);
+          other.incomingRequests = (other.incomingRequests || []).map(em => em === oldEmail ? newEmail : em);
+          other.outgoingRequests = (other.outgoingRequests || []).map(em => em === oldEmail ? newEmail : em);
         });
+
+        const msgsDB = getMessagesDB();
+        const updatedMsgs = {};
+        Object.keys(msgsDB).forEach(key => {
+          const parts = key.split('::');
+          const mappedParts = parts.map(p => p === oldEmail ? newEmail : p);
+          const newKey = mappedParts.sort().join('::');
+          updatedMsgs[newKey] = msgsDB[key].map(m => ({
+            ...m,
+            sender: m.sender === oldEmail ? newEmail : m.sender
+          }));
+        });
+        saveMessagesDB(updatedMsgs);
       }
+
       db[newEmail] = updatedUser;
       saveUsersDB(db);
       localStorage.setItem(CURRENT_USER_KEY, newEmail);
@@ -3940,7 +4056,7 @@
 
       updateHeaderAccountButton();
       document.getElementById('account-welcome-title').innerText = `Hola, ${updatedUser.name}`;
-      document.getElementById('account-user-email').innerText = updatedUser.email;
+      document.getElementById('account-user-email').innerText = `${updatedUser.email} • Código: ${updatedUser.friendCode}`;
       renderAvatarContent(document.getElementById('account-dashboard-avatar'), updatedUser.avatar, updatedUser.name);
 
       okEl.innerText = '✓ Tus datos han sido actualizados correctamente.';
@@ -3954,11 +4070,11 @@
 
       const orders = user.orders || [];
       const favIds = user.favorites || [];
-      const friends = user.friends || [];
+      const friendsCount = (user.friends || []).length;
 
       document.getElementById('orders-count-badge').innerText = orders.length;
       document.getElementById('favs-count-badge').innerText = favIds.length;
-      document.getElementById('friends-count-badge').innerText = friends.length;
+      document.getElementById('friends-count-badge').innerText = friendsCount;
 
       // Render Pedidos
       const ordersListEl = document.getElementById('account-orders-list');
@@ -4174,4 +4290,411 @@
         </button>
       `).join('');
 
-      document.getElementById
+      document.getElementById('pdp-add-btn').onclick = () => addProductDirect(item, selectedPdpSize, selectedPdpColor, false);
+      document.getElementById('pdp-buy-btn').onclick = () => addProductDirect(item, selectedPdpSize, selectedPdpColor, true);
+
+      updatePdpFavButton(item.id);
+      document.getElementById('pdp-fav-btn').onclick = () => toggleFavorite(item.id);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectPdpSize(size, btn) {
+      selectedPdpSize = size;
+      document.querySelectorAll('.pdp-size-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectPdpColor(colorName, btn) {
+      selectedPdpColor = colorName;
+      document.querySelectorAll('.pdp-color-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function goHome(anchor = null, filterCat = null) {
+      currentPdpId = null;
+      hideAllViews();
+      document.getElementById('home-view').style.display = 'block';
+
+      if (filterCat) {
+        const targetBtn = document.querySelector(`.pill-btn[data-cat="${filterCat}"]`);
+        filterProducts(filterCat, targetBtn);
+      }
+
+      if (anchor) {
+        const el = document.querySelector(anchor);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function openLightbox(src, caption) {
+      const overlay = document.getElementById('lightbox-overlay');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.classList.remove('zoomed');
+      img.src = src;
+      img.alt = caption;
+      cap.innerText = caption;
+      overlay.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      const overlay = document.getElementById('lightbox-overlay');
+      const img = document.getElementById('lightbox-img');
+      img.classList.remove('zoomed');
+      overlay.style.display = 'none';
+    }
+
+    function toggleImageZoom(e) {
+      e.stopPropagation();
+      e.target.classList.toggle('zoomed');
+    }
+
+    function handleLightboxBackdrop(e) {
+      if (e.target.id === 'lightbox-overlay' || e.target.classList.contains('lightbox-img-container')) {
+        closeLightbox();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeCrossSell();
+        closeFlightModal();
+      }
+    });
+
+    function addProduct(id, openCartImmediately) {
+      const item = products.find(p => p.id === id);
+      const size = document.getElementById(`size-${id}`).value;
+      const color = document.getElementById(`color-${id}`).value;
+      addProductDirect(item, size, color, openCartImmediately);
+    }
+
+    function addProductDirect(item, size, color, openCartImmediately) {
+      const newEntry = {
+        ...item,
+        basePrice: item.price,
+        size,
+        color,
+        bundleDiscountApplied: false
+      };
+      cart.push(newEntry);
+      const triggerCartIndex = cart.length - 1;
+      updateCart();
+
+      if (item.id === 19 || item.id === 7) {
+        const partnerId = item.id === 19 ? 7 : 19;
+        const partnerItem = products.find(p => p.id === partnerId);
+        const partnerDiscountedPrice = Math.round(partnerItem.price * 0.9);
+
+        activeCrossSellOffer = {
+          triggerCartIndex,
+          partnerItem,
+          partnerDiscountedPrice
+        };
+
+        document.getElementById('cs-title').innerText = item.id === 19
+          ? 'Completa el conjunto con el Top'
+          : 'Completa el conjunto con el Pantalón';
+        document.getElementById('cs-sub').innerHTML =
+          `Lleva el conjunto completo y obtén un <strong>10% de descuento en cada una de las dos prendas</strong>.`;
+        document.getElementById('cs-img').src = partnerItem.image;
+        document.getElementById('cs-img').alt = partnerItem.name;
+        document.getElementById('cs-name').innerText = partnerItem.name;
+        document.getElementById('cs-new-price').innerText = `$${partnerDiscountedPrice.toLocaleString('es-CL')} CLP`;
+        document.getElementById('cs-old-price').innerText = `$${partnerItem.price.toLocaleString('es-CL')} CLP`;
+        document.getElementById('cross-sell-color').innerHTML = buildColorSelectOptions(color);
+
+        pendingCartOpenAfterCrossSell = openCartImmediately;
+        showToast(`✓ ${item.name} (${size} • ${color}) agregado`);
+        document.getElementById('cross-sell-modal').style.display = 'flex';
+        return;
+      }
+
+      if (openCartImmediately) {
+        toggleCart(true);
+      } else {
+        showToast(`✓ ${item.name} (${size} • ${color}) agregado`);
+      }
+    }
+
+    function acceptCrossSell() {
+      if (!activeCrossSellOffer) return;
+      const { triggerCartIndex, partnerItem, partnerDiscountedPrice } = activeCrossSellOffer;
+      const size = document.getElementById('cross-sell-size').value;
+      const color = document.getElementById('cross-sell-color').value;
+
+      if (cart[triggerCartIndex] && !cart[triggerCartIndex].bundleDiscountApplied) {
+        const firstItem = cart[triggerCartIndex];
+        firstItem.price = Math.round(firstItem.basePrice * 0.9);
+        firstItem.name = `${firstItem.name} (10% OFF Conjunto)`;
+        firstItem.bundleDiscountApplied = true;
+      }
+
+      cart.push({
+        ...partnerItem,
+        basePrice: partnerItem.price,
+        name: `${partnerItem.name} (10% OFF Conjunto)`,
+        price: partnerDiscountedPrice,
+        size,
+        color,
+        bundleDiscountApplied: true
+      });
+
+      activeCrossSellOffer = null;
+      updateCart();
+      document.getElementById('cross-sell-modal').style.display = 'none';
+      showToast(`✓ Conjunto aplicado: 10% OFF en ambas prendas`);
+
+      if (pendingCartOpenAfterCrossSell) {
+        pendingCartOpenAfterCrossSell = false;
+        toggleCart(true);
+      }
+    }
+
+    function closeCrossSell() {
+      activeCrossSellOffer = null;
+      document.getElementById('cross-sell-modal').style.display = 'none';
+      if (pendingCartOpenAfterCrossSell) {
+        pendingCartOpenAfterCrossSell = false;
+        toggleCart(true);
+      }
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      document.getElementById('cart-count').innerText = cart.length;
+      const list = document.getElementById('cart-list');
+      list.innerHTML = '';
+      let subtotal = 0;
+
+      if (cart.length === 0) {
+        list.innerHTML = '<p style="color:#666;font-size:0.84rem;margin-top:2rem;">Tu carrito está vacío.</p>';
+      } else {
+        cart.forEach((item, idx) => {
+          subtotal += item.price;
+          list.innerHTML += `
+            <div class="cart-item">
+              <img src="${item.image}" alt="${item.name}">
+              <div style="flex:1;">
+                <h4 style="font-size:0.82rem;">${item.name}</h4>
+                <span style="font-size:0.73rem;color:#666;">Talla ${item.size} • Color ${item.color}<br>$${item.price.toLocaleString('es-CL')} CLP</span>
+              </div>
+              <button onclick="removeItem(${idx})" style="background:none;border:none;color:#000;text-decoration:underline;cursor:pointer;font-size:0.72rem;">Quitar</button>
+            </div>
+          `;
+        });
+      }
+
+      let discount = 0;
+      const rewardTag = document.getElementById('reward-tag');
+      const discountRow = document.getElementById('discount-row');
+
+      if (activePrize) {
+        rewardTag.style.display = 'block';
+        rewardTag.innerText = `BENEFICIO ACTIVO: ${activePrize.label} (${activePrize.code})`;
+        if (activePrize.type === 'percent') {
+          discount = Math.round(subtotal * (activePrize.value / 100));
+          discountRow.style.display = 'flex';
+          document.getElementById('discount-label').innerText = `Descuento (${activePrize.value}%)`;
+        } else {
+          discountRow.style.display = 'none';
+        }
+      }
+
+      document.getElementById('subtotal-val').innerText = subtotal.toLocaleString('es-CL');
+      document.getElementById('discount-val').innerText = discount.toLocaleString('es-CL');
+      document.getElementById('total-val').innerText = (subtotal - discount).toLocaleString('es-CL');
+    }
+
+    function toggleCart(forceOpen = null) {
+      const overlay = document.getElementById('cart-overlay');
+      overlay.style.display = forceOpen === true ? 'flex' : (overlay.style.display === 'flex' ? 'none' : 'flex');
+      updateCart();
+    }
+
+    function checkoutNow() {
+      if (cart.length === 0) {
+        alert('Agrega al menos una prenda a tu carrito.');
+        return;
+      }
+
+      const subtotal = cart.reduce((acc, it) => acc + it.price, 0);
+      const discount = (activePrize && activePrize.type === 'percent')
+        ? Math.round(subtotal * (activePrize.value / 100))
+        : 0;
+      const finalTotal = subtotal - discount;
+
+      const email = getCurrentUserEmail();
+      if (email) {
+        const db = getUsersDB();
+        if (db[email]) {
+          const now = new Date();
+          const formattedDate = now.toLocaleDateString('es-CL', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+          });
+          db[email].orders.unshift({
+            id: Math.floor(100000 + Math.random() * 900000),
+            date: formattedDate,
+            total: finalTotal,
+            status: 'En preparación',
+            items: cart.map(it => ({
+              name: it.name,
+              size: it.size,
+              color: it.color,
+              price: it.price,
+              image: it.image
+            }))
+          });
+          saveUsersDB(db);
+          if (document.getElementById('account-view').style.display === 'block') {
+            renderAccountDashboard();
+          }
+        }
+      }
+
+      cart = [];
+      updateCart();
+      toggleCart(false);
+
+      const flightModal = document.getElementById('flight-modal');
+      const orbitLine = flightModal.querySelector('.flight-orbit-line');
+      orbitLine.style.animation = 'none';
+      orbitLine.offsetHeight;
+      orbitLine.style.animation = null;
+
+      flightModal.style.display = 'flex';
+    }
+
+    function closeFlightModal() {
+      document.getElementById('flight-modal').style.display = 'none';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function subscribeFromClub(e) {
+      e.preventDefault();
+      document.getElementById('club-confirm').style.display = 'block';
+    }
+
+    const prizes = [
+      { label: "10% OFF", type: "percent", value: 10, code: "ABBAS10", bg: "#ffffff", text: "#000000" },
+      { label: "ENVÍO GRATIS", type: "shipping", value: 0, code: "ENVIOFREE", bg: "#000000", text: "#ffffff" },
+      { label: "15% OFF", type: "percent", value: 15, code: "ABBAS15", bg: "#ffffff", text: "#000000" },
+      { label: "REGALO SORPRESA", type: "gift", value: 0, code: "ABBASGIFT", bg: "#000000", text: "#ffffff" },
+      { label: "20% OFF", type: "percent", value: 20, code: "ABBAS20", bg: "#ffffff", text: "#000000" },
+      { label: "5% OFF", type: "percent", value: 5, code: "ABBAS5", bg: "#000000", text: "#ffffff" }
+    ];
+
+    let spun = false;
+
+    function drawWheel() {
+      const canvas = document.getElementById('wheel-canvas');
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = cx;
+      const arc = (2 * Math.PI) / prizes.length;
+
+      prizes.forEach((seg, i) => {
+        const angle = i * arc;
+        ctx.beginPath();
+        ctx.fillStyle = seg.bg;
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, angle, angle + arc);
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#000000";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = seg.text;
+        ctx.font = "bold 9.5px 'Space Mono', monospace";
+        ctx.fillText(seg.label, radius - 14, 3);
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 16, 0, 2 * Math.PI);
+      ctx.fillStyle = "#000000";
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+    }
+
+    function openModal() {
+      document.getElementById('subscribe-modal').style.display = 'flex';
+      drawWheel();
+    }
+
+    function closeModal() {
+      document.getElementById('subscribe-modal').style.display = 'none';
+    }
+
+    function goToWheel(e) {
+      e.preventDefault();
+      document.getElementById('modal-step-1').style.display = 'none';
+      document.getElementById('modal-step-2').style.display = 'flex';
+      drawWheel();
+    }
+
+    function spinNow() {
+      if (spun) return;
+      spun = true;
+      const btn = document.getElementById('spin-btn');
+      btn.disabled = true;
+      btn.style.opacity = '0.45';
+
+      const winIndex = Math.floor(Math.random() * prizes.length);
+      const segDeg = 360 / prizes.length;
+      const targetAngle = 360 * 5 + (270 - (winIndex * segDeg + segDeg / 2));
+
+      const canvas = document.getElementById('wheel-canvas');
+      canvas.style.transform = `rotate(${targetAngle}deg)`;
+
+      setTimeout(() => {
+        activePrize = prizes[winIndex];
+        const box = document.getElementById('prize-box');
+        box.style.display = 'block';
+        box.innerHTML = `
+          OBTUVISTE: <strong>${activePrize.label}</strong><br>
+          CÓDIGO: <strong>${activePrize.code}</strong><br>
+          <span>(Aplicado automáticamente en tu carrito)</span>
+        `;
+        updateCart();
+      }, 4300);
+    }
+
+    window.addEventListener('load', () => {
+      updateHeaderAccountButton();
+      renderCatalog();
+      setTimeout(() => {
+        openModal();
+      }, 1800);
+
+      // Easter Egg: Silueta de gato negro caminando rápido y fluido sobre la barra roja (1 sola vez)
+      setTimeout(() => {
+        triggerCatEasterEggOnce();
+      }, 5500);
+    });
+  </script>
+</body>
+</html>
