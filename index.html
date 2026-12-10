@@ -959,12 +959,20 @@
 
     .auth-form input[type="text"],
     .auth-form input[type="email"],
-    .auth-form input[type="password"] {
+    .auth-form input[type="password"],
+    .auth-form input[type="date"] {
       width: 100%;
       padding: 0.78rem 0.9rem;
       border: 1px solid var(--border-hairline);
       font-family: inherit;
       font-size: 0.86rem;
+      background-color: #ffffff;
+    }
+
+    .auth-form input:disabled {
+      background-color: var(--surface-subtle);
+      color: var(--text-muted);
+      cursor: not-allowed;
     }
 
     .auth-form input:focus {
