@@ -660,7 +660,6 @@
       color: var(--ink-black);
     }
 
-    /* Tabla de tallas individual de cada prenda */
     .size-table-wrap {
       margin: 1.8rem 0;
     }
@@ -898,7 +897,106 @@
       color: var(--text-muted);
     }
 
-    /* 10. LIGHTBOX / VISOR DE IMAGEN AMPLIADA */
+    /* 10. MODAL DE RECOMENDACIÓN CON DESCUENTO (CROSS-SELL) */
+    .cross-sell-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 360;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .cross-sell-card {
+      background: #ffffff;
+      border: 1.5px solid var(--ink-black);
+      max-width: 480px;
+      width: 100%;
+      padding: 2.2rem 2rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .cross-sell-badge {
+      display: inline-block;
+      background: var(--ink-black);
+      color: #ffffff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+
+    .cross-sell-card h3 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+    }
+
+    .cross-sell-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .cross-sell-product {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border: 1px solid var(--border-hairline);
+      padding: 0.9rem;
+      text-align: left;
+      margin-bottom: 1.3rem;
+      background: var(--surface-subtle);
+    }
+
+    .cross-sell-product img {
+      width: 82px;
+      height: 92px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 0.3rem;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .cross-sell-details h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .cross-sell-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cross-sell-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .btn-skip-offer {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding-top: 0.3rem;
+    }
+
+    /* 11. LIGHTBOX / VISOR DE IMAGEN AMPLIADA */
     .lightbox-overlay {
       display: none;
       position: fixed;
@@ -973,7 +1071,7 @@
       color: var(--text-muted);
     }
 
-    /* 11. POP-UP SUSCRIPCIÓN + RULETA */
+    /* 12. POP-UP SUSCRIPCIÓN + RULETA */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -1100,7 +1198,7 @@
       font-size: 0.78rem;
     }
 
-    /* 12. Drawer Carrito */
+    /* 13. Drawer Carrito */
     .cart-overlay {
       display: none;
       position: fixed;
@@ -1350,8 +1448,8 @@
           <h2>Colección Completa</h2>
         </div>
         <div class="filter-pills">
-          <button class="pill-btn active" data-cat="all" onclick="filterProducts('all', this)">Todo (18)</button>
-          <button class="pill-btn" data-cat="Bottoms" onclick="filterProducts('Bottoms', this)">Bottoms (5)</button>
+          <button class="pill-btn active" data-cat="all" onclick="filterProducts('all', this)">Todo (19)</button>
+          <button class="pill-btn" data-cat="Bottoms" onclick="filterProducts('Bottoms', this)">Bottoms (6)</button>
           <button class="pill-btn" data-cat="Tops" onclick="filterProducts('Tops', this)">Tops & Chaquetas (3)</button>
           <button class="pill-btn" data-cat="Accesorios" onclick="filterProducts('Accesorios', this)">Accesorios (10)</button>
         </div>
@@ -1481,7 +1579,43 @@
     </div>
   </section>
 
-  <!-- 10. LIGHTBOX / VISOR DE IMAGEN AMPLIADA -->
+  <!-- 10. MODAL DE RECOMENDACIÓN CON DESCUENTO (CROSS-SELL) -->
+  <div class="cross-sell-overlay" id="cross-sell-modal">
+    <div class="cross-sell-card">
+      <button class="close-popup" onclick="closeCrossSell()" aria-label="Cerrar">&times;</button>
+      <span class="cross-sell-badge">COMPLETA EL LOOK • 20% OFF EXCLUSIVO</span>
+      <h3>Combina tu pantalón con este top</h3>
+      <p class="cross-sell-sub">
+        Por agregar el <strong>Pantalón wide leg desmontable negro deslavado</strong>, llévate el Top Cuello Mao con precio preferencial.
+      </p>
+
+      <div class="cross-sell-product">
+        <img src="top-cuello-alto.png" alt="Top Cuello Mao & Cintas Utilitarias">
+        <div class="cross-sell-details">
+          <h4>Top Cuello Mao & Cintas Utilitarias</h4>
+          <div class="cross-sell-prices">
+            <span class="price-now">$35.990 CLP</span>
+            <span class="price-old">$44.990 CLP</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <label for="cross-sell-size" style="font-size:0.74rem;font-weight:700;">TALLA:</label>
+            <select class="size-select" id="cross-sell-size">
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="cross-sell-actions">
+        <button class="btn-add-red" onclick="acceptCrossSell()">Agregar Top con 20% OFF al carrito</button>
+        <button class="btn-skip-offer" onclick="closeCrossSell()">Continuar sin el descuento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. LIGHTBOX / VISOR DE IMAGEN AMPLIADA -->
   <div class="lightbox-overlay" id="lightbox-overlay" onclick="handleLightboxBackdrop(event)">
     <button class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar imagen">&times;</button>
     <div class="lightbox-img-container">
@@ -1491,7 +1625,7 @@
     <div class="lightbox-hint">Haz clic en la imagen para acercar o alejar • Presiona ESC para cerrar</div>
   </div>
 
-  <!-- 11. POP-UP SUSCRIPCIÓN + RULETA -->
+  <!-- 12. POP-UP SUSCRIPCIÓN + RULETA -->
   <div class="modal-overlay" id="subscribe-modal">
     <div class="popup-card">
       <button class="close-popup" onclick="closeModal()" aria-label="Cerrar">&times;</button>
@@ -1521,7 +1655,7 @@
     </div>
   </div>
 
-  <!-- 12. Drawer Carrito -->
+  <!-- 13. Drawer Carrito -->
   <div class="cart-overlay" id="cart-overlay">
     <div class="cart-drawer">
       <div>
@@ -1629,7 +1763,28 @@
         image: "top-drapeado.png"
       },
 
-      // BOTTOMS ($50.000 - $90.000)
+      // BOTTOMS ($50.000 - $90.000) — Todos llamados "Pantalón"
+      {
+        id: 19,
+        name: "Pantalón wide leg desmontable negro deslavado",
+        category: "Bottoms",
+        tag: "Nuevo",
+        shortDesc: "Pantalón wide leg modular en denim negro deslavado con paneles desmontables y corte holgado.",
+        fullDesc: "Pantalón wide leg confeccionado en denim negro deslavado de caída amplia. Incorpora paneles modulares desmontables mediante cierres ocultos que permiten transformar el largo y el volumen según el estilo.",
+        specs: ["Composición: 100% Algodón Denim 13 oz", "Sistema modular desmontable en piernas", "Lavado ácido negro carbón artesanal"],
+        sizes: ["S", "M", "L"],
+        sizeChart: {
+          headers: ["Talla", "Cintura", "Cadera", "Largo Total"],
+          rows: [
+            ["S", "72 cm", "102 cm", "104 cm"],
+            ["M", "76 cm", "106 cm", "106 cm"],
+            ["L", "82 cm", "112 cm", "108 cm"]
+          ]
+        },
+        price: 86990,
+        oldPrice: null,
+        image: "pantwide.png"
+      },
       {
         id: 2,
         name: "Pantalón Hakama Sobrefalda Carbón",
@@ -1653,7 +1808,7 @@
       },
       {
         id: 3,
-        name: "Jean Modular Cierres Longitudinales",
+        name: "Pantalón Modular Cierres Longitudinales",
         category: "Bottoms",
         tag: "Favorito",
         shortDesc: "Silueta ultra amplia en lavado ácido claro con pretina en pico y cierres frontales completos.",
@@ -1716,11 +1871,11 @@
       },
       {
         id: 6,
-        name: "Jean Campana Remaches & Pretina Doble",
+        name: "Pantalón Campana Remaches & Pretina Doble",
         category: "Bottoms",
         tag: "Oferta",
         shortDesc: "Corte flare con pretina doblada en denim claro y líneas de remaches metálicos laterales.",
-        fullDesc: "Jean de corte acampanado progresivo con pretina doblada en contraste claro y aplicaciones de remaches metálicos a lo largo de los costados.",
+        fullDesc: "Pantalón de corte acampanado progresivo con pretina doblada en contraste claro y aplicaciones de remaches metálicos a lo largo de los costados.",
         specs: ["Composición: 99% Algodón, 1% Elastano", "Remaches metálicos envejecidos", "Basta amplia tipo flare"],
         sizes: ["S", "M", "L"],
         sizeChart: {
@@ -1933,6 +2088,7 @@
     let cart = [];
     let activePrize = null;
     let selectedPdpSize = "M";
+    let pendingCartOpenAfterCrossSell = false;
 
     function renderCatalog(filter = 'all') {
       const grid = document.getElementById('products-grid');
@@ -2082,6 +2238,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeLightbox();
+        closeCrossSell();
       }
     });
 
@@ -2094,10 +2251,48 @@
     function addProductDirect(item, size, openCartImmediately) {
       cart.push({ ...item, size });
       updateCart();
+
+      // Si agrega el "Pantalón wide leg desmontable negro deslavado" (id: 19),
+      // mostrar recomendación del "Top Cuello Mao & Cintas Utilitarias" con 20% de descuento
+      if (item.id === 19) {
+        pendingCartOpenAfterCrossSell = openCartImmediately;
+        showToast(`✓ ${item.name} (${size}) agregado`);
+        document.getElementById('cross-sell-modal').style.display = 'flex';
+        return;
+      }
+
       if (openCartImmediately) {
         toggleCart(true);
       } else {
         showToast(`✓ ${item.name} (${size}) agregado al carrito`);
+      }
+    }
+
+    function acceptCrossSell() {
+      const topItem = products.find(p => p.id === 7);
+      const size = document.getElementById('cross-sell-size').value;
+      const discountedPrice = 35990; // 20% OFF sobre $44.990 CLP
+
+      cart.push({
+        ...topItem,
+        name: `${topItem.name} (20% OFF Pack)`,
+        price: discountedPrice,
+        size
+      });
+      updateCart();
+      document.getElementById('cross-sell-modal').style.display = 'none';
+      showToast(`✓ Top Cuello Mao (${size}) agregado con 20% OFF`);
+
+      if (pendingCartOpenAfterCrossSell) {
+        toggleCart(true);
+      }
+    }
+
+    function closeCrossSell() {
+      document.getElementById('cross-sell-modal').style.display = 'none';
+      if (pendingCartOpenAfterCrossSell) {
+        pendingCartOpenAfterCrossSell = false;
+        toggleCart(true);
       }
     }
 
