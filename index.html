@@ -490,7 +490,7 @@
       display: flex;
       align-items: baseline;
       gap: 0.6rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.8rem;
     }
 
     .price-now {
@@ -507,30 +507,48 @@
     .buy-row {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
-    .top-controls {
+    .field-block {
       display: flex;
-      gap: 0.45rem;
+      flex-direction: column;
+      gap: 0.25rem;
     }
 
-    .size-select {
+    .field-mini-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .size-select, .color-select {
+      width: 100%;
       border: 1px solid var(--border-hairline);
       background: #ffffff;
       color: var(--ink-black);
-      padding: 0.5rem;
+      padding: 0.48rem 0.55rem;
+      font-family: inherit;
       font-size: 0.76rem;
       font-weight: 600;
+      cursor: pointer;
+    }
+
+    .size-select:focus, .color-select:focus {
+      outline: none;
+      border-color: var(--ink-black);
     }
 
     /* Botones rojos únicamente para Agregar al carrito y Comprar ahora */
     .btn-add-red {
-      flex: 1;
+      width: 100%;
       background-color: var(--action-red);
       color: #ffffff;
       border: 1px solid var(--action-red);
-      padding: 0.55rem 0.8rem;
+      padding: 0.58rem 0.8rem;
       font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -548,7 +566,7 @@
       background-color: #ffffff;
       color: var(--action-red);
       border: 1px solid var(--action-red);
-      padding: 0.48rem 0.8rem;
+      padding: 0.5rem 0.8rem;
       font-size: 0.73rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -694,29 +712,41 @@
       text-transform: uppercase;
     }
 
-    .pdp-size-buttons {
+    .pdp-size-buttons, .pdp-color-buttons {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.5rem;
       margin-bottom: 1.2rem;
     }
 
-    .pdp-size-pill {
+    .pdp-size-pill, .pdp-color-pill {
       border: 1px solid var(--border-hairline);
       background: #ffffff;
       color: var(--ink-black);
-      padding: 0.6rem 1.2rem;
-      font-size: 0.8rem;
+      padding: 0.55rem 1rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
-    .pdp-size-pill.active {
+    .pdp-size-pill.active, .pdp-color-pill.active {
       border-color: var(--ink-black);
       background: var(--ink-black);
       color: #ffffff;
     }
 
-    /* 8. LOOKBOOK EDITORIAL (foto1.jpeg, foto2.jpeg, foto3.jpeg) */
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(128,128,128,0.5);
+      display: inline-block;
+    }
+
+    /* 8. LOOKBOOK EDITORIAL */
     .lookbook-section {
       max-width: 1360px;
       margin: 0 auto;
@@ -897,7 +927,7 @@
       color: var(--text-muted);
     }
 
-    /* 10. MODAL DE RECOMENDACIÓN CON DESCUENTO (CROSS-SELL) */
+    /* 10. MODAL DE RECOMENDACIÓN DE CONJUNTO CON DESCUENTO */
     .cross-sell-overlay {
       display: none;
       position: fixed;
@@ -912,7 +942,7 @@
     .cross-sell-card {
       background: #ffffff;
       border: 1.5px solid var(--ink-black);
-      max-width: 480px;
+      max-width: 500px;
       width: 100%;
       padding: 2.2rem 2rem;
       position: relative;
@@ -958,12 +988,16 @@
     }
 
     .cross-sell-product img {
-      width: 82px;
-      height: 92px;
+      width: 86px;
+      height: 98px;
       object-fit: contain;
       background: #ffffff;
       padding: 0.3rem;
       border: 1px solid var(--border-hairline);
+    }
+
+    .cross-sell-details {
+      flex: 1;
     }
 
     .cross-sell-details h4 {
@@ -977,7 +1011,13 @@
       display: flex;
       align-items: baseline;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .cross-sell-selectors {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0.45rem;
     }
 
     .cross-sell-actions {
@@ -996,7 +1036,85 @@
       padding-top: 0.3rem;
     }
 
-    /* 11. LIGHTBOX / VISOR DE IMAGEN AMPLIADA */
+    /* 11. ANIMACIÓN DE ENVÍO GLOBAL (JAPÓN -> CHILE) AL COMPRAR */
+    .flight-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      z-index: 600;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .globe-stage {
+      position: relative;
+      width: 340px;
+      max-width: 90vw;
+      margin: 0 auto 1.5rem;
+    }
+
+    .globe-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes spinMeridians {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-36px); }
+    }
+
+    .globe-grid-anim {
+      animation: spinMeridians 6s linear infinite;
+    }
+
+    @keyframes dashRoute {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .flight-route-line {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      animation: dashRoute 3.2s ease-in-out forwards;
+    }
+
+    @keyframes pulsePin {
+      0%, 100% { r: 4; opacity: 1; }
+      50% { r: 7; opacity: 0.45; }
+    }
+
+    .pin-pulse {
+      animation: pulsePin 1.4s infinite;
+    }
+
+    .flight-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .flight-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .flight-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 400px;
+      margin: 0 auto 1.6rem;
+    }
+
+    /* 12. LIGHTBOX / VISOR DE IMAGEN AMPLIADA */
     .lightbox-overlay {
       display: none;
       position: fixed;
@@ -1071,7 +1189,7 @@
       color: var(--text-muted);
     }
 
-    /* 12. POP-UP SUSCRIPCIÓN + RULETA */
+    /* 13. POP-UP SUSCRIPCIÓN + RULETA */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -1198,7 +1316,7 @@
       font-size: 0.78rem;
     }
 
-    /* 13. Drawer Carrito */
+    /* 14. Drawer Carrito */
     .cart-overlay {
       display: none;
       position: fixed;
@@ -1568,8 +1686,11 @@
           <table class="size-chart-table" id="pdp-size-table"></table>
         </div>
 
-        <span class="size-table-title">Selecciona tu talla</span>
+        <span class="size-table-title">1. Selecciona tu talla</span>
         <div class="pdp-size-buttons" id="pdp-size-selector"></div>
+
+        <span class="size-table-title">2. Selecciona tu color</span>
+        <div class="pdp-color-buttons" id="pdp-color-selector"></div>
 
         <div class="buy-row" style="max-width: 380px;">
           <button class="btn-add-red" id="pdp-add-btn">Agregar al carrito</button>
@@ -1579,43 +1700,110 @@
     </div>
   </section>
 
-  <!-- 10. MODAL DE RECOMENDACIÓN CON DESCUENTO (CROSS-SELL) -->
+  <!-- 10. MODAL DE RECOMENDACIÓN BIDIRECCIONAL DE CONJUNTO CON 20% OFF -->
   <div class="cross-sell-overlay" id="cross-sell-modal">
     <div class="cross-sell-card">
       <button class="close-popup" onclick="closeCrossSell()" aria-label="Cerrar">&times;</button>
-      <span class="cross-sell-badge">COMPLETA EL LOOK • 20% OFF EXCLUSIVO</span>
-      <h3>Combina tu pantalón con este top</h3>
-      <p class="cross-sell-sub">
-        Por agregar el <strong>Pantalón wide leg desmontable negro deslavado</strong>, llévate el Top Cuello Mao con precio preferencial.
-      </p>
+      <span class="cross-sell-badge">CONJUNTO OFICIAL • 20% OFF EXCLUSIVO</span>
+      <h3 id="cs-title">Completa tu conjunto con descuento</h3>
+      <p class="cross-sell-sub" id="cs-sub"></p>
 
       <div class="cross-sell-product">
-        <img src="top-cuello-alto.png" alt="Top Cuello Mao & Cintas Utilitarias">
+        <img id="cs-img" src="" alt="">
         <div class="cross-sell-details">
-          <h4>Top Cuello Mao & Cintas Utilitarias</h4>
+          <h4 id="cs-name"></h4>
           <div class="cross-sell-prices">
-            <span class="price-now">$35.990 CLP</span>
-            <span class="price-old">$44.990 CLP</span>
+            <span class="price-now" id="cs-new-price"></span>
+            <span class="price-old" id="cs-old-price"></span>
           </div>
-          <div style="display:flex;align-items:center;gap:0.5rem;">
-            <label for="cross-sell-size" style="font-size:0.74rem;font-weight:700;">TALLA:</label>
+          <div class="cross-sell-selectors">
             <select class="size-select" id="cross-sell-size">
               <option value="S">S</option>
               <option value="M" selected>M</option>
               <option value="L">L</option>
             </select>
+            <select class="color-select" id="cross-sell-color"></select>
           </div>
         </div>
       </div>
 
       <div class="cross-sell-actions">
-        <button class="btn-add-red" onclick="acceptCrossSell()">Agregar Top con 20% OFF al carrito</button>
+        <button class="btn-add-red" id="cs-accept-btn" onclick="acceptCrossSell()">Agregar al conjunto con 20% OFF</button>
         <button class="btn-skip-offer" onclick="closeCrossSell()">Continuar sin el descuento</button>
       </div>
     </div>
   </div>
 
-  <!-- 11. LIGHTBOX / VISOR DE IMAGEN AMPLIADA -->
+  <!-- 11. ANIMACIÓN PLANETA TIERRA + AVIÓN DESDE JAPÓN HACIA CHILE -->
+  <div class="flight-overlay" id="flight-modal">
+    <div class="globe-stage">
+      <svg class="globe-svg" viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="globeClip">
+            <circle cx="180" cy="155" r="115" />
+          </clipPath>
+          <path id="flightArc" d="M 108 106 Q 185 38 242 224" />
+        </defs>
+
+        <!-- Halo exterior sutil -->
+        <circle cx="180" cy="155" r="123" fill="none" stroke="#eaeaea" stroke-width="1" stroke-dasharray="3 3" />
+
+        <!-- Esfera Planeta Tierra -->
+        <circle cx="180" cy="155" r="115" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+
+        <!-- Interior recortado al globo -->
+        <g clip-path="url(#globeClip)">
+          <!-- Paralelos -->
+          <ellipse cx="180" cy="105" rx="102" ry="18" fill="none" stroke="#eaeaea" stroke-width="1" />
+          <ellipse cx="180" cy="155" rx="115" ry="24" fill="none" stroke="#e2e2e2" stroke-width="1.2" />
+          <ellipse cx="180" cy="205" rx="102" ry="18" fill="none" stroke="#eaeaea" stroke-width="1" />
+
+          <!-- Meridianos en movimiento suave -->
+          <g class="globe-grid-anim">
+            <ellipse cx="144" cy="155" rx="34" ry="115" fill="none" stroke="#ececec" stroke-width="1" />
+            <ellipse cx="180" cy="155" rx="68" ry="115" fill="none" stroke="#ececec" stroke-width="1" />
+            <ellipse cx="216" cy="155" rx="100" ry="115" fill="none" stroke="#ececec" stroke-width="1" />
+          </g>
+
+          <!-- Silueta estilizada Japón (Noroeste Pacífico) -->
+          <path d="M 96 92 C 103 90, 111 96, 114 103 C 117 111, 110 119, 103 121 C 98 116, 95 104, 96 92 Z" fill="#000000" opacity="0.14" stroke="#000000" stroke-width="1.2" />
+
+          <!-- Silueta estilizada Sudamérica / Chile (Sur) -->
+          <path d="M 226 172 C 238 172, 252 184, 253 198 C 254 214, 245 234, 239 246 C 235 234, 233 212, 229 194 C 226 184, 222 176, 226 172 Z" fill="#000000" opacity="0.14" stroke="#000000" stroke-width="1.2" />
+        </g>
+
+        <!-- Pin Japón -->
+        <circle cx="108" cy="106" r="4" fill="#000000" class="pin-pulse" />
+        <circle cx="108" cy="106" r="3" fill="#000000" />
+        <text x="72" y="88" font-family="'Space Mono', monospace" font-size="10" font-weight="700" fill="#000000">JAPÓN</text>
+
+        <!-- Pin Chile -->
+        <circle cx="242" cy="224" r="4" fill="#d91e1e" class="pin-pulse" />
+        <circle cx="242" cy="224" r="3.2" fill="#d91e1e" />
+        <text x="252" y="232" font-family="'Space Mono', monospace" font-size="10" font-weight="700" fill="#000000">CHILE</text>
+
+        <!-- Trayectoria de vuelo -->
+        <path d="M 108 106 Q 185 38 242 224" fill="none" stroke="#d91e1e" stroke-width="2" stroke-dasharray="5 4" class="flight-route-line" />
+
+        <!-- Avión volando desde Japón hacia Chile -->
+        <g id="plane-group">
+          <path d="M -9 -3 L 3 -3 L 9 0 L 3 3 L -9 3 L -6 0 Z M -2 -3 L -5 -10 L -1 -10 L 2 -3 Z M -2 3 L -5 10 L -1 10 L 2 3 Z" fill="#000000" />
+          <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#flightArc" />
+          </animateMotion>
+        </g>
+      </svg>
+    </div>
+
+    <span class="flight-eyebrow">PEDIDO CONFIRMADO // ENVÍO INTERNACIONAL</span>
+    <h2 class="flight-title">Tu pedido pronto estará contigo</h2>
+    <p class="flight-sub">
+      Hemos recibido tu orden en ABBAS STUDIO. Estamos preparando tus prendas para despacharlas directo hacia Chile.
+    </p>
+    <button class="btn-black" onclick="closeFlightModal()">Seguir explorando</button>
+  </div>
+
+  <!-- 12. LIGHTBOX / VISOR DE IMAGEN AMPLIADA -->
   <div class="lightbox-overlay" id="lightbox-overlay" onclick="handleLightboxBackdrop(event)">
     <button class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar imagen">&times;</button>
     <div class="lightbox-img-container">
@@ -1625,7 +1813,7 @@
     <div class="lightbox-hint">Haz clic en la imagen para acercar o alejar • Presiona ESC para cerrar</div>
   </div>
 
-  <!-- 12. POP-UP SUSCRIPCIÓN + RULETA -->
+  <!-- 13. POP-UP SUSCRIPCIÓN + RULETA -->
   <div class="modal-overlay" id="subscribe-modal">
     <div class="popup-card">
       <button class="close-popup" onclick="closeModal()" aria-label="Cerrar">&times;</button>
@@ -1655,7 +1843,7 @@
     </div>
   </div>
 
-  <!-- 13. Drawer Carrito -->
+  <!-- 14. Drawer Carrito -->
   <div class="cart-overlay" id="cart-overlay">
     <div class="cart-drawer">
       <div>
@@ -1697,6 +1885,15 @@
   </footer>
 
   <script>
+    // Paleta de 5 colores disponibles en TODAS las prendas y accesorios
+    const colorOptions = [
+      { name: "Negro", hex: "#111111" },
+      { name: "Negro lavado", hex: "#3c3c3e" },
+      { name: "Azul índigo", hex: "#1f3454" },
+      { name: "Azul petróleo", hex: "#1c4b59" },
+      { name: "Azul lavado", hex: "#6282a3" }
+    ];
+
     const products = [
       // TOPS ($30.000 - $70.000)
       {
@@ -1724,9 +1921,9 @@
         id: 7,
         name: "Top Cuello Mao & Cintas Utilitarias",
         category: "Tops",
-        tag: "Just In",
+        tag: "Conjunto",
         shortDesc: "Top estructurado en denim gris lavado con cierre posterior completo y cintas laterales.",
-        fullDesc: "Top sin mangas de cuello alto estilo mao en denim lavado gris carbón. Presenta costuras verticales entalladas que estilizan el torso, cierre metálico posterior completo y cintas colgantes inspiradas en el workwear japonés.",
+        fullDesc: "Top sin mangas de cuello alto estilo mao en denim lavado. Presenta costuras verticales entalladas que estilizan el torso, cierre metálico posterior completo y cintas colgantes inspiradas en el workwear japonés. Forma conjunto oficial con el Pantalón wide leg desmontable negro deslavado.",
         specs: ["Composición: 98% Algodón, 2% Elastano", "Cierre metálico YKK en espalda", "Lavado enzimático suave"],
         sizes: ["S", "M", "L"],
         sizeChart: {
@@ -1747,7 +1944,7 @@
         category: "Tops",
         tag: "Just In",
         shortDesc: "Diseño entallado en denim celeste lavado con cuello drapeado envolvente y cierre diagonal.",
-        fullDesc: "Top de construcción asimétrica elaborado en denim celeste lavado a la piedra. Su cuello drapeado cae de forma orgánica sobre el escote mientras el cierre diagonal aporta un ajuste preciso y contemporáneo.",
+        fullDesc: "Top de construcción asimétrica elaborado en denim lavado a la piedra. Su cuello drapeado cae de forma orgánica sobre el escote mientras el cierre diagonal aporta un ajuste preciso y contemporáneo.",
         specs: ["Composición: 100% Algodón Denim 10.5 oz", "Cierre frontal diagonal expuesto", "Terminaciones desgastadas sutiles"],
         sizes: ["S", "M", "L"],
         sizeChart: {
@@ -1763,15 +1960,15 @@
         image: "top-drapeado.png"
       },
 
-      // BOTTOMS ($50.000 - $90.000) — Todos llamados "Pantalón"
+      // BOTTOMS ($50.000 - $90.000)
       {
         id: 19,
         name: "Pantalón wide leg desmontable negro deslavado",
         category: "Bottoms",
-        tag: "Nuevo",
+        tag: "Conjunto",
         shortDesc: "Pantalón wide leg modular en denim negro deslavado con paneles desmontables y corte holgado.",
-        fullDesc: "Pantalón wide leg confeccionado en denim negro deslavado de caída amplia. Incorpora paneles modulares desmontables mediante cierres ocultos que permiten transformar el largo y el volumen según el estilo.",
-        specs: ["Composición: 100% Algodón Denim 13 oz", "Sistema modular desmontable en piernas", "Lavado ácido negro carbón artesanal"],
+        fullDesc: "Pantalón wide leg confeccionado en denim negro deslavado de caída amplia. Incorpora paneles modulares desmontables mediante cierres ocultos que permiten transformar el largo y el volumen según el estilo. Forma conjunto oficial con el Top Cuello Mao & Cintas Utilitarias.",
+        specs: ["Composición: 100% Algodón Denim 13 oz", "Sistema modular desmontable en piernas", "Lavado ácido artesanal"],
         sizes: ["S", "M", "L"],
         sizeChart: {
           headers: ["Talla", "Cintura", "Cadera", "Largo Total"],
@@ -1898,7 +2095,7 @@
         category: "Accesorios",
         tag: "Nuevo",
         shortDesc: "Bolso hobo fruncido en denim azul lavado con grabado láser de geisha, grulla y asa trenzada.",
-        fullDesc: "Bolso de hombro de silueta suave y fruncida confeccionado en denim azul lavado. Presenta ilustración grabada a láser de geisha y grulla japonesa con flores de cerezo, además de asa rígida con trenzado artesanal.",
+        fullDesc: "Bolso de hombro de silueta suave y fruncida confeccionado en denim lavado. Presenta ilustración grabada a láser de geisha y grulla japonesa con flores de cerezo, además de asa rígida con trenzado artesanal.",
         specs: ["Composición: 100% Algodón Denim + Asa trenzada", "Forro interior de algodón con bolsillo con cierre", "Herrajes metálicos envejecidos"],
         sizes: ["Única"],
         sizeChart: {
@@ -1917,7 +2114,7 @@
         category: "Accesorios",
         tag: "Nuevo",
         shortDesc: "Cinturón-falda modular en denim negro lavado con bolsillos cargo y grabado floral.",
-        fullDesc: "Accesorio modular en denim negro lavado a la piedra con hebilla metálica, múltiples bolsillos tipo cargo utilitarios y grabado floral japonés en ambos extremos.",
+        fullDesc: "Accesorio modular en denim lavado a la piedra con hebilla metálica, múltiples bolsillos tipo cargo utilitarios y grabado floral japonés en ambos extremos.",
         specs: ["Composición: 100% Algodón Denim 12 oz", "Hebilla metálica ajustable con ojales", "4 bolsillos funcionales de acceso rápido"],
         sizes: ["S/M", "M/L"],
         sizeChart: {
@@ -1937,7 +2134,7 @@
         category: "Accesorios",
         tag: "Nuevo",
         shortDesc: "Bolso tote amplio en denim negro lavado con doble bolsillo frontal con cierres y broches.",
-        fullDesc: "Tote bag de gran capacidad en denim negro lavado con dos bolsillos frontales estilo cargo con cierres metálicos, tiradores anudados y broches a presión.",
+        fullDesc: "Tote bag de gran capacidad en denim lavado con dos bolsillos frontales estilo cargo con cierres metálicos, tiradores anudados y broches a presión.",
         specs: ["Composición: 100% Algodón Denim pesado", "Doble bolsillo frontal con cierre", "Asas largas reforzadas para hombro"],
         sizes: ["Única"],
         sizeChart: {
@@ -1956,7 +2153,7 @@
         category: "Accesorios",
         tag: "Nuevo",
         shortDesc: "Sling bag ergonómica en denim negro lavado con patrón integral de dragón japonés.",
-        fullDesc: "Bolso cruzado estilo sling bag confeccionado en denim negro lavado con grabado integral de dragón japonés y nubes tradicionales. Incluye correa ancha ajustable y argolla metálica.",
+        fullDesc: "Bolso cruzado estilo sling bag confeccionado en denim lavado con grabado integral de dragón japonés y nubes tradicionales. Incluye correa ancha ajustable y argolla metálica.",
         specs: ["Composición: 100% Algodón Denim", "Correa regulable ambidiestra", "Compartimento principal + bolsillo frontal con cierre"],
         sizes: ["Única"],
         sizeChart: {
@@ -1994,7 +2191,7 @@
         category: "Accesorios",
         tag: "Nuevo",
         shortDesc: "Gorro sin visera en denim azul lavado con bordado Sashiko de olas japonesas Seigaiha.",
-        fullDesc: "Gorro estilo docker/miki confeccionado en denim azul lavado a la piedra con borde enrollado decorado con bordado tradicional japonés de olas Seigaiha y sutiles desgastes.",
+        fullDesc: "Gorro estilo docker/miki confeccionado en denim lavado a la piedra con borde enrollado decorado con bordado tradicional japonés de olas Seigaiha y sutiles desgastes.",
         specs: ["Composición: 100% Algodón Denim", "Bordado blanco estilo Sashiko", "Ajuste posterior regulable"],
         sizes: ["Única"],
         sizeChart: {
@@ -2013,7 +2210,7 @@
         category: "Accesorios",
         tag: "Nuevo",
         shortDesc: "Faja estilo Obi tradicional en denim índigo profundo con pespuntes tabaco y lazo largo.",
-        fullDesc: "Cinturón ancho tipo Obi japonés confeccionado en denim índigo oscuro con pespuntes en tono contraste. Permite estilizar chaquetas kimono, camisas amplias o pantalones de tiro alto.",
+        fullDesc: "Cinturón ancho tipo Obi japonés confeccionado en denim oscuro con pespuntes en tono contraste. Permite estilizar chaquetas kimono, camisas amplias o pantalones de tiro alto.",
         specs: ["Composición: 100% Algodón Denim 12 oz", "Cintas largas para anudar al frente o espalda", "Estructura firme que mantiene la forma"],
         sizes: ["Única"],
         sizeChart: {
@@ -2032,7 +2229,7 @@
         category: "Accesorios",
         tag: "Nuevo",
         shortDesc: "Bolso de mano estilo japonés anudado en denim índigo con bordado Sashiko de flores.",
-        fullDesc: "Inspirado en el tradicional Azuma Bukuro japonés, este bolso de mano se cierra pasando su asa larga por la más corta. Confeccionado en denim índigo oscuro con bordado Sashiko de cerezos y nubes.",
+        fullDesc: "Inspirado en el tradicional Azuma Bukuro japonés, este bolso de mano se cierra pasando su asa larga por la más corta. Confeccionado en denim con bordado Sashiko de cerezos y nubes.",
         specs: ["Composición: 100% Algodón Denim", "Bordado Sashiko integral", "Cierre mediante nudo tradicional japonés"],
         sizes: ["Única"],
         sizeChart: {
@@ -2050,8 +2247,8 @@
         name: "Abanico Sensu Denim Koi & Sakura",
         category: "Accesorios",
         tag: "Edición Limitada",
-        shortDesc: "Abanico plegable artesanal con varillas de madera negra y tela denim negra estampada.",
-        fullDesc: "Abanico tradicional japonés Sensu reinterpretado en denim negro lavado con bordes deshilachados, ilustración de carpas koi y flores de cerezo, montado sobre varillas de bambú teñido en negro.",
+        shortDesc: "Abanico plegable artesanal con varillas de madera negra y tela denim estampada.",
+        fullDesc: "Abanico tradicional japonés Sensu reinterpretado en denim lavado con bordes deshilachados, ilustración de carpas koi y flores de cerezo, montado sobre varillas de bambú teñido en negro.",
         specs: ["Materiales: Denim 100% Algodón + Bambú negro", "Bordes con acabado desflecado", "Incluye funda protectora minimalista"],
         sizes: ["Única"],
         sizeChart: {
@@ -2069,8 +2266,8 @@
         name: "Monedero Denim Kokeshi Distressed",
         category: "Accesorios",
         tag: "Nuevo",
-        shortDesc: "Estuche compacto con cierre en denim índigo desgastado e ilustración de muñeca Kokeshi.",
-        fullDesc: "Monedero y tarjetero con cierre superior metálico elaborado en denim índigo lavado con detalles desgastados artesanales e ilustración de muñeca tradicional Kokeshi y olas.",
+        shortDesc: "Estuche compacto con cierre en denim desgastado e ilustración de muñeca Kokeshi.",
+        fullDesc: "Monedero y tarjetero con cierre superior metálico elaborado en denim lavado con detalles desgastados artesanales e ilustración de muñeca tradicional Kokeshi y olas.",
         specs: ["Composición: 100% Algodón Denim", "Cierre metálico bronce envejecido", "Forro interior resistente"],
         sizes: ["Única"],
         sizeChart: {
@@ -2088,7 +2285,15 @@
     let cart = [];
     let activePrize = null;
     let selectedPdpSize = "M";
+    let selectedPdpColor = colorOptions[0].name;
     let pendingCartOpenAfterCrossSell = false;
+    let activeCrossSellOffer = null;
+
+    function buildColorSelectOptions(selectedName = "Negro") {
+      return colorOptions.map(c =>
+        `<option value="${c.name}" ${c.name === selectedName ? 'selected' : ''}>${c.name}</option>`
+      ).join('');
+    }
 
     function renderCatalog(filter = 'all') {
       const grid = document.getElementById('products-grid');
@@ -2113,12 +2318,19 @@
                 ${item.oldPrice ? `<span class="price-old">$${item.oldPrice.toLocaleString('es-CL')}</span>` : ''}
               </div>
               <div class="buy-row">
-                <div class="top-controls">
+                <div class="field-block">
+                  <label class="field-mini-label" for="size-${item.id}">Talla</label>
                   <select class="size-select" id="size-${item.id}">
                     ${sizeOptions}
                   </select>
-                  <button class="btn-add-red" onclick="addProduct(${item.id}, false)">Agregar al carrito</button>
                 </div>
+                <div class="field-block">
+                  <label class="field-mini-label" for="color-${item.id}">Color</label>
+                  <select class="color-select" id="color-${item.id}">
+                    ${buildColorSelectOptions("Negro")}
+                  </select>
+                </div>
+                <button class="btn-add-red" onclick="addProduct(${item.id}, false)">Agregar al carrito</button>
                 <button class="btn-buy-now-red" onclick="addProduct(${item.id}, true)">Comprar ahora</button>
               </div>
             </div>
@@ -2169,16 +2381,27 @@
       const bodyHtml = `<tbody>${item.sizeChart.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
       table.innerHTML = headHtml + bodyHtml;
 
+      // Selector de Talla
       selectedPdpSize = item.sizes.includes('M') ? 'M' : item.sizes[0];
-      const selector = document.getElementById('pdp-size-selector');
-      selector.innerHTML = item.sizes.map(s => `
+      const sizeSelector = document.getElementById('pdp-size-selector');
+      sizeSelector.innerHTML = item.sizes.map(s => `
         <button type="button" class="pdp-size-pill ${s === selectedPdpSize ? 'active' : ''}" onclick="selectPdpSize('${s}', this)">
           ${s}
         </button>
       `).join('');
 
-      document.getElementById('pdp-add-btn').onclick = () => addProductDirect(item, selectedPdpSize, false);
-      document.getElementById('pdp-buy-btn').onclick = () => addProductDirect(item, selectedPdpSize, true);
+      // Selector de Color (5 colores)
+      selectedPdpColor = colorOptions[0].name;
+      const colorSelector = document.getElementById('pdp-color-selector');
+      colorSelector.innerHTML = colorOptions.map(c => `
+        <button type="button" class="pdp-color-pill ${c.name === selectedPdpColor ? 'active' : ''}" onclick="selectPdpColor('${c.name}', this)">
+          <span class="color-dot" style="background:${c.hex};"></span>
+          ${c.name}
+        </button>
+      `).join('');
+
+      document.getElementById('pdp-add-btn').onclick = () => addProductDirect(item, selectedPdpSize, selectedPdpColor, false);
+      document.getElementById('pdp-buy-btn').onclick = () => addProductDirect(item, selectedPdpSize, selectedPdpColor, true);
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2186,6 +2409,12 @@
     function selectPdpSize(size, btn) {
       selectedPdpSize = size;
       document.querySelectorAll('.pdp-size-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectPdpColor(colorName, btn) {
+      selectedPdpColor = colorName;
+      document.querySelectorAll('.pdp-color-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
 
@@ -2239,24 +2468,48 @@
       if (e.key === 'Escape') {
         closeLightbox();
         closeCrossSell();
+        closeFlightModal();
       }
     });
 
     function addProduct(id, openCartImmediately) {
       const item = products.find(p => p.id === id);
       const size = document.getElementById(`size-${id}`).value;
-      addProductDirect(item, size, openCartImmediately);
+      const color = document.getElementById(`color-${id}`).value;
+      addProductDirect(item, size, color, openCartImmediately);
     }
 
-    function addProductDirect(item, size, openCartImmediately) {
-      cart.push({ ...item, size });
+    function addProductDirect(item, size, color, openCartImmediately) {
+      cart.push({ ...item, size, color });
       updateCart();
 
-      // Si agrega el "Pantalón wide leg desmontable negro deslavado" (id: 19),
-      // mostrar recomendación del "Top Cuello Mao & Cintas Utilitarias" con 20% de descuento
-      if (item.id === 19) {
+      // Recomendación bidireccional de conjunto con 20% OFF:
+      // 1) Si agrega el Pantalón wide leg (id 19) -> ofrece Top Cuello Mao (id 7) con 20% OFF
+      // 2) Si agrega el Top Cuello Mao (id 7) -> ofrece Pantalón wide leg (id 19) con 20% OFF
+      if (item.id === 19 || item.id === 7) {
+        const partnerId = item.id === 19 ? 7 : 19;
+        const partnerItem = products.find(p => p.id === partnerId);
+        const discountedPrice = Math.round(partnerItem.price * 0.8);
+
+        activeCrossSellOffer = {
+          partnerItem,
+          discountedPrice
+        };
+
+        document.getElementById('cs-title').innerText = item.id === 19
+          ? 'Completa tu conjunto con el Top'
+          : 'Completa tu conjunto con el Pantalón';
+        document.getElementById('cs-sub').innerHTML =
+          `Por agregar <strong>${item.name}</strong>, llévate su prenda pareja con un <strong>20% de descuento</strong>.`;
+        document.getElementById('cs-img').src = partnerItem.image;
+        document.getElementById('cs-img').alt = partnerItem.name;
+        document.getElementById('cs-name').innerText = partnerItem.name;
+        document.getElementById('cs-new-price').innerText = `$${discountedPrice.toLocaleString('es-CL')} CLP`;
+        document.getElementById('cs-old-price').innerText = `$${partnerItem.price.toLocaleString('es-CL')} CLP`;
+        document.getElementById('cross-sell-color').innerHTML = buildColorSelectOptions(color);
+
         pendingCartOpenAfterCrossSell = openCartImmediately;
-        showToast(`✓ ${item.name} (${size}) agregado`);
+        showToast(`✓ ${item.name} (${size} • ${color}) agregado`);
         document.getElementById('cross-sell-modal').style.display = 'flex';
         return;
       }
@@ -2264,26 +2517,29 @@
       if (openCartImmediately) {
         toggleCart(true);
       } else {
-        showToast(`✓ ${item.name} (${size}) agregado al carrito`);
+        showToast(`✓ ${item.name} (${size} • ${color}) agregado`);
       }
     }
 
     function acceptCrossSell() {
-      const topItem = products.find(p => p.id === 7);
+      if (!activeCrossSellOffer) return;
+      const { partnerItem, discountedPrice } = activeCrossSellOffer;
       const size = document.getElementById('cross-sell-size').value;
-      const discountedPrice = 35990; // 20% OFF sobre $44.990 CLP
+      const color = document.getElementById('cross-sell-color').value;
 
       cart.push({
-        ...topItem,
-        name: `${topItem.name} (20% OFF Pack)`,
+        ...partnerItem,
+        name: `${partnerItem.name} (20% OFF Conjunto)`,
         price: discountedPrice,
-        size
+        size,
+        color
       });
       updateCart();
       document.getElementById('cross-sell-modal').style.display = 'none';
-      showToast(`✓ Top Cuello Mao (${size}) agregado con 20% OFF`);
+      showToast(`✓ ${partnerItem.name} (${size} • ${color}) agregado con 20% OFF`);
 
       if (pendingCartOpenAfterCrossSell) {
+        pendingCartOpenAfterCrossSell = false;
         toggleCart(true);
       }
     }
@@ -2317,7 +2573,7 @@
               <img src="${item.image}" alt="${item.name}">
               <div style="flex:1;">
                 <h4 style="font-size:0.82rem;">${item.name}</h4>
-                <span style="font-size:0.74rem;color:#666;">Talla ${item.size} • $${item.price.toLocaleString('es-CL')} CLP</span>
+                <span style="font-size:0.73rem;color:#666;">Talla ${item.size} • Color ${item.color}<br>$${item.price.toLocaleString('es-CL')} CLP</span>
               </div>
               <button onclick="removeItem(${idx})" style="background:none;border:none;color:#000;text-decoration:underline;cursor:pointer;font-size:0.72rem;">Quitar</button>
             </div>
@@ -2357,10 +2613,22 @@
         alert('Agrega al menos una prenda a tu carrito.');
         return;
       }
-      alert('¡Gracias por tu compra en ABBAS STUDIO! Tu pedido ha sido confirmado.');
       cart = [];
       updateCart();
       toggleCart(false);
+
+      // Reiniciar animación de línea de vuelo y mostrar pantalla Planeta Tierra Japón -> Chile
+      const flightModal = document.getElementById('flight-modal');
+      const routeLine = flightModal.querySelector('.flight-route-line');
+      routeLine.style.animation = 'none';
+      routeLine.offsetHeight;
+      routeLine.style.animation = null;
+
+      flightModal.style.display = 'flex';
+    }
+
+    function closeFlightModal() {
+      document.getElementById('flight-modal').style.display = 'none';
     }
 
     function showToast(msg) {
