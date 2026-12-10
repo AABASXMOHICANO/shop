@@ -278,7 +278,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Easter Egg: Gato negro caminando rápido y fluido sobre el borde superior (sin saltar) */
     .cat-easter-egg {
       position: absolute;
       top: -33px;
@@ -301,7 +300,6 @@
       100% { left: calc(100% + 80px); }
     }
 
-    /* Ligero balanceo horizontal y vertical mínimo al caminar (nunca cruza la línea roja) */
     @keyframes catSmoothStride {
       0%, 100% { transform: translateY(0px); }
       25% { transform: translateY(-1.2px); }
@@ -899,7 +897,7 @@
       color: var(--action-red);
     }
 
-    /* 8. VISTA MI CUENTA (Registro, Inicio de Sesión, Foto de Perfil, Datos, Pedidos y Favoritos) */
+    /* 8. VISTA MI CUENTA */
     #account-view {
       display: none;
       max-width: 1360px;
@@ -972,7 +970,6 @@
       border-color: var(--ink-black);
     }
 
-    /* Selector y vista previa de foto de perfil */
     .avatar-upload-row {
       display: flex;
       align-items: center;
@@ -1029,7 +1026,6 @@
       color: #ffffff;
     }
 
-    /* Medidor de seguridad de contraseña */
     .pwd-strength-box {
       margin-top: 0.45rem;
       display: none;
@@ -1128,6 +1124,248 @@
       border: 1px solid var(--border-hairline);
       padding: 2rem;
       background: #ffffff;
+    }
+
+    /* SECCIÓN MIS AMIGOS Y MENSAJERÍA */
+    .friends-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .friends-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .friend-box {
+      border: 1px solid var(--border-hairline);
+      padding: 1.35rem;
+      background: #ffffff;
+    }
+
+    .friend-code-banner {
+      border: 1px solid var(--ink-black);
+      background: var(--surface-subtle);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .friend-code-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .friend-add-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .friend-add-form input {
+      flex: 1;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border-hairline);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .friend-add-form input:focus {
+      outline: none;
+      border-color: var(--ink-black);
+    }
+
+    .friend-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .friend-list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .friend-user-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .friend-avatar-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-black);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .friend-avatar-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .friend-req-actions {
+      display: flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .btn-accept-req {
+      background: var(--ink-black);
+      color: #ffffff;
+      border: 1px solid var(--ink-black);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-reject-req {
+      background: #ffffff;
+      color: var(--action-red);
+      border: 1px solid var(--action-red);
+      padding: 0.35rem 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-chat-friend {
+      background: #ffffff;
+      color: var(--ink-black);
+      border: 1px solid var(--ink-black);
+      padding: 0.38rem 0.7rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-chat-friend.active,
+    .btn-chat-friend:hover {
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    .friend-chat-panel {
+      border: 1px solid var(--ink-black);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+    }
+
+    .chat-panel-header {
+      padding: 1rem 1.3rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-subtle);
+    }
+
+    .chat-messages-area {
+      flex: 1;
+      padding: 1.3rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .chat-empty-state {
+      margin: auto;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      max-width: 280px;
+    }
+
+    .chat-bubble-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 74%;
+    }
+
+    .chat-bubble-row.mine {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .chat-bubble-row.theirs {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .chat-bubble {
+      padding: 0.65rem 0.95rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      border: 1px solid var(--ink-black);
+      word-break: break-word;
+    }
+
+    .chat-bubble-row.mine .chat-bubble {
+      background: var(--ink-black);
+      color: #ffffff;
+    }
+
+    .chat-bubble-row.theirs .chat-bubble {
+      background: var(--surface-subtle);
+      color: var(--ink-black);
+    }
+
+    .chat-timestamp {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      margin-top: 0.22rem;
+    }
+
+    .chat-input-bar {
+      padding: 0.9rem 1.1rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      gap: 0.6rem;
+      background: #ffffff;
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border-hairline);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .chat-input-bar input:focus {
+      outline: none;
+      border-color: var(--ink-black);
     }
 
     .orders-list {
@@ -1870,10 +2108,11 @@
     @media (max-width: 960px) {
       header { padding: 1rem 1.2rem; }
       nav { display: none; }
-      .hero, .pdp-grid, .club-faq-wrap { grid-template-columns: 1fr; }
+      .hero, .pdp-grid, .club-faq-wrap, .friends-layout { grid-template-columns: 1fr; }
       .hero-left { padding: 3rem 1.5rem; border-right: none; }
       .videos-grid, .lookbook-grid { grid-template-columns: 1fr; }
       .catalog-section, .inspiration-section, .lookbook-section, .club-faq-wrap, #product-detail-view, #account-view { padding: 3rem 1.5rem; }
+      .friend-chat-panel { height: 420px; }
     }
   </style>
 </head>
@@ -1929,42 +2168,29 @@
       </div>
     </section>
 
-    <!-- 4. Cartel Rojo en Movimiento + Easter Egg Silueta de Gato Caminando Rápido y Fluido (Sin saltar) -->
+    <!-- 4. Cartel Rojo en Movimiento + Easter Egg Gato -->
     <div class="marquee-wrapper">
       <div class="cat-easter-egg" id="cat-easter-egg" aria-hidden="true">
         <svg viewBox="0 0 80 38" width="72" height="36" xmlns="http://www.w3.org/2000/svg">
           <g class="cat-walk-rig">
-            <!-- Cola elegante y fluida -->
             <path class="cat-tail-fluid" d="M 19 18 C 11 16, 4 11, 2 5 C 1.5 3.5, 3.8 2.8, 4.8 4.5 C 7 9, 12 13.5, 20 15.5 Z" fill="#000000" />
-
-            <!-- Patas traseras apoyadas sobre el borde -->
             <g class="cat-back-leg-2">
               <path d="M 24 22 L 22 29 L 19 34.5 C 18.8 35.3, 20.5 35.8, 21.4 35 L 25 29.5 L 26.8 22.5 Z" fill="#000000" />
             </g>
             <g class="cat-back-leg-1">
               <path d="M 21 22 L 18 29 L 15 34.5 C 14.8 35.3, 16.5 35.8, 17.4 35 L 21.5 29.5 L 24 22.5 Z" fill="#000000" />
             </g>
-
-            <!-- Patas delanteras apoyadas sobre el borde -->
             <g class="cat-front-leg-2">
               <path d="M 46 22 L 49 29 L 52 34.5 C 52.3 35.3, 50.6 35.8, 49.7 35 L 46 29.5 L 43.8 22.5 Z" fill="#000000" />
             </g>
             <g class="cat-front-leg-1">
               <path d="M 49 22 L 53 29 L 56 34.5 C 56.3 35.3, 54.6 35.8, 53.7 35 L 49.5 29.5 L 46.8 22.5 Z" fill="#000000" />
             </g>
-
-            <!-- Cuerpo esbelto felino -->
             <path d="M 18 18.5 C 18 14.5, 25 13.5, 34 14.5 C 41 15.2, 47 13.8, 51 15.5 L 49.5 23 C 42 22.3, 31 22.3, 20 22.6 Z" fill="#000000" />
-
-            <!-- Cuello y Cabeza estilizada -->
             <path d="M 46.5 16 C 48.5 12.5, 51 10.5, 54 10.5 L 54 18.5 L 47 19.5 Z" fill="#000000" />
             <ellipse cx="55.5" cy="12.2" rx="5.6" ry="4.6" fill="#000000" />
-
-            <!-- Orejas puntiagudas -->
             <polygon points="51.2,9.2 52.2,3.2 55.4,8" fill="#000000" />
             <polygon points="55.6,8 58.6,3.2 59.5,9.2" fill="#000000" />
-
-            <!-- Hocico y bigotes finos -->
             <ellipse cx="60.2" cy="13.2" rx="2.3" ry="1.7" fill="#000000" />
             <line x1="60.5" y1="13" x2="65.5" y2="12" stroke="#000000" stroke-width="0.65" stroke-linecap="round" />
             <line x1="60.5" y1="13.8" x2="65.2" y2="14.5" stroke="#000000" stroke-width="0.65" stroke-linecap="round" />
@@ -2177,7 +2403,7 @@
     </div>
   </section>
 
-  <!-- 10. VISTA MI CUENTA (Registro, Inicio de Sesión, Foto de Perfil, Editar Datos, Pedidos y Favoritos) -->
+  <!-- 10. VISTA MI CUENTA -->
   <section id="account-view">
     <div class="pdp-breadcrumb">
       <span>Inicio / Mi Cuenta</span>
@@ -2205,20 +2431,8 @@
         <button type="submit" class="btn-black" style="width:100%;text-align:center;">Ingresar a mi cuenta</button>
       </form>
 
-      <!-- Formulario Registrarse -->
+      <!-- Formulario Registrarse (sin foto de perfil; la foto se carga solo en Mi cuenta > Mis datos) -->
       <form class="auth-form" id="register-form" style="display:none;" onsubmit="handleRegister(event)">
-        <div>
-          <label>Foto de perfil (opcional)</label>
-          <div class="avatar-upload-row">
-            <div class="avatar-preview-circle" id="reg-avatar-preview">AB</div>
-            <div class="avatar-upload-actions">
-              <label for="reg-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Subir foto</label>
-              <input type="file" id="reg-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event, 'register')">
-              <span style="font-size:0.7rem;color:var(--text-muted);">JPG, PNG o WEBP</span>
-            </div>
-          </div>
-        </div>
-
         <div>
           <label for="reg-name">Nombre completo</label>
           <input type="text" id="reg-name" placeholder="Tu nombre" required>
@@ -2260,6 +2474,7 @@
       <div class="account-nav-tabs">
         <button class="pill-btn active" id="acc-tab-orders" onclick="switchDashboardTab('orders')">Mis Pedidos (<span id="orders-count-badge">0</span>)</button>
         <button class="pill-btn" id="acc-tab-favs" onclick="switchDashboardTab('favs')">Mis Favoritos (<span id="favs-count-badge">0</span>)</button>
+        <button class="pill-btn" id="acc-tab-friends" onclick="switchDashboardTab('friends')">Mis Amigos (<span id="friends-count-badge">0</span>)</button>
         <button class="pill-btn" id="acc-tab-profile" onclick="switchDashboardTab('profile')">Mis Datos</button>
       </div>
 
@@ -2271,6 +2486,62 @@
       <!-- Subsección Mis Favoritos -->
       <div id="dashboard-favs-panel" style="display:none;">
         <div class="products-grid" id="account-favs-grid"></div>
+      </div>
+
+      <!-- Subsección Mis Amigos y Mensajería -->
+      <div id="dashboard-friends-panel" style="display:none;">
+        <div class="friends-layout">
+          <div class="friends-sidebar">
+            <div class="friend-box">
+              <span class="field-mini-label">Tu código de amigo es</span>
+              <div class="friend-code-banner">
+                <span class="friend-code-value" id="my-friend-code">ABBAS-0000</span>
+                <button type="button" class="btn-upload-small" onclick="copyFriendCode()">Copiar código</button>
+              </div>
+              <p style="font-size:0.74rem;color:var(--text-muted);margin-top:0.55rem;">
+                Comparte este código para recibir solicitudes y conversar dentro de ABBAS STUDIO.
+              </p>
+            </div>
+
+            <div class="friend-box">
+              <span class="field-mini-label">Agregar amigo por código</span>
+              <form class="friend-add-form" onsubmit="sendFriendRequestByCode(event)">
+                <input type="text" id="friend-code-input" placeholder="ABBAS-XXXX" required>
+                <button type="submit" class="btn-black" style="padding:0.65rem 1rem;">Enviar</button>
+              </form>
+              <p class="auth-error" id="friend-req-error" style="margin-top:0.5rem;"></p>
+              <p class="auth-success" id="friend-req-success" style="margin-top:0.5rem;"></p>
+            </div>
+
+            <div class="friend-box">
+              <span class="field-mini-label">Solicitudes pendientes (<span id="pending-reqs-count">0</span>)</span>
+              <div id="pending-requests-list" style="margin-top:0.5rem;"></div>
+            </div>
+
+            <div class="friend-box">
+              <span class="field-mini-label">Tus amigos (<span id="friends-list-count">0</span>)</span>
+              <div id="friends-list-container" style="margin-top:0.5rem;"></div>
+            </div>
+          </div>
+
+          <!-- Panel de chat entre amigos -->
+          <div class="friend-chat-panel">
+            <div class="chat-panel-header" id="chat-panel-header">
+              <span style="font-family:'Space Mono',monospace;font-size:0.76rem;font-weight:700;text-transform:uppercase;">Mensajes entre amigos</span>
+            </div>
+
+            <div class="chat-messages-area" id="chat-messages-area">
+              <div class="chat-empty-state">
+                Selecciona un amigo de tu lista para iniciar o continuar una conversación.
+              </div>
+            </div>
+
+            <form class="chat-input-bar" id="chat-input-form" style="display:none;" onsubmit="sendFriendMessage(event)">
+              <input type="text" id="chat-message-input" placeholder="Escribe un mensaje..." autocomplete="off" required>
+              <button type="submit" class="btn-black" style="padding:0.7rem 1.3rem;">Enviar</button>
+            </form>
+          </div>
+        </div>
       </div>
 
       <!-- Subsección Editar Mis Datos y Foto de Perfil -->
@@ -2286,10 +2557,10 @@
                 <div class="avatar-preview-circle" id="edit-avatar-preview">AB</div>
                 <div class="avatar-upload-actions">
                   <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                    <label for="edit-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Cambiar foto</label>
+                    <label for="edit-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Cargar foto</label>
                     <button type="button" class="btn-upload-small" onclick="removeProfileAvatar()">Quitar foto</button>
                   </div>
-                  <input type="file" id="edit-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event, 'edit')">
+                  <input type="file" id="edit-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)">
                   <span style="font-size:0.7rem;color:var(--text-muted);">Se guarda automáticamente en tu perfil</span>
                 </div>
               </div>
@@ -2509,7 +2780,6 @@
     const apparelSizes = ["XS", "S", "M", "L", "XL", "XXL"];
 
     const products = [
-      // TOPS
       {
         id: 1,
         name: "Chaqueta Kimono Denim Índigo",
@@ -2582,8 +2852,6 @@
         oldPrice: null,
         image: "top-drapeado.png"
       },
-
-      // BOTTOMS
       {
         id: 19,
         name: "Pantalón wide leg desmontable negro deslavado",
@@ -2728,8 +2996,6 @@
         oldPrice: 69990,
         image: "jean-campana.png"
       },
-
-      // ACCESORIOS
       {
         id: 9,
         name: "Bolso Hobo Denim Geisha & Grulla",
@@ -2907,7 +3173,6 @@
       }
     ];
 
-    // --- ESTADO GLOBAL Y GESTIÓN DE CUENTAS (localStorage) ---
     let cart = [];
     let activePrize = null;
     let selectedPdpSize = "M";
@@ -2917,23 +3182,90 @@
     let catEasterEggTriggered = false;
     let currentFilter = 'all';
     let currentPdpId = null;
-    let pendingRegisterAvatar = null;
-    let pendingEditAvatar = undefined; // undefined = sin cambios, null = eliminar, string = nueva dataURL
+    let pendingEditAvatar = undefined;
+    let activeChatFriendEmail = null;
 
     const USERS_STORAGE_KEY = 'abbas_studio_users_v1';
     const CURRENT_USER_KEY = 'abbas_studio_current_user_v1';
     const GUEST_FAVS_KEY = 'abbas_studio_guest_favs_v1';
+    const MESSAGES_STORAGE_KEY = 'abbas_studio_messages_v1';
+
+    function generateUniqueFriendCode(db) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      const existingCodes = new Set(Object.values(db).map(u => u.friendCode).filter(Boolean));
+      do {
+        let suffix = '';
+        for (let i = 0; i < 4; i++) {
+          suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        code = "ABBAS-" + suffix;
+      } while (existingCodes.has(code));
+      return code;
+    }
+
+    function ensureUserStructure(user, db) {
+      let changed = false;
+      if (!user.friendCode) {
+        user.friendCode = generateUniqueFriendCode(db);
+        changed = true;
+      }
+      if (!Array.isArray(user.friends)) {
+        user.friends = [];
+        changed = true;
+      }
+      if (!Array.isArray(user.incomingRequests)) {
+        user.incomingRequests = [];
+        changed = true;
+      }
+      if (!Array.isArray(user.outgoingRequests)) {
+        user.outgoingRequests = [];
+        changed = true;
+      }
+      if (!Array.isArray(user.orders)) {
+        user.orders = [];
+        changed = true;
+      }
+      if (!Array.isArray(user.favorites)) {
+        user.favorites = [];
+        changed = true;
+      }
+      return changed;
+    }
 
     function getUsersDB() {
+      let db = {};
       try {
-        return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || {};
-      } catch {
-        return {};
+        db = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || {};
+      } catch (e) {
+        db = {};
       }
+      let dirty = false;
+      Object.values(db).forEach(u => {
+        if (ensureUserStructure(u, db)) dirty = true;
+      });
+      if (dirty) saveUsersDB(db);
+      return db;
     }
 
     function saveUsersDB(db) {
       localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function getMessagesDB() {
+      try {
+        return JSON.parse(localStorage.getItem(MESSAGES_STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveMessagesDB(msgs) {
+      localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(msgs));
+    }
+
+    function getThreadKey(emailA, emailB) {
+      return [emailA.toLowerCase(), emailB.toLowerCase()].sort().join('::');
     }
 
     function getCurrentUserEmail() {
@@ -2957,21 +3289,20 @@
     function renderAvatarContent(containerEl, avatarUrl, name) {
       if (!containerEl) return;
       if (avatarUrl) {
-        containerEl.innerHTML = `<img src="${avatarUrl}" alt="${name || 'Perfil'}">`;
+        containerEl.innerHTML = '<img src="' + avatarUrl + '" alt="' + (name || 'Perfil') + '">';
       } else {
         containerEl.innerText = getUserInitials(name);
       }
     }
 
-    // Procesar y comprimir imagen de perfil para guardar cómodamente en localStorage
-    function handleAvatarFileChange(event, mode) {
+    function handleAvatarFileChange(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = function(e) {
         const img = new Image();
-        img.onload = () => {
+        img.onload = function() {
           const canvas = document.createElement('canvas');
           const maxSize = 220;
           let width = img.width;
@@ -2995,15 +3326,9 @@
           ctx.drawImage(img, 0, 0, width, height);
           const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
 
-          if (mode === 'register') {
-            pendingRegisterAvatar = compressedDataUrl;
-            const nameVal = document.getElementById('reg-name').value;
-            renderAvatarContent(document.getElementById('reg-avatar-preview'), compressedDataUrl, nameVal);
-          } else if (mode === 'edit') {
-            pendingEditAvatar = compressedDataUrl;
-            const nameVal = document.getElementById('edit-name').value;
-            renderAvatarContent(document.getElementById('edit-avatar-preview'), compressedDataUrl, nameVal);
-          }
+          pendingEditAvatar = compressedDataUrl;
+          const nameVal = document.getElementById('edit-name').value;
+          renderAvatarContent(document.getElementById('edit-avatar-preview'), compressedDataUrl, nameVal);
         };
         img.src = e.target.result;
       };
@@ -3016,7 +3341,6 @@
       renderAvatarContent(document.getElementById('edit-avatar-preview'), null, nameVal);
     }
 
-    // Evaluador de seguridad de contraseña
     function evaluatePasswordStrength(pwd) {
       if (!pwd) return null;
       let score = 0;
@@ -3051,14 +3375,14 @@
           level: 'Poco segura',
           color: '#d91e1e',
           width: '33%',
-          hint: missing.length ? `Te recomendamos agregar: ${missing.slice(0, 2).join(', ')}.` : ''
+          hint: missing.length ? 'Te recomendamos agregar: ' + missing.slice(0, 2).join(', ') + '.' : ''
         };
       } else if (score === 2 || score === 3) {
         return {
           level: 'Seguridad media',
           color: '#d97706',
           width: '66%',
-          hint: missing.length ? `Para hacerla más fuerte agrega: ${missing.join(', ')}.` : 'Contraseña aceptable.'
+          hint: missing.length ? 'Para hacerla más fuerte agrega: ' + missing.join(', ') + '.' : 'Contraseña aceptable.'
         };
       } else {
         return {
@@ -3071,10 +3395,10 @@
     }
 
     function updatePasswordMeter(value, prefix) {
-      const box = document.getElementById(`${prefix}-pwd-box`);
-      const fill = document.getElementById(`${prefix}-pwd-fill`);
-      const label = document.getElementById(`${prefix}-pwd-label`);
-      const hint = document.getElementById(`${prefix}-pwd-hint`);
+      const box = document.getElementById(prefix + '-pwd-box');
+      const fill = document.getElementById(prefix + '-pwd-fill');
+      const label = document.getElementById(prefix + '-pwd-label');
+      const hint = document.getElementById(prefix + '-pwd-hint');
 
       if (!value) {
         box.style.display = 'none';
@@ -3086,7 +3410,7 @@
       fill.style.width = result.width;
       fill.style.backgroundColor = result.color;
       label.style.color = result.color;
-      label.innerText = `Nivel: ${result.level}`;
+      label.innerText = 'Nivel: ' + result.level;
       hint.innerText = result.hint;
     }
 
@@ -3097,7 +3421,7 @@
       }
       try {
         return JSON.parse(localStorage.getItem(GUEST_FAVS_KEY)) || [];
-      } catch {
+      } catch (e) {
         return [];
       }
     }
@@ -3119,7 +3443,7 @@
       return getActiveFavorites().includes(productId);
     }
 
-    function toggleFavorite(productId, event = null) {
+    function toggleFavorite(productId, event) {
       if (event) event.stopPropagation();
       const favs = getActiveFavorites();
       const idx = favs.indexOf(productId);
@@ -3127,10 +3451,10 @@
 
       if (idx === -1) {
         favs.push(productId);
-        showToast(`♥ ${item ? item.name : 'Prenda'} agregada a favoritos`);
+        showToast('♥ ' + (item ? item.name : 'Prenda') + ' agregada a favoritos');
       } else {
         favs.splice(idx, 1);
-        showToast(`Eliminado de favoritos`);
+        showToast('Eliminado de favoritos');
       }
 
       saveActiveFavorites(favs);
@@ -3163,9 +3487,9 @@
       if (user) {
         const firstName = user.name.trim().split(' ')[0];
         const avatarHtml = user.avatar
-          ? `<img src="${user.avatar}" alt="${firstName}" class="header-mini-avatar">`
+          ? '<img src="' + user.avatar + '" alt="' + firstName + '" class="header-mini-avatar">'
           : '';
-        btn.innerHTML = `${avatarHtml}<span>Mi cuenta (${firstName})</span>`;
+        btn.innerHTML = avatarHtml + '<span>Mi cuenta (' + firstName + ')</span>';
       } else {
         btn.innerText = 'Mi cuenta';
       }
@@ -3177,10 +3501,10 @@
       document.getElementById('account-view').style.display = 'none';
     }
 
-    function openAccountPage(defaultTab = 'orders') {
+    function openAccountPage(defaultTab) {
       hideAllViews();
       document.getElementById('account-view').style.display = 'block';
-      renderAccountView(defaultTab);
+      renderAccountView(defaultTab || 'orders');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3218,15 +3542,19 @@
       let guestFavs = [];
       try {
         guestFavs = JSON.parse(localStorage.getItem(GUEST_FAVS_KEY)) || [];
-      } catch {
+      } catch (err) {
         guestFavs = [];
       }
 
       db[email] = {
-        name,
-        email,
-        password,
-        avatar: pendingRegisterAvatar || null,
+        name: name,
+        email: email,
+        password: password,
+        avatar: null,
+        friendCode: generateUniqueFriendCode(db),
+        friends: [],
+        incomingRequests: [],
+        outgoingRequests: [],
         orders: [],
         favorites: guestFavs
       };
@@ -3234,12 +3562,12 @@
       saveUsersDB(db);
       localStorage.setItem(CURRENT_USER_KEY, email);
       localStorage.removeItem(GUEST_FAVS_KEY);
-      pendingRegisterAvatar = null;
+      activeChatFriendEmail = null;
 
       updateHeaderAccountButton();
       renderCatalog(currentFilter);
       renderAccountView('orders');
-      showToast(`✓ Bienvenido/a, ${name}`);
+      showToast('✓ Bienvenido/a, ' + name);
     }
 
     function handleLogin(e) {
@@ -3258,21 +3586,23 @@
       }
 
       localStorage.setItem(CURRENT_USER_KEY, email);
+      activeChatFriendEmail = null;
       updateHeaderAccountButton();
       renderCatalog(currentFilter);
       renderAccountView('orders');
-      showToast(`✓ Sesión iniciada como ${user.name}`);
+      showToast('✓ Sesión iniciada como ' + user.name);
     }
 
     function handleLogout() {
       localStorage.removeItem(CURRENT_USER_KEY);
+      activeChatFriendEmail = null;
       updateHeaderAccountButton();
       renderCatalog(currentFilter);
       renderAccountView();
       showToast('Sesión cerrada');
     }
 
-    function renderAccountView(activeTab = 'orders') {
+    function renderAccountView(activeTab) {
       const user = getCurrentUser();
       const authBox = document.getElementById('account-auth-box');
       const dashBox = document.getElementById('account-dashboard');
@@ -3285,25 +3615,27 @@
 
       authBox.style.display = 'none';
       dashBox.style.display = 'block';
-      document.getElementById('account-welcome-title').innerText = `Hola, ${user.name}`;
-      document.getElementById('account-user-email').innerText = user.email;
+      document.getElementById('account-welcome-title').innerText = 'Hola, ' + user.name;
+      document.getElementById('account-user-email').innerText = user.email + ' • Código: ' + user.friendCode;
       renderAvatarContent(document.getElementById('account-dashboard-avatar'), user.avatar, user.name);
 
       renderAccountDashboard();
-      switchDashboardTab(activeTab);
+      switchDashboardTab(activeTab || 'orders');
     }
 
     function switchDashboardTab(tab) {
       const ordersBtn = document.getElementById('acc-tab-orders');
       const favsBtn = document.getElementById('acc-tab-favs');
+      const friendsBtn = document.getElementById('acc-tab-friends');
       const profileBtn = document.getElementById('acc-tab-profile');
 
       const ordersPanel = document.getElementById('dashboard-orders-panel');
       const favsPanel = document.getElementById('dashboard-favs-panel');
+      const friendsPanel = document.getElementById('dashboard-friends-panel');
       const profilePanel = document.getElementById('dashboard-profile-panel');
 
-      [ordersBtn, favsBtn, profileBtn].forEach(b => b.classList.remove('active'));
-      [ordersPanel, favsPanel, profilePanel].forEach(p => p.style.display = 'none');
+      [ordersBtn, favsBtn, friendsBtn, profileBtn].forEach(b => b.classList.remove('active'));
+      [ordersPanel, favsPanel, friendsPanel, profilePanel].forEach(p => p.style.display = 'none');
 
       if (tab === 'orders') {
         ordersBtn.classList.add('active');
@@ -3311,11 +3643,311 @@
       } else if (tab === 'favs') {
         favsBtn.classList.add('active');
         favsPanel.style.display = 'block';
+      } else if (tab === 'friends') {
+        friendsBtn.classList.add('active');
+        friendsPanel.style.display = 'block';
+        renderFriendsSection();
       } else if (tab === 'profile') {
         profileBtn.classList.add('active');
         profilePanel.style.display = 'block';
         loadProfileEditForm();
       }
+    }
+
+    function copyFriendCode() {
+      const user = getCurrentUser();
+      if (!user || !user.friendCode) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(user.friendCode).then(function() {
+          showToast('✓ Código copiado: ' + user.friendCode);
+        }).catch(function() {
+          fallbackCopyText(user.friendCode);
+        });
+      } else {
+        fallbackCopyText(user.friendCode);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('✓ Código copiado: ' + text);
+    }
+
+    function sendFriendRequestByCode(e) {
+      e.preventDefault();
+      const myEmail = getCurrentUserEmail();
+      if (!myEmail) return;
+
+      const inputEl = document.getElementById('friend-code-input');
+      const rawCode = inputEl.value.trim().toUpperCase();
+      const errEl = document.getElementById('friend-req-error');
+      const okEl = document.getElementById('friend-req-success');
+      errEl.style.display = 'none';
+      okEl.style.display = 'none';
+
+      const db = getUsersDB();
+      const me = db[myEmail];
+      if (!me) return;
+
+      if (rawCode === me.friendCode) {
+        errEl.innerText = 'No puedes agregarte a ti mismo.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      const targetUser = Object.values(db).find(u => u.friendCode === rawCode);
+      if (!targetUser) {
+        errEl.innerText = 'No se encontró ningún usuario con ese código.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      if (me.friends.includes(targetUser.email)) {
+        errEl.innerText = targetUser.name + ' ya está en tu lista de amigos.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      if (me.outgoingRequests.includes(targetUser.email)) {
+        errEl.innerText = 'Ya enviaste una solicitud pendiente a ' + targetUser.name + '.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      if (me.incomingRequests.includes(targetUser.email)) {
+        acceptFriendRequest(targetUser.email);
+        inputEl.value = '';
+        return;
+      }
+
+      me.outgoingRequests.push(targetUser.email);
+      targetUser.incomingRequests.push(me.email);
+      saveUsersDB(db);
+
+      inputEl.value = '';
+      okEl.innerText = '✓ Solicitud enviada a ' + targetUser.name + '.';
+      okEl.style.display = 'block';
+      renderFriendsSection();
+      showToast('Solicitud enviada a ' + targetUser.name);
+    }
+
+    function acceptFriendRequest(senderEmail) {
+      const myEmail = getCurrentUserEmail();
+      if (!myEmail) return;
+
+      const db = getUsersDB();
+      const me = db[myEmail];
+      const sender = db[senderEmail];
+      if (!me || !sender) return;
+
+      me.incomingRequests = me.incomingRequests.filter(em => em !== senderEmail);
+      me.outgoingRequests = me.outgoingRequests.filter(em => em !== senderEmail);
+      sender.outgoingRequests = sender.outgoingRequests.filter(em => em !== myEmail);
+      sender.incomingRequests = sender.incomingRequests.filter(em => em !== myEmail);
+
+      if (!me.friends.includes(senderEmail)) me.friends.push(senderEmail);
+      if (!sender.friends.includes(myEmail)) sender.friends.push(myEmail);
+
+      saveUsersDB(db);
+      activeChatFriendEmail = senderEmail;
+      renderAccountDashboard();
+      renderFriendsSection();
+      showToast('✓ Ahora eres amigo/a de ' + sender.name);
+    }
+
+    function rejectFriendRequest(senderEmail) {
+      const myEmail = getCurrentUserEmail();
+      if (!myEmail) return;
+
+      const db = getUsersDB();
+      const me = db[myEmail];
+      const sender = db[senderEmail];
+      if (!me) return;
+
+      me.incomingRequests = me.incomingRequests.filter(em => em !== senderEmail);
+      if (sender) {
+        sender.outgoingRequests = sender.outgoingRequests.filter(em => em !== myEmail);
+      }
+
+      saveUsersDB(db);
+      renderFriendsSection();
+      showToast('Solicitud rechazada');
+    }
+
+    function renderFriendsSection() {
+      const myEmail = getCurrentUserEmail();
+      if (!myEmail) return;
+
+      const db = getUsersDB();
+      const me = db[myEmail];
+      if (!me) return;
+
+      document.getElementById('my-friend-code').innerText = me.friendCode;
+
+      const incoming = (me.incomingRequests || []).filter(em => db[em]);
+      const outgoing = (me.outgoingRequests || []).filter(em => db[em]);
+      const totalPending = incoming.length + outgoing.length;
+      document.getElementById('pending-reqs-count').innerText = totalPending;
+
+      const pendingEl = document.getElementById('pending-requests-list');
+      if (totalPending === 0) {
+        pendingEl.innerHTML = '<p style="font-size:0.78rem;color:var(--text-muted);">No tienes solicitudes pendientes.</p>';
+      } else {
+        let html = '';
+        incoming.forEach(em => {
+          const u = db[em];
+          const avatarHtml = u.avatar ? '<img src="' + u.avatar + '" alt="' + u.name + '">' : getUserInitials(u.name);
+          html += '<div class="friend-list-item">' +
+            '<div class="friend-user-meta">' +
+              '<div class="friend-avatar-sm">' + avatarHtml + '</div>' +
+              '<div style="min-width:0;">' +
+                '<strong style="font-size:0.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + u.name + '</strong>' +
+                '<span style="font-family:\'Space Mono\',monospace;font-size:0.66rem;color:var(--text-muted);">' + u.friendCode + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="friend-req-actions">' +
+              '<button type="button" class="btn-accept-req" onclick="acceptFriendRequest(\'' + u.email + '\')">Aceptar</button>' +
+              '<button type="button" class="btn-reject-req" onclick="rejectFriendRequest(\'' + u.email + '\')">Rechazar</button>' +
+            '</div>' +
+          '</div>';
+        });
+        outgoing.forEach(em => {
+          const u = db[em];
+          const avatarHtml = u.avatar ? '<img src="' + u.avatar + '" alt="' + u.name + '">' : getUserInitials(u.name);
+          html += '<div class="friend-list-item">' +
+            '<div class="friend-user-meta">' +
+              '<div class="friend-avatar-sm">' + avatarHtml + '</div>' +
+              '<div style="min-width:0;">' +
+                '<strong style="font-size:0.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + u.name + '</strong>' +
+                '<span style="font-family:\'Space Mono\',monospace;font-size:0.66rem;color:var(--text-muted);">Enviada • Esperando</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        });
+        pendingEl.innerHTML = html;
+      }
+
+      const validFriends = (me.friends || []).filter(em => db[em]);
+      document.getElementById('friends-list-count').innerText = validFriends.length;
+      document.getElementById('friends-count-badge').innerText = validFriends.length;
+
+      const friendsContainer = document.getElementById('friends-list-container');
+      if (validFriends.length === 0) {
+        friendsContainer.innerHTML = '<p style="font-size:0.78rem;color:var(--text-muted);">Aún no tienes amigos agregados.</p>';
+        activeChatFriendEmail = null;
+      } else {
+        if (!activeChatFriendEmail || !validFriends.includes(activeChatFriendEmail)) {
+          activeChatFriendEmail = validFriends[0];
+        }
+        friendsContainer.innerHTML = validFriends.map(em => {
+          const f = db[em];
+          const avatarHtml = f.avatar ? '<img src="' + f.avatar + '" alt="' + f.name + '">' : getUserInitials(f.name);
+          const isActiveChat = activeChatFriendEmail === f.email;
+          return '<div class="friend-list-item">' +
+            '<div class="friend-user-meta">' +
+              '<div class="friend-avatar-sm">' + avatarHtml + '</div>' +
+              '<div style="min-width:0;">' +
+                '<strong style="font-size:0.82rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + f.name + '</strong>' +
+                '<span style="font-family:\'Space Mono\',monospace;font-size:0.66rem;color:var(--text-muted);">' + f.friendCode + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="btn-chat-friend ' + (isActiveChat ? 'active' : '') + '" onclick="openFriendChat(\'' + f.email + '\')">Mensaje</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      renderFriendChatPanel();
+    }
+
+    function openFriendChat(friendEmail) {
+      activeChatFriendEmail = friendEmail;
+      renderFriendsSection();
+    }
+
+    function renderFriendChatPanel() {
+      const myEmail = getCurrentUserEmail();
+      const db = getUsersDB();
+      const headerEl = document.getElementById('chat-panel-header');
+      const areaEl = document.getElementById('chat-messages-area');
+      const formEl = document.getElementById('chat-input-form');
+
+      if (!myEmail || !activeChatFriendEmail || !db[activeChatFriendEmail]) {
+        headerEl.innerHTML = '<span style="font-family:\'Space Mono\',monospace;font-size:0.76rem;font-weight:700;text-transform:uppercase;">Mensajes entre amigos</span>';
+        areaEl.innerHTML = '<div class="chat-empty-state">Agrega un amigo por su código y acepta solicitudes para conversar aquí.</div>';
+        formEl.style.display = 'none';
+        return;
+      }
+
+      const friend = db[activeChatFriendEmail];
+      const avatarHtml = friend.avatar ? '<img src="' + friend.avatar + '" alt="' + friend.name + '">' : getUserInitials(friend.name);
+
+      headerEl.innerHTML =
+        '<div style="display:flex;align-items:center;gap:0.7rem;">' +
+          '<div class="friend-avatar-sm">' + avatarHtml + '</div>' +
+          '<div>' +
+            '<strong style="font-size:0.86rem;display:block;text-transform:uppercase;">' + friend.name + '</strong>' +
+            '<span style="font-family:\'Space Mono\',monospace;font-size:0.66rem;color:var(--text-muted);">' + friend.friendCode + '</span>' +
+          '</div>' +
+        '</div>';
+
+      formEl.style.display = 'flex';
+      const msgsDB = getMessagesDB();
+      const threadKey = getThreadKey(myEmail, activeChatFriendEmail);
+      const messages = msgsDB[threadKey] || [];
+
+      if (messages.length === 0) {
+        areaEl.innerHTML = '<div class="chat-empty-state">Aún no hay mensajes con ' + friend.name + '. ¡Envía el primer saludo!</div>';
+      } else {
+        areaEl.innerHTML = messages.map(m => {
+          const isMine = m.sender === myEmail;
+          return '<div class="chat-bubble-row ' + (isMine ? 'mine' : 'theirs') + '">' +
+            '<div class="chat-bubble">' + escapeHtml(m.text) + '</div>' +
+            '<span class="chat-timestamp">' + m.time + '</span>' +
+          '</div>';
+        }).join('');
+        areaEl.scrollTop = areaEl.scrollHeight;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function sendFriendMessage(e) {
+      e.preventDefault();
+      const myEmail = getCurrentUserEmail();
+      if (!myEmail || !activeChatFriendEmail) return;
+
+      const inputEl = document.getElementById('chat-message-input');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      const msgsDB = getMessagesDB();
+      const threadKey = getThreadKey(myEmail, activeChatFriendEmail);
+      if (!msgsDB[threadKey]) msgsDB[threadKey] = [];
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+
+      msgsDB[threadKey].push({
+        sender: myEmail,
+        text: text,
+        time: timeStr
+      });
+
+      saveMessagesDB(msgsDB);
+      inputEl.value = '';
+      renderFriendChatPanel();
     }
 
     function loadProfileEditForm() {
@@ -3365,7 +3997,26 @@
 
       if (newEmail !== oldEmail) {
         delete db[oldEmail];
+        Object.values(db).forEach(other => {
+          other.friends = (other.friends || []).map(em => em === oldEmail ? newEmail : em);
+          other.incomingRequests = (other.incomingRequests || []).map(em => em === oldEmail ? newEmail : em);
+          other.outgoingRequests = (other.outgoingRequests || []).map(em => em === oldEmail ? newEmail : em);
+        });
+
+        const msgsDB = getMessagesDB();
+        const updatedMsgs = {};
+        Object.keys(msgsDB).forEach(key => {
+          const parts = key.split('::');
+          const mappedParts = parts.map(p => p === oldEmail ? newEmail : p);
+          const newKey = mappedParts.sort().join('::');
+          updatedMsgs[newKey] = msgsDB[key].map(m => ({
+            ...m,
+            sender: m.sender === oldEmail ? newEmail : m.sender
+          }));
+        });
+        saveMessagesDB(updatedMsgs);
       }
+
       db[newEmail] = updatedUser;
       saveUsersDB(db);
       localStorage.setItem(CURRENT_USER_KEY, newEmail);
@@ -3375,8 +4026,8 @@
       document.getElementById('edit-pwd-box').style.display = 'none';
 
       updateHeaderAccountButton();
-      document.getElementById('account-welcome-title').innerText = `Hola, ${updatedUser.name}`;
-      document.getElementById('account-user-email').innerText = updatedUser.email;
+      document.getElementById('account-welcome-title').innerText = 'Hola, ' + updatedUser.name;
+      document.getElementById('account-user-email').innerText = updatedUser.email + ' • Código: ' + updatedUser.friendCode;
       renderAvatarContent(document.getElementById('account-dashboard-avatar'), updatedUser.avatar, updatedUser.name);
 
       okEl.innerText = '✓ Tus datos han sido actualizados correctamente.';
@@ -3390,95 +4041,86 @@
 
       const orders = user.orders || [];
       const favIds = user.favorites || [];
+      const friendsCount = (user.friends || []).length;
 
       document.getElementById('orders-count-badge').innerText = orders.length;
       document.getElementById('favs-count-badge').innerText = favIds.length;
+      document.getElementById('friends-count-badge').innerText = friendsCount;
 
-      // Render Pedidos
       const ordersListEl = document.getElementById('account-orders-list');
       if (orders.length === 0) {
-        ordersListEl.innerHTML = `
-          <div style="border:1px solid var(--border-hairline);padding:2rem;text-align:center;color:var(--text-muted);font-size:0.86rem;">
-            Aún no tienes pedidos registrados en esta cuenta.
-          </div>
-        `;
+        ordersListEl.innerHTML =
+          '<div style="border:1px solid var(--border-hairline);padding:2rem;text-align:center;color:var(--text-muted);font-size:0.86rem;">' +
+            'Aún no tienes pedidos registrados en esta cuenta.' +
+          '</div>';
       } else {
-        ordersListEl.innerHTML = orders.map(order => `
-          <div class="order-card">
-            <div class="order-card-head">
-              <span><strong>PEDIDO #${order.id}</strong> • ${order.date}</span>
-              <span>TOTAL: <strong>$${order.total.toLocaleString('es-CL')} CLP</strong> • ${order.status}</span>
-            </div>
-            <div class="order-items-mini">
-              ${order.items.map(it => `
-                <div class="order-item-row">
-                  <img src="${it.image}" alt="${it.name}">
-                  <div>
-                    <strong>${it.name}</strong><br>
-                    <span style="color:var(--text-muted);font-size:0.75rem;">Talla ${it.size} • Color ${it.color} • $${it.price.toLocaleString('es-CL')} CLP</span>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `).join('');
+        ordersListEl.innerHTML = orders.map(order =>
+          '<div class="order-card">' +
+            '<div class="order-card-head">' +
+              '<span><strong>PEDIDO #' + order.id + '</strong> • ' + order.date + '</span>' +
+              '<span>TOTAL: <strong>$' + order.total.toLocaleString('es-CL') + ' CLP</strong> • ' + order.status + '</span>' +
+            '</div>' +
+            '<div class="order-items-mini">' +
+              order.items.map(it =>
+                '<div class="order-item-row">' +
+                  '<img src="' + it.image + '" alt="' + it.name + '">' +
+                  '<div>' +
+                    '<strong>' + it.name + '</strong><br>' +
+                    '<span style="color:var(--text-muted);font-size:0.75rem;">Talla ' + it.size + ' • Color ' + it.color + ' • $' + it.price.toLocaleString('es-CL') + ' CLP</span>' +
+                  '</div>' +
+                '</div>'
+              ).join('') +
+            '</div>' +
+          '</div>'
+        ).join('');
       }
 
-      // Render Favoritos
       const favsGridEl = document.getElementById('account-favs-grid');
       const favProducts = products.filter(p => favIds.includes(p.id));
       if (favProducts.length === 0) {
-        favsGridEl.innerHTML = `
-          <div style="grid-column:1/-1;border:1px solid var(--border-hairline);padding:2rem;text-align:center;color:var(--text-muted);font-size:0.86rem;">
-            No tienes prendas guardadas en favoritos. Haz clic en el corazón (♡) de cualquier producto para guardarlo aquí.
-          </div>
-        `;
+        favsGridEl.innerHTML =
+          '<div style="grid-column:1/-1;border:1px solid var(--border-hairline);padding:2rem;text-align:center;color:var(--text-muted);font-size:0.86rem;">' +
+            'No tienes prendas guardadas en favoritos. Haz clic en el corazón (♡) de cualquier producto para guardarlo aquí.' +
+          '</div>';
       } else {
         favsGridEl.innerHTML = favProducts.map(item => {
-          const sizeOptions = item.sizes.map(s => `<option value="${s}" ${s === 'M' ? 'selected' : ''}>${s}</option>`).join('');
-          return `
-            <article class="product-card">
-              <div class="img-box" onclick="openProductPage(${item.id})">
-                <span class="tag-black">${item.tag}</span>
-                <button type="button" class="fav-btn-card active" onclick="toggleFavorite(${item.id}, event)" title="Quitar de favoritos">♥</button>
-                <img src="${item.image}" alt="${item.name}">
-              </div>
-              <div class="card-body">
-                <span class="card-cat-label">${item.category}</span>
-                <h3 onclick="openProductPage(${item.id})">${item.name}</h3>
-                <div class="price-line">
-                  <span class="price-now">$${item.price.toLocaleString('es-CL')} CLP</span>
-                </div>
-                <div class="buy-row">
-                  <div class="field-block">
-                    <label class="field-mini-label">Talla</label>
-                    <select class="size-select" id="fav-size-${item.id}">
-                      ${sizeOptions}
-                    </select>
-                  </div>
-                  <div class="field-block">
-                    <label class="field-mini-label">Color</label>
-                    <select class="color-select" id="fav-color-${item.id}">
-                      ${buildColorSelectOptions("Negro")}
-                    </select>
-                  </div>
-                  <button class="btn-add-red" onclick="addFromFav(${item.id})">Agregar al carrito</button>
-                </div>
-              </div>
-            </article>
-          `;
+          const sizeOptions = item.sizes.map(s => '<option value="' + s + '" ' + (s === 'M' ? 'selected' : '') + '>' + s + '</option>').join('');
+          return '<article class="product-card">' +
+            '<div class="img-box" onclick="openProductPage(' + item.id + ')">' +
+              '<span class="tag-black">' + item.tag + '</span>' +
+              '<button type="button" class="fav-btn-card active" onclick="toggleFavorite(' + item.id + ', event)" title="Quitar de favoritos">♥</button>' +
+              '<img src="' + item.image + '" alt="' + item.name + '">' +
+            '</div>' +
+            '<div class="card-body">' +
+              '<span class="card-cat-label">' + item.category + '</span>' +
+              '<h3 onclick="openProductPage(' + item.id + ')">' + item.name + '</h3>' +
+              '<div class="price-line">' +
+                '<span class="price-now">$' + item.price.toLocaleString('es-CL') + ' CLP</span>' +
+              '</div>' +
+              '<div class="buy-row">' +
+                '<div class="field-block">' +
+                  '<label class="field-mini-label">Talla</label>' +
+                  '<select class="size-select" id="fav-size-' + item.id + '">' + sizeOptions + '</select>' +
+                '</div>' +
+                '<div class="field-block">' +
+                  '<label class="field-mini-label">Color</label>' +
+                  '<select class="color-select" id="fav-color-' + item.id + '">' + buildColorSelectOptions("Negro") + '</select>' +
+                '</div>' +
+                '<button class="btn-add-red" onclick="addFromFav(' + item.id + ')">Agregar al carrito</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
         }).join('');
       }
     }
 
     function addFromFav(id) {
       const item = products.find(p => p.id === id);
-      const size = document.getElementById(`fav-size-${id}`).value;
-      const color = document.getElementById(`fav-color-${id}`).value;
+      const size = document.getElementById('fav-size-' + id).value;
+      const color = document.getElementById('fav-color-' + id).value;
       addProductDirect(item, size, color, false);
     }
 
-    // --- EASTER EGG GATO (Solo caminando rápido y fluido, sin saltar) ---
     function triggerCatEasterEggOnce() {
       if (catEasterEggTriggered) return;
       catEasterEggTriggered = true;
@@ -3487,65 +4129,62 @@
       if (!catEl) return;
 
       catEl.classList.add('walking');
-      catEl.addEventListener('animationend', () => {
+      catEl.addEventListener('animationend', function() {
         catEl.classList.remove('walking');
         catEl.style.display = 'none';
       }, { once: true });
     }
 
-    function buildColorSelectOptions(selectedName = "Negro") {
+    function buildColorSelectOptions(selectedName) {
+      const target = selectedName || "Negro";
       return colorOptions.map(c =>
-        `<option value="${c.name}" ${c.name === selectedName ? 'selected' : ''}>${c.name}</option>`
+        '<option value="' + c.name + '" ' + (c.name === target ? 'selected' : '') + '>' + c.name + '</option>'
       ).join('');
     }
 
-    function renderCatalog(filter = 'all') {
-      currentFilter = filter;
+    function renderCatalog(filter) {
+      const activeFilter = filter || 'all';
+      currentFilter = activeFilter;
       const grid = document.getElementById('products-grid');
-      grid.innerHTML = '';
-      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+      if (!grid) return;
 
-      filtered.forEach(item => {
-        const sizeOptions = item.sizes.map(s => `<option value="${s}" ${s === 'M' ? 'selected' : ''}>${s}</option>`).join('');
+      const filtered = activeFilter === 'all' ? products : products.filter(p => p.category === activeFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        const sizeOptions = item.sizes.map(s => '<option value="' + s + '" ' + (s === 'M' ? 'selected' : '') + '>' + s + '</option>').join('');
         const favActive = isFavorite(item.id);
-        grid.innerHTML += `
-          <article class="product-card">
-            <div class="img-box" onclick="openProductPage(${item.id})">
-              <span class="tag-black">${item.tag}</span>
-              <button type="button" class="fav-btn-card ${favActive ? 'active' : ''}" onclick="toggleFavorite(${item.id}, event)" title="${favActive ? 'Quitar de favoritos' : 'Agregar a favoritos'}">
-                ${favActive ? '♥' : '♡'}
-              </button>
-              <img src="${item.image}" alt="${item.name}">
-              <span class="detail-badge">Ver detalles +</span>
-            </div>
-            <div class="card-body">
-              <span class="card-cat-label">${item.category}</span>
-              <h3 onclick="openProductPage(${item.id})">${item.name}</h3>
-              <p>${item.shortDesc}</p>
-              <div class="price-line">
-                <span class="price-now">$${item.price.toLocaleString('es-CL')} CLP</span>
-                ${item.oldPrice ? `<span class="price-old">$${item.oldPrice.toLocaleString('es-CL')}</span>` : ''}
-              </div>
-              <div class="buy-row">
-                <div class="field-block">
-                  <label class="field-mini-label" for="size-${item.id}">Talla</label>
-                  <select class="size-select" id="size-${item.id}">
-                    ${sizeOptions}
-                  </select>
-                </div>
-                <div class="field-block">
-                  <label class="field-mini-label" for="color-${item.id}">Color</label>
-                  <select class="color-select" id="color-${item.id}">
-                    ${buildColorSelectOptions("Negro")}
-                  </select>
-                </div>
-                <button class="btn-add-red" onclick="addProduct(${item.id}, false)">Agregar al carrito</button>
-                <button class="btn-buy-now-red" onclick="addProduct(${item.id}, true)">Comprar ahora</button>
-              </div>
-            </div>
-          </article>
-        `;
-      });
+        return '<article class="product-card">' +
+          '<div class="img-box" onclick="openProductPage(' + item.id + ')">' +
+            '<span class="tag-black">' + item.tag + '</span>' +
+            '<button type="button" class="fav-btn-card ' + (favActive ? 'active' : '') + '" onclick="toggleFavorite(' + item.id + ', event)" title="' + (favActive ? 'Quitar de favoritos' : 'Agregar a favoritos') + '">' +
+              (favActive ? '♥' : '♡') +
+            '</button>' +
+            '<img src="' + item.image + '" alt="' + item.name + '">' +
+            '<span class="detail-badge">Ver detalles +</span>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<span class="card-cat-label">' + item.category + '</span>' +
+            '<h3 onclick="openProductPage(' + item.id + ')">' + item.name + '</h3>' +
+            '<p>' + item.shortDesc + '</p>' +
+            '<div class="price-line">' +
+              '<span class="price-now">$' + item.price.toLocaleString('es-CL') + ' CLP</span>' +
+              (item.oldPrice ? '<span class="price-old">$' + item.oldPrice.toLocaleString('es-CL') + '</span>' : '') +
+            '</div>' +
+            '<div class="buy-row">' +
+              '<div class="field-block">' +
+                '<label class="field-mini-label" for="size-' + item.id + '">Talla</label>' +
+                '<select class="size-select" id="size-' + item.id + '">' + sizeOptions + '</select>' +
+              '</div>' +
+              '<div class="field-block">' +
+                '<label class="field-mini-label" for="color-' + item.id + '">Color</label>' +
+                '<select class="color-select" id="color-' + item.id + '">' + buildColorSelectOptions("Negro") + '</select>' +
+              '</div>' +
+              '<button class="btn-add-red" onclick="addProduct(' + item.id + ', false)">Agregar al carrito</button>' +
+              '<button class="btn-buy-now-red" onclick="addProduct(' + item.id + ', true)">Comprar ahora</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
     }
 
     function filterProducts(cat, btn) {
@@ -3563,456 +4202,41 @@
       const pdp = document.getElementById('product-detail-view');
       pdp.style.display = 'block';
 
-      document.getElementById('pdp-breadcrumb-text').innerText = `Inicio / ${item.category} / ${item.name}`;
-      document.getElementById('pdp-category').innerText = `${item.category} // ABBAS STUDIO`;
+      document.getElementById('pdp-breadcrumb-text').innerText = 'Inicio / ' + item.category + ' / ' + item.name;
+      document.getElementById('pdp-category').innerText = item.category + ' // ABBAS STUDIO';
       document.getElementById('pdp-title').innerText = item.name;
 
-      const priceHtml = `$${item.price.toLocaleString('es-CL')} CLP` +
-        (item.oldPrice ? ` <span class="price-old" style="font-size:0.95rem;">$${item.oldPrice.toLocaleString('es-CL')}</span>` : '');
+      const priceHtml = '$' + item.price.toLocaleString('es-CL') + ' CLP' +
+        (item.oldPrice ? ' <span class="price-old" style="font-size:0.95rem;">$' + item.oldPrice.toLocaleString('es-CL') + '</span>' : '');
       document.getElementById('pdp-price').innerHTML = priceHtml;
       document.getElementById('pdp-desc').innerText = item.fullDesc;
 
       const img = document.getElementById('pdp-img');
       img.src = item.image;
       img.alt = item.name;
-      document.getElementById('pdp-media-box').onclick = () => {
-        openLightbox(item.image, `${item.name} — $${item.price.toLocaleString('es-CL')} CLP`);
+      document.getElementById('pdp-media-box').onclick = function() {
+        openLightbox(item.image, item.name + ' — $' + item.price.toLocaleString('es-CL') + ' CLP');
       };
 
       const specsList = document.getElementById('pdp-specs');
-      specsList.innerHTML = item.specs.map(s => `<li>• ${s}</li>`).join('');
+      specsList.innerHTML = item.specs.map(s => '<li>• ' + s + '</li>').join('');
 
       document.getElementById('pdp-table-title').innerText = item.category === 'Accesorios'
         ? 'Dimensiones del Accesorio (cm)'
         : 'Tabla de Tallas de la Prenda (cm)';
 
       const table = document.getElementById('pdp-size-table');
-      const headHtml = `<thead><tr>${item.sizeChart.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>`;
-      const bodyHtml = `<tbody>${item.sizeChart.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      const headHtml = '<thead><tr>' + item.sizeChart.headers.map(h => '<th>' + h + '</th>').join('') + '</tr></thead>';
+      const bodyHtml = '<tbody>' + item.sizeChart.rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody>';
       table.innerHTML = headHtml + bodyHtml;
 
       selectedPdpSize = item.sizes.includes('M') ? 'M' : item.sizes[0];
       const sizeSelector = document.getElementById('pdp-size-selector');
-      sizeSelector.innerHTML = item.sizes.map(s => `
-        <button type="button" class="pdp-size-pill ${s === selectedPdpSize ? 'active' : ''}" onclick="selectPdpSize('${s}', this)">
-          ${s}
-        </button>
-      `).join('');
+      sizeSelector.innerHTML = item.sizes.map(s =>
+        '<button type="button" class="pdp-size-pill ' + (s === selectedPdpSize ? 'active' : '') + '" onclick="selectPdpSize(\'' + s + '\', this)">' + s + '</button>'
+      ).join('');
 
       selectedPdpColor = colorOptions[0].name;
       const colorSelector = document.getElementById('pdp-color-selector');
-      colorSelector.innerHTML = colorOptions.map(c => `
-        <button type="button" class="pdp-color-pill ${c.name === selectedPdpColor ? 'active' : ''}" onclick="selectPdpColor('${c.name}', this)">
-          <span class="color-dot" style="background:${c.hex};"></span>
-          ${c.name}
-        </button>
-      `).join('');
-
-      document.getElementById('pdp-add-btn').onclick = () => addProductDirect(item, selectedPdpSize, selectedPdpColor, false);
-      document.getElementById('pdp-buy-btn').onclick = () => addProductDirect(item, selectedPdpSize, selectedPdpColor, true);
-
-      updatePdpFavButton(item.id);
-      document.getElementById('pdp-fav-btn').onclick = () => toggleFavorite(item.id);
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function selectPdpSize(size, btn) {
-      selectedPdpSize = size;
-      document.querySelectorAll('.pdp-size-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-
-    function selectPdpColor(colorName, btn) {
-      selectedPdpColor = colorName;
-      document.querySelectorAll('.pdp-color-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-
-    function goHome(anchor = null, filterCat = null) {
-      currentPdpId = null;
-      hideAllViews();
-      document.getElementById('home-view').style.display = 'block';
-
-      if (filterCat) {
-        const targetBtn = document.querySelector(`.pill-btn[data-cat="${filterCat}"]`);
-        filterProducts(filterCat, targetBtn);
-      }
-
-      if (anchor) {
-        const el = document.querySelector(anchor);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    function openLightbox(src, caption) {
-      const overlay = document.getElementById('lightbox-overlay');
-      const img = document.getElementById('lightbox-img');
-      const cap = document.getElementById('lightbox-caption');
-      img.classList.remove('zoomed');
-      img.src = src;
-      img.alt = caption;
-      cap.innerText = caption;
-      overlay.style.display = 'flex';
-    }
-
-    function closeLightbox() {
-      const overlay = document.getElementById('lightbox-overlay');
-      const img = document.getElementById('lightbox-img');
-      img.classList.remove('zoomed');
-      overlay.style.display = 'none';
-    }
-
-    function toggleImageZoom(e) {
-      e.stopPropagation();
-      e.target.classList.toggle('zoomed');
-    }
-
-    function handleLightboxBackdrop(e) {
-      if (e.target.id === 'lightbox-overlay' || e.target.classList.contains('lightbox-img-container')) {
-        closeLightbox();
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeLightbox();
-        closeCrossSell();
-        closeFlightModal();
-      }
-    });
-
-    function addProduct(id, openCartImmediately) {
-      const item = products.find(p => p.id === id);
-      const size = document.getElementById(`size-${id}`).value;
-      const color = document.getElementById(`color-${id}`).value;
-      addProductDirect(item, size, color, openCartImmediately);
-    }
-
-    function addProductDirect(item, size, color, openCartImmediately) {
-      const newEntry = {
-        ...item,
-        basePrice: item.price,
-        size,
-        color,
-        bundleDiscountApplied: false
-      };
-      cart.push(newEntry);
-      const triggerCartIndex = cart.length - 1;
-      updateCart();
-
-      if (item.id === 19 || item.id === 7) {
-        const partnerId = item.id === 19 ? 7 : 19;
-        const partnerItem = products.find(p => p.id === partnerId);
-        const partnerDiscountedPrice = Math.round(partnerItem.price * 0.9);
-
-        activeCrossSellOffer = {
-          triggerCartIndex,
-          partnerItem,
-          partnerDiscountedPrice
-        };
-
-        document.getElementById('cs-title').innerText = item.id === 19
-          ? 'Completa el conjunto con el Top'
-          : 'Completa el conjunto con el Pantalón';
-        document.getElementById('cs-sub').innerHTML =
-          `Lleva el conjunto completo y obtén un <strong>10% de descuento en cada una de las dos prendas</strong>.`;
-        document.getElementById('cs-img').src = partnerItem.image;
-        document.getElementById('cs-img').alt = partnerItem.name;
-        document.getElementById('cs-name').innerText = partnerItem.name;
-        document.getElementById('cs-new-price').innerText = `$${partnerDiscountedPrice.toLocaleString('es-CL')} CLP`;
-        document.getElementById('cs-old-price').innerText = `$${partnerItem.price.toLocaleString('es-CL')} CLP`;
-        document.getElementById('cross-sell-color').innerHTML = buildColorSelectOptions(color);
-
-        pendingCartOpenAfterCrossSell = openCartImmediately;
-        showToast(`✓ ${item.name} (${size} • ${color}) agregado`);
-        document.getElementById('cross-sell-modal').style.display = 'flex';
-        return;
-      }
-
-      if (openCartImmediately) {
-        toggleCart(true);
-      } else {
-        showToast(`✓ ${item.name} (${size} • ${color}) agregado`);
-      }
-    }
-
-    function acceptCrossSell() {
-      if (!activeCrossSellOffer) return;
-      const { triggerCartIndex, partnerItem, partnerDiscountedPrice } = activeCrossSellOffer;
-      const size = document.getElementById('cross-sell-size').value;
-      const color = document.getElementById('cross-sell-color').value;
-
-      if (cart[triggerCartIndex] && !cart[triggerCartIndex].bundleDiscountApplied) {
-        const firstItem = cart[triggerCartIndex];
-        firstItem.price = Math.round(firstItem.basePrice * 0.9);
-        firstItem.name = `${firstItem.name} (10% OFF Conjunto)`;
-        firstItem.bundleDiscountApplied = true;
-      }
-
-      cart.push({
-        ...partnerItem,
-        basePrice: partnerItem.price,
-        name: `${partnerItem.name} (10% OFF Conjunto)`,
-        price: partnerDiscountedPrice,
-        size,
-        color,
-        bundleDiscountApplied: true
-      });
-
-      activeCrossSellOffer = null;
-      updateCart();
-      document.getElementById('cross-sell-modal').style.display = 'none';
-      showToast(`✓ Conjunto aplicado: 10% OFF en ambas prendas`);
-
-      if (pendingCartOpenAfterCrossSell) {
-        pendingCartOpenAfterCrossSell = false;
-        toggleCart(true);
-      }
-    }
-
-    function closeCrossSell() {
-      activeCrossSellOffer = null;
-      document.getElementById('cross-sell-modal').style.display = 'none';
-      if (pendingCartOpenAfterCrossSell) {
-        pendingCartOpenAfterCrossSell = false;
-        toggleCart(true);
-      }
-    }
-
-    function removeItem(idx) {
-      cart.splice(idx, 1);
-      updateCart();
-    }
-
-    function updateCart() {
-      document.getElementById('cart-count').innerText = cart.length;
-      const list = document.getElementById('cart-list');
-      list.innerHTML = '';
-      let subtotal = 0;
-
-      if (cart.length === 0) {
-        list.innerHTML = '<p style="color:#666;font-size:0.84rem;margin-top:2rem;">Tu carrito está vacío.</p>';
-      } else {
-        cart.forEach((item, idx) => {
-          subtotal += item.price;
-          list.innerHTML += `
-            <div class="cart-item">
-              <img src="${item.image}" alt="${item.name}">
-              <div style="flex:1;">
-                <h4 style="font-size:0.82rem;">${item.name}</h4>
-                <span style="font-size:0.73rem;color:#666;">Talla ${item.size} • Color ${item.color}<br>$${item.price.toLocaleString('es-CL')} CLP</span>
-              </div>
-              <button onclick="removeItem(${idx})" style="background:none;border:none;color:#000;text-decoration:underline;cursor:pointer;font-size:0.72rem;">Quitar</button>
-            </div>
-          `;
-        });
-      }
-
-      let discount = 0;
-      const rewardTag = document.getElementById('reward-tag');
-      const discountRow = document.getElementById('discount-row');
-
-      if (activePrize) {
-        rewardTag.style.display = 'block';
-        rewardTag.innerText = `BENEFICIO ACTIVO: ${activePrize.label} (${activePrize.code})`;
-        if (activePrize.type === 'percent') {
-          discount = Math.round(subtotal * (activePrize.value / 100));
-          discountRow.style.display = 'flex';
-          document.getElementById('discount-label').innerText = `Descuento (${activePrize.value}%)`;
-        } else {
-          discountRow.style.display = 'none';
-        }
-      }
-
-      document.getElementById('subtotal-val').innerText = subtotal.toLocaleString('es-CL');
-      document.getElementById('discount-val').innerText = discount.toLocaleString('es-CL');
-      document.getElementById('total-val').innerText = (subtotal - discount).toLocaleString('es-CL');
-    }
-
-    function toggleCart(forceOpen = null) {
-      const overlay = document.getElementById('cart-overlay');
-      overlay.style.display = forceOpen === true ? 'flex' : (overlay.style.display === 'flex' ? 'none' : 'flex');
-      updateCart();
-    }
-
-    function checkoutNow() {
-      if (cart.length === 0) {
-        alert('Agrega al menos una prenda a tu carrito.');
-        return;
-      }
-
-      const subtotal = cart.reduce((acc, it) => acc + it.price, 0);
-      const discount = (activePrize && activePrize.type === 'percent')
-        ? Math.round(subtotal * (activePrize.value / 100))
-        : 0;
-      const finalTotal = subtotal - discount;
-
-      const email = getCurrentUserEmail();
-      if (email) {
-        const db = getUsersDB();
-        if (db[email]) {
-          const now = new Date();
-          const formattedDate = now.toLocaleDateString('es-CL', {
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric'
-          });
-          db[email].orders.unshift({
-            id: Math.floor(100000 + Math.random() * 900000),
-            date: formattedDate,
-            total: finalTotal,
-            status: 'En preparación',
-            items: cart.map(it => ({
-              name: it.name,
-              size: it.size,
-              color: it.color,
-              price: it.price,
-              image: it.image
-            }))
-          });
-          saveUsersDB(db);
-          if (document.getElementById('account-view').style.display === 'block') {
-            renderAccountDashboard();
-          }
-        }
-      }
-
-      cart = [];
-      updateCart();
-      toggleCart(false);
-
-      const flightModal = document.getElementById('flight-modal');
-      const orbitLine = flightModal.querySelector('.flight-orbit-line');
-      orbitLine.style.animation = 'none';
-      orbitLine.offsetHeight;
-      orbitLine.style.animation = null;
-
-      flightModal.style.display = 'flex';
-    }
-
-    function closeFlightModal() {
-      document.getElementById('flight-modal').style.display = 'none';
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.innerText = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2400);
-    }
-
-    function subscribeFromClub(e) {
-      e.preventDefault();
-      document.getElementById('club-confirm').style.display = 'block';
-    }
-
-    const prizes = [
-      { label: "10% OFF", type: "percent", value: 10, code: "ABBAS10", bg: "#ffffff", text: "#000000" },
-      { label: "ENVÍO GRATIS", type: "shipping", value: 0, code: "ENVIOFREE", bg: "#000000", text: "#ffffff" },
-      { label: "15% OFF", type: "percent", value: 15, code: "ABBAS15", bg: "#ffffff", text: "#000000" },
-      { label: "REGALO SORPRESA", type: "gift", value: 0, code: "ABBASGIFT", bg: "#000000", text: "#ffffff" },
-      { label: "20% OFF", type: "percent", value: 20, code: "ABBAS20", bg: "#ffffff", text: "#000000" },
-      { label: "5% OFF", type: "percent", value: 5, code: "ABBAS5", bg: "#000000", text: "#ffffff" }
-    ];
-
-    let spun = false;
-
-    function drawWheel() {
-      const canvas = document.getElementById('wheel-canvas');
-      const ctx = canvas.getContext('2d');
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const radius = cx;
-      const arc = (2 * Math.PI) / prizes.length;
-
-      prizes.forEach((seg, i) => {
-        const angle = i * arc;
-        ctx.beginPath();
-        ctx.fillStyle = seg.bg;
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radius, angle, angle + arc);
-        ctx.fill();
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = "#000000";
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(angle + arc / 2);
-        ctx.textAlign = "right";
-        ctx.fillStyle = seg.text;
-        ctx.font = "bold 9.5px 'Space Mono', monospace";
-        ctx.fillText(seg.label, radius - 14, 3);
-        ctx.restore();
-      });
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, 16, 0, 2 * Math.PI);
-      ctx.fillStyle = "#000000";
-      ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = "#ffffff";
-      ctx.stroke();
-    }
-
-    function openModal() {
-      document.getElementById('subscribe-modal').style.display = 'flex';
-      drawWheel();
-    }
-
-    function closeModal() {
-      document.getElementById('subscribe-modal').style.display = 'none';
-    }
-
-    function goToWheel(e) {
-      e.preventDefault();
-      document.getElementById('modal-step-1').style.display = 'none';
-      document.getElementById('modal-step-2').style.display = 'flex';
-      drawWheel();
-    }
-
-    function spinNow() {
-      if (spun) return;
-      spun = true;
-      const btn = document.getElementById('spin-btn');
-      btn.disabled = true;
-      btn.style.opacity = '0.45';
-
-      const winIndex = Math.floor(Math.random() * prizes.length);
-      const segDeg = 360 / prizes.length;
-      const targetAngle = 360 * 5 + (270 - (winIndex * segDeg + segDeg / 2));
-
-      const canvas = document.getElementById('wheel-canvas');
-      canvas.style.transform = `rotate(${targetAngle}deg)`;
-
-      setTimeout(() => {
-        activePrize = prizes[winIndex];
-        const box = document.getElementById('prize-box');
-        box.style.display = 'block';
-        box.innerHTML = `
-          OBTUVISTE: <strong>${activePrize.label}</strong><br>
-          CÓDIGO: <strong>${activePrize.code}</strong><br>
-          <span>(Aplicado automáticamente en tu carrito)</span>
-        `;
-        updateCart();
-      }, 4300);
-    }
-
-    window.addEventListener('load', () => {
-      updateHeaderAccountButton();
-      renderCatalog();
-      setTimeout(() => {
-        openModal();
-      }, 1800);
-
-      // Easter Egg: Silueta de gato negro caminando rápido y fluido sobre la barra roja (1 sola vez)
-      setTimeout(() => {
-        triggerCatEasterEggOnce();
-      }, 5500);
-    });
-  </script>
-</body>
-</html>
+      colorSelector.innerHTML = colorOptions.map(c =>
+        '<button type="button" class="pdp-color-pill ' + (c.name === selectedPdpColor ? 'active' : '') + '" onclick="selectPdpColor(\'' + c.name + '\', this)">
