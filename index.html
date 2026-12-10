@@ -2213,23 +2213,15 @@
         <button type="submit" class="btn-black" style="width:100%;text-align:center;">Ingresar a mi cuenta</button>
       </form>
 
-      <!-- Formulario Registrarse -->
+<!-- Formulario Registrarse -->
       <form class="auth-form" id="register-form" style="display:none;" onsubmit="handleRegister(event)">
-        <div>
-          <label>Foto de perfil (opcional)</label>
-          <div class="avatar-upload-row">
-            <div class="avatar-preview-circle" id="reg-avatar-preview">AB</div>
-            <div class="avatar-upload-actions">
-              <label for="reg-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Subir foto</label>
-              <input type="file" id="reg-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event, 'register')">
-              <span style="font-size:0.7rem;color:var(--text-muted);">JPG, PNG o WEBP</span>
-            </div>
-          </div>
-        </div>
-
         <div>
           <label for="reg-name">Nombre completo</label>
           <input type="text" id="reg-name" placeholder="Tu nombre" required>
+        </div>
+        <div>
+          <label for="reg-birthdate">Fecha de nacimiento</label>
+          <input type="date" id="reg-birthdate" required>
         </div>
         <div>
           <label for="reg-email">Correo electrónico</label>
