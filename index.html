@@ -301,6 +301,7 @@
       100% { left: calc(100% + 80px); }
     }
 
+    /* Ligero balanceo horizontal y vertical mínimo al caminar (nunca cruza la línea roja) */
     @keyframes catSmoothStride {
       0%, 100% { transform: translateY(0px); }
       25% { transform: translateY(-1.2px); }
@@ -898,7 +899,7 @@
       color: var(--action-red);
     }
 
-    /* 8. VISTA MI CUENTA (Registro, Inicio de Sesión, Foto de Perfil, Datos, Pedidos, Favoritos y Amigos) */
+    /* 8. VISTA MI CUENTA (Registro, Inicio de Sesión, Foto de Perfil, Datos, Pedidos y Favoritos) */
     #account-view {
       display: none;
       max-width: 1360px;
@@ -971,7 +972,7 @@
       border-color: var(--ink-black);
     }
 
-    /* Selector y vista previa de foto de perfil (solo en Mis Datos) */
+    /* Selector y vista previa de foto de perfil */
     .avatar-upload-row {
       display: flex;
       align-items: center;
@@ -1127,249 +1128,6 @@
       border: 1px solid var(--border-hairline);
       padding: 2rem;
       background: #ffffff;
-    }
-
-    /* SECCIÓN MIS AMIGOS Y MENSAJERÍA */
-    .friends-layout {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 2rem;
-      align-items: start;
-    }
-
-    .friends-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-    }
-
-    .friend-box {
-      border: 1px solid var(--border-hairline);
-      padding: 1.35rem;
-      background: #ffffff;
-    }
-
-    .friend-code-banner {
-      border: 1px solid var(--ink-black);
-      background: var(--surface-subtle);
-      padding: 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-      margin-top: 0.5rem;
-    }
-
-    .friend-code-value {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.96rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .friend-add-form {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 0.6rem;
-    }
-
-    .friend-add-form input {
-      flex: 1;
-      padding: 0.65rem 0.8rem;
-      border: 1px solid var(--border-hairline);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-    }
-
-    .friend-add-form input:focus {
-      outline: none;
-      border-color: var(--ink-black);
-    }
-
-    .friend-list-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.7rem;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .friend-list-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .friend-user-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
-    .friend-avatar-sm {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--ink-black);
-      background: var(--surface-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .friend-avatar-sm img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .friend-req-actions {
-      display: flex;
-      gap: 0.35rem;
-      flex-shrink: 0;
-    }
-
-    .btn-accept-req {
-      background: var(--ink-black);
-      color: #ffffff;
-      border: 1px solid var(--ink-black);
-      padding: 0.35rem 0.65rem;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .btn-reject-req {
-      background: #ffffff;
-      color: var(--action-red);
-      border: 1px solid var(--action-red);
-      padding: 0.35rem 0.6rem;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .btn-chat-friend {
-      background: #ffffff;
-      color: var(--ink-black);
-      border: 1px solid var(--ink-black);
-      padding: 0.38rem 0.7rem;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .btn-chat-friend.active,
-    .btn-chat-friend:hover {
-      background: var(--ink-black);
-      color: #ffffff;
-    }
-
-    /* Panel de Chat entre amigos */
-    .friend-chat-panel {
-      border: 1px solid var(--ink-black);
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      height: 520px;
-    }
-
-    .chat-panel-header {
-      padding: 1rem 1.3rem;
-      border-bottom: 1px solid var(--border-hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-subtle);
-    }
-
-    .chat-messages-area {
-      flex: 1;
-      padding: 1.3rem;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .chat-empty-state {
-      margin: auto;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      max-width: 280px;
-    }
-
-    .chat-bubble-row {
-      display: flex;
-      flex-direction: column;
-      max-width: 74%;
-    }
-
-    .chat-bubble-row.mine {
-      align-self: flex-end;
-      align-items: flex-end;
-    }
-
-    .chat-bubble-row.theirs {
-      align-self: flex-start;
-      align-items: flex-start;
-    }
-
-    .chat-bubble {
-      padding: 0.65rem 0.95rem;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      border: 1px solid var(--ink-black);
-      word-break: break-word;
-    }
-
-    .chat-bubble-row.mine .chat-bubble {
-      background: var(--ink-black);
-      color: #ffffff;
-    }
-
-    .chat-bubble-row.theirs .chat-bubble {
-      background: var(--surface-subtle);
-      color: var(--ink-black);
-    }
-
-    .chat-timestamp {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.64rem;
-      color: var(--text-muted);
-      margin-top: 0.22rem;
-    }
-
-    .chat-input-bar {
-      padding: 0.9rem 1.1rem;
-      border-top: 1px solid var(--border-hairline);
-      display: flex;
-      gap: 0.6rem;
-      background: #ffffff;
-    }
-
-    .chat-input-bar input {
-      flex: 1;
-      padding: 0.7rem 0.9rem;
-      border: 1px solid var(--border-hairline);
-      font-family: inherit;
-      font-size: 0.85rem;
-    }
-
-    .chat-input-bar input:focus {
-      outline: none;
-      border-color: var(--ink-black);
     }
 
     .orders-list {
@@ -2112,11 +1870,10 @@
     @media (max-width: 960px) {
       header { padding: 1rem 1.2rem; }
       nav { display: none; }
-      .hero, .pdp-grid, .club-faq-wrap, .friends-layout { grid-template-columns: 1fr; }
+      .hero, .pdp-grid, .club-faq-wrap { grid-template-columns: 1fr; }
       .hero-left { padding: 3rem 1.5rem; border-right: none; }
       .videos-grid, .lookbook-grid { grid-template-columns: 1fr; }
       .catalog-section, .inspiration-section, .lookbook-section, .club-faq-wrap, #product-detail-view, #account-view { padding: 3rem 1.5rem; }
-      .friend-chat-panel { height: 420px; }
     }
   </style>
 </head>
@@ -2177,24 +1934,37 @@
       <div class="cat-easter-egg" id="cat-easter-egg" aria-hidden="true">
         <svg viewBox="0 0 80 38" width="72" height="36" xmlns="http://www.w3.org/2000/svg">
           <g class="cat-walk-rig">
+            <!-- Cola elegante y fluida -->
             <path class="cat-tail-fluid" d="M 19 18 C 11 16, 4 11, 2 5 C 1.5 3.5, 3.8 2.8, 4.8 4.5 C 7 9, 12 13.5, 20 15.5 Z" fill="#000000" />
+
+            <!-- Patas traseras apoyadas sobre el borde -->
             <g class="cat-back-leg-2">
               <path d="M 24 22 L 22 29 L 19 34.5 C 18.8 35.3, 20.5 35.8, 21.4 35 L 25 29.5 L 26.8 22.5 Z" fill="#000000" />
             </g>
             <g class="cat-back-leg-1">
               <path d="M 21 22 L 18 29 L 15 34.5 C 14.8 35.3, 16.5 35.8, 17.4 35 L 21.5 29.5 L 24 22.5 Z" fill="#000000" />
             </g>
+
+            <!-- Patas delanteras apoyadas sobre el borde -->
             <g class="cat-front-leg-2">
               <path d="M 46 22 L 49 29 L 52 34.5 C 52.3 35.3, 50.6 35.8, 49.7 35 L 46 29.5 L 43.8 22.5 Z" fill="#000000" />
             </g>
             <g class="cat-front-leg-1">
               <path d="M 49 22 L 53 29 L 56 34.5 C 56.3 35.3, 54.6 35.8, 53.7 35 L 49.5 29.5 L 46.8 22.5 Z" fill="#000000" />
             </g>
+
+            <!-- Cuerpo esbelto felino -->
             <path d="M 18 18.5 C 18 14.5, 25 13.5, 34 14.5 C 41 15.2, 47 13.8, 51 15.5 L 49.5 23 C 42 22.3, 31 22.3, 20 22.6 Z" fill="#000000" />
+
+            <!-- Cuello y Cabeza estilizada -->
             <path d="M 46.5 16 C 48.5 12.5, 51 10.5, 54 10.5 L 54 18.5 L 47 19.5 Z" fill="#000000" />
             <ellipse cx="55.5" cy="12.2" rx="5.6" ry="4.6" fill="#000000" />
+
+            <!-- Orejas puntiagudas -->
             <polygon points="51.2,9.2 52.2,3.2 55.4,8" fill="#000000" />
             <polygon points="55.6,8 58.6,3.2 59.5,9.2" fill="#000000" />
+
+            <!-- Hocico y bigotes finos -->
             <ellipse cx="60.2" cy="13.2" rx="2.3" ry="1.7" fill="#000000" />
             <line x1="60.5" y1="13" x2="65.5" y2="12" stroke="#000000" stroke-width="0.65" stroke-linecap="round" />
             <line x1="60.5" y1="13.8" x2="65.2" y2="14.5" stroke="#000000" stroke-width="0.65" stroke-linecap="round" />
@@ -2407,7 +2177,7 @@
     </div>
   </section>
 
-  <!-- 10. VISTA MI CUENTA (Registro, Inicio de Sesión, Pedidos, Favoritos, Mis Amigos y Mis Datos) -->
+  <!-- 10. VISTA MI CUENTA (Registro, Inicio de Sesión, Foto de Perfil, Editar Datos, Pedidos y Favoritos) -->
   <section id="account-view">
     <div class="pdp-breadcrumb">
       <span>Inicio / Mi Cuenta</span>
@@ -2435,8 +2205,20 @@
         <button type="submit" class="btn-black" style="width:100%;text-align:center;">Ingresar a mi cuenta</button>
       </form>
 
-      <!-- Formulario Registrarse (sin foto de perfil, solo se carga desde Mis datos) -->
+      <!-- Formulario Registrarse -->
       <form class="auth-form" id="register-form" style="display:none;" onsubmit="handleRegister(event)">
+        <div>
+          <label>Foto de perfil (opcional)</label>
+          <div class="avatar-upload-row">
+            <div class="avatar-preview-circle" id="reg-avatar-preview">AB</div>
+            <div class="avatar-upload-actions">
+              <label for="reg-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Subir foto</label>
+              <input type="file" id="reg-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event, 'register')">
+              <span style="font-size:0.7rem;color:var(--text-muted);">JPG, PNG o WEBP</span>
+            </div>
+          </div>
+        </div>
+
         <div>
           <label for="reg-name">Nombre completo</label>
           <input type="text" id="reg-name" placeholder="Tu nombre" required>
@@ -2478,7 +2260,6 @@
       <div class="account-nav-tabs">
         <button class="pill-btn active" id="acc-tab-orders" onclick="switchDashboardTab('orders')">Mis Pedidos (<span id="orders-count-badge">0</span>)</button>
         <button class="pill-btn" id="acc-tab-favs" onclick="switchDashboardTab('favs')">Mis Favoritos (<span id="favs-count-badge">0</span>)</button>
-        <button class="pill-btn" id="acc-tab-friends" onclick="switchDashboardTab('friends')">Mis Amigos (<span id="friends-count-badge">0</span>)</button>
         <button class="pill-btn" id="acc-tab-profile" onclick="switchDashboardTab('profile')">Mis Datos</button>
       </div>
 
@@ -2490,66 +2271,6 @@
       <!-- Subsección Mis Favoritos -->
       <div id="dashboard-favs-panel" style="display:none;">
         <div class="products-grid" id="account-favs-grid"></div>
-      </div>
-
-      <!-- Subsección Mis Amigos y Mensajería -->
-      <div id="dashboard-friends-panel" style="display:none;">
-        <div class="friends-layout">
-          <div class="friends-sidebar">
-            <!-- Código de amigo propio -->
-            <div class="friend-box">
-              <span class="field-mini-label">Tu código de amigo es</span>
-              <div class="friend-code-banner">
-                <span class="friend-code-value" id="my-friend-code">ABBAS-0000</span>
-                <button type="button" class="btn-upload-small" onclick="copyFriendCode()">Copiar código</button>
-              </div>
-              <p style="font-size:0.74rem;color:var(--text-muted);margin-top:0.55rem;">
-                Comparte este código para recibir solicitudes y conversar dentro de ABBAS STUDIO.
-              </p>
-            </div>
-
-            <!-- Agregar amigo por código -->
-            <div class="friend-box">
-              <span class="field-mini-label">Agregar amigo por código</span>
-              <form class="friend-add-form" onsubmit="sendFriendRequestByCode(event)">
-                <input type="text" id="friend-code-input" placeholder="ABBAS-XXXX" required>
-                <button type="submit" class="btn-black" style="padding:0.65rem 1rem;">Enviar</button>
-              </form>
-              <p class="auth-error" id="friend-req-error" style="margin-top:0.5rem;"></p>
-              <p class="auth-success" id="friend-req-success" style="margin-top:0.5rem;"></p>
-            </div>
-
-            <!-- Solicitudes pendientes -->
-            <div class="friend-box">
-              <span class="field-mini-label">Solicitudes pendientes (<span id="pending-reqs-count">0</span>)</span>
-              <div id="pending-requests-list" style="margin-top:0.5rem;"></div>
-            </div>
-
-            <!-- Lista de amigos -->
-            <div class="friend-box">
-              <span class="field-mini-label">Tus amigos (<span id="friends-list-count">0</span>)</span>
-              <div id="friends-list-container" style="margin-top:0.5rem;"></div>
-            </div>
-          </div>
-
-          <!-- Panel de chat entre amigos -->
-          <div class="friend-chat-panel">
-            <div class="chat-panel-header" id="chat-panel-header">
-              <span style="font-family:'Space Mono',monospace;font-size:0.76rem;font-weight:700;text-transform:uppercase;">Mensajes entre amigos</span>
-            </div>
-
-            <div class="chat-messages-area" id="chat-messages-area">
-              <div class="chat-empty-state">
-                Selecciona un amigo de tu lista para iniciar o continuar una conversación.
-              </div>
-            </div>
-
-            <form class="chat-input-bar" id="chat-input-form" style="display:none;" onsubmit="sendFriendMessage(event)">
-              <input type="text" id="chat-message-input" placeholder="Escribe un mensaje..." autocomplete="off" required>
-              <button type="submit" class="btn-black" style="padding:0.7rem 1.3rem;">Enviar</button>
-            </form>
-          </div>
-        </div>
       </div>
 
       <!-- Subsección Editar Mis Datos y Foto de Perfil -->
@@ -2565,10 +2286,10 @@
                 <div class="avatar-preview-circle" id="edit-avatar-preview">AB</div>
                 <div class="avatar-upload-actions">
                   <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-                    <label for="edit-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Cargar foto</label>
+                    <label for="edit-avatar-input" class="btn-upload-small" style="margin-bottom:0;color:#000;">Cambiar foto</label>
                     <button type="button" class="btn-upload-small" onclick="removeProfileAvatar()">Quitar foto</button>
                   </div>
-                  <input type="file" id="edit-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event)">
+                  <input type="file" id="edit-avatar-input" accept="image/*" style="display:none;" onchange="handleAvatarFileChange(event, 'edit')">
                   <span style="font-size:0.7rem;color:var(--text-muted);">Se guarda automáticamente en tu perfil</span>
                 </div>
               </div>
@@ -3186,7 +2907,7 @@
       }
     ];
 
-    // --- ESTADO GLOBAL Y GESTIÓN DE CUENTAS / AMIGOS / MENSAJES (localStorage) ---
+    // --- ESTADO GLOBAL Y GESTIÓN DE CUENTAS (localStorage) ---
     let cart = [];
     let activePrize = null;
     let selectedPdpSize = "M";
@@ -3196,90 +2917,23 @@
     let catEasterEggTriggered = false;
     let currentFilter = 'all';
     let currentPdpId = null;
-    let pendingEditAvatar = undefined;
-    let activeChatFriendEmail = null;
+    let pendingRegisterAvatar = null;
+    let pendingEditAvatar = undefined; // undefined = sin cambios, null = eliminar, string = nueva dataURL
 
     const USERS_STORAGE_KEY = 'abbas_studio_users_v1';
     const CURRENT_USER_KEY = 'abbas_studio_current_user_v1';
     const GUEST_FAVS_KEY = 'abbas_studio_guest_favs_v1';
-    const MESSAGES_STORAGE_KEY = 'abbas_studio_messages_v1';
-
-    function generateUniqueFriendCode(db) {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let code = '';
-      const existingCodes = new Set(Object.values(db).map(u => u.friendCode).filter(Boolean));
-      do {
-        let suffix = '';
-        for (let i = 0; i < 4; i++) {
-          suffix += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        code = `ABBAS-${suffix}`;
-      } while (existingCodes.has(code));
-      return code;
-    }
-
-    function ensureUserStructure(user, db) {
-      let changed = false;
-      if (!user.friendCode) {
-        user.friendCode = generateUniqueFriendCode(db);
-        changed = true;
-      }
-      if (!Array.isArray(user.friends)) {
-        user.friends = [];
-        changed = true;
-      }
-      if (!Array.isArray(user.incomingRequests)) {
-        user.incomingRequests = [];
-        changed = true;
-      }
-      if (!Array.isArray(user.outgoingRequests)) {
-        user.outgoingRequests = [];
-        changed = true;
-      }
-      if (!Array.isArray(user.orders)) {
-        user.orders = [];
-        changed = true;
-      }
-      if (!Array.isArray(user.favorites)) {
-        user.favorites = [];
-        changed = true;
-      }
-      return changed;
-    }
 
     function getUsersDB() {
-      let db = {};
       try {
-        db = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || {};
-      } catch {
-        db = {};
-      }
-      let dirty = false;
-      Object.values(db).forEach(u => {
-        if (ensureUserStructure(u, db)) dirty = true;
-      });
-      if (dirty) saveUsersDB(db);
-      return db;
-    }
-
-    function saveUsersDB(db) {
-      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(db));
-    }
-
-    function getMessagesDB() {
-      try {
-        return JSON.parse(localStorage.getItem(MESSAGES_STORAGE_KEY)) || {};
+        return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || {};
       } catch {
         return {};
       }
     }
 
-    function saveMessagesDB(msgs) {
-      localStorage.setItem(MESSAGES_STORAGE_KEY, JSON.stringify(msgs));
-    }
-
-    function getThreadKey(emailA, emailB) {
-      return [emailA.toLowerCase(), emailB.toLowerCase()].sort().join('::');
+    function saveUsersDB(db) {
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(db));
     }
 
     function getCurrentUserEmail() {
@@ -3309,8 +2963,8 @@
       }
     }
 
-    // Procesar y comprimir imagen de perfil (solo desde Mis datos)
-    function handleAvatarFileChange(event) {
+    // Procesar y comprimir imagen de perfil para guardar cómodamente en localStorage
+    function handleAvatarFileChange(event, mode) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
@@ -3341,9 +2995,15 @@
           ctx.drawImage(img, 0, 0, width, height);
           const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
 
-          pendingEditAvatar = compressedDataUrl;
-          const nameVal = document.getElementById('edit-name').value;
-          renderAvatarContent(document.getElementById('edit-avatar-preview'), compressedDataUrl, nameVal);
+          if (mode === 'register') {
+            pendingRegisterAvatar = compressedDataUrl;
+            const nameVal = document.getElementById('reg-name').value;
+            renderAvatarContent(document.getElementById('reg-avatar-preview'), compressedDataUrl, nameVal);
+          } else if (mode === 'edit') {
+            pendingEditAvatar = compressedDataUrl;
+            const nameVal = document.getElementById('edit-name').value;
+            renderAvatarContent(document.getElementById('edit-avatar-preview'), compressedDataUrl, nameVal);
+          }
         };
         img.src = e.target.result;
       };
@@ -3566,11 +3226,7 @@
         name,
         email,
         password,
-        avatar: null,
-        friendCode: generateUniqueFriendCode(db),
-        friends: [],
-        incomingRequests: [],
-        outgoingRequests: [],
+        avatar: pendingRegisterAvatar || null,
         orders: [],
         favorites: guestFavs
       };
@@ -3578,7 +3234,7 @@
       saveUsersDB(db);
       localStorage.setItem(CURRENT_USER_KEY, email);
       localStorage.removeItem(GUEST_FAVS_KEY);
-      activeChatFriendEmail = null;
+      pendingRegisterAvatar = null;
 
       updateHeaderAccountButton();
       renderCatalog(currentFilter);
@@ -3602,7 +3258,6 @@
       }
 
       localStorage.setItem(CURRENT_USER_KEY, email);
-      activeChatFriendEmail = null;
       updateHeaderAccountButton();
       renderCatalog(currentFilter);
       renderAccountView('orders');
@@ -3611,7 +3266,6 @@
 
     function handleLogout() {
       localStorage.removeItem(CURRENT_USER_KEY);
-      activeChatFriendEmail = null;
       updateHeaderAccountButton();
       renderCatalog(currentFilter);
       renderAccountView();
@@ -3632,7 +3286,7 @@
       authBox.style.display = 'none';
       dashBox.style.display = 'block';
       document.getElementById('account-welcome-title').innerText = `Hola, ${user.name}`;
-      document.getElementById('account-user-email').innerText = `${user.email} • Código: ${user.friendCode}`;
+      document.getElementById('account-user-email').innerText = user.email;
       renderAvatarContent(document.getElementById('account-dashboard-avatar'), user.avatar, user.name);
 
       renderAccountDashboard();
@@ -3642,16 +3296,14 @@
     function switchDashboardTab(tab) {
       const ordersBtn = document.getElementById('acc-tab-orders');
       const favsBtn = document.getElementById('acc-tab-favs');
-      const friendsBtn = document.getElementById('acc-tab-friends');
       const profileBtn = document.getElementById('acc-tab-profile');
 
       const ordersPanel = document.getElementById('dashboard-orders-panel');
       const favsPanel = document.getElementById('dashboard-favs-panel');
-      const friendsPanel = document.getElementById('dashboard-friends-panel');
       const profilePanel = document.getElementById('dashboard-profile-panel');
 
-      [ordersBtn, favsBtn, friendsBtn, profileBtn].forEach(b => b.classList.remove('active'));
-      [ordersPanel, favsPanel, friendsPanel, profilePanel].forEach(p => p.style.display = 'none');
+      [ordersBtn, favsBtn, profileBtn].forEach(b => b.classList.remove('active'));
+      [ordersPanel, favsPanel, profilePanel].forEach(p => p.style.display = 'none');
 
       if (tab === 'orders') {
         ordersBtn.classList.add('active');
@@ -3659,323 +3311,11 @@
       } else if (tab === 'favs') {
         favsBtn.classList.add('active');
         favsPanel.style.display = 'block';
-      } else if (tab === 'friends') {
-        friendsBtn.classList.add('active');
-        friendsPanel.style.display = 'block';
-        renderFriendsSection();
       } else if (tab === 'profile') {
         profileBtn.classList.add('active');
         profilePanel.style.display = 'block';
         loadProfileEditForm();
       }
-    }
-
-    // --- FUNCIONES DE AMIGOS, CÓDIGO, SOLICITUDES Y MENSAJERÍA ---
-    function copyFriendCode() {
-      const user = getCurrentUser();
-      if (!user || !user.friendCode) return;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(user.friendCode).then(() => {
-          showToast(`✓ Código copiado: ${user.friendCode}`);
-        }).catch(() => {
-          fallbackCopyText(user.friendCode);
-        });
-      } else {
-        fallbackCopyText(user.friendCode);
-      }
-    }
-
-    function fallbackCopyText(text) {
-      const tempInput = document.createElement('input');
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast(`✓ Código copiado: ${text}`);
-    }
-
-    function sendFriendRequestByCode(e) {
-      e.preventDefault();
-      const myEmail = getCurrentUserEmail();
-      if (!myEmail) return;
-
-      const inputEl = document.getElementById('friend-code-input');
-      const rawCode = inputEl.value.trim().toUpperCase();
-      const errEl = document.getElementById('friend-req-error');
-      const okEl = document.getElementById('friend-req-success');
-      errEl.style.display = 'none';
-      okEl.style.display = 'none';
-
-      const db = getUsersDB();
-      const me = db[myEmail];
-      if (!me) return;
-
-      if (rawCode === me.friendCode) {
-        errEl.innerText = 'No puedes agregarte a ti mismo.';
-        errEl.style.display = 'block';
-        return;
-      }
-
-      const targetUser = Object.values(db).find(u => u.friendCode === rawCode);
-      if (!targetUser) {
-        errEl.innerText = 'No se encontró ningún usuario con ese código.';
-        errEl.style.display = 'block';
-        return;
-      }
-
-      if (me.friends.includes(targetUser.email)) {
-        errEl.innerText = `${targetUser.name} ya está en tu lista de amigos.`;
-        errEl.style.display = 'block';
-        return;
-      }
-
-      if (me.outgoingRequests.includes(targetUser.email)) {
-        errEl.innerText = `Ya enviaste una solicitud pendiente a ${targetUser.name}.`;
-        errEl.style.display = 'block';
-        return;
-      }
-
-      // Si el otro usuario ya nos había enviado solicitud, se aceptan mutuamente
-      if (me.incomingRequests.includes(targetUser.email)) {
-        acceptFriendRequest(targetUser.email);
-        inputEl.value = '';
-        return;
-      }
-
-      me.outgoingRequests.push(targetUser.email);
-      targetUser.incomingRequests.push(me.email);
-      saveUsersDB(db);
-
-      inputEl.value = '';
-      okEl.innerText = `✓ Solicitud enviada a ${targetUser.name}.`;
-      okEl.style.display = 'block';
-      renderFriendsSection();
-      showToast(`Solicitud enviada a ${targetUser.name}`);
-    }
-
-    function acceptFriendRequest(senderEmail) {
-      const myEmail = getCurrentUserEmail();
-      if (!myEmail) return;
-
-      const db = getUsersDB();
-      const me = db[myEmail];
-      const sender = db[senderEmail];
-      if (!me || !sender) return;
-
-      me.incomingRequests = me.incomingRequests.filter(em => em !== senderEmail);
-      me.outgoingRequests = me.outgoingRequests.filter(em => em !== senderEmail);
-      sender.outgoingRequests = sender.outgoingRequests.filter(em => em !== myEmail);
-      sender.incomingRequests = sender.incomingRequests.filter(em => em !== myEmail);
-
-      if (!me.friends.includes(senderEmail)) me.friends.push(senderEmail);
-      if (!sender.friends.includes(myEmail)) sender.friends.push(myEmail);
-
-      saveUsersDB(db);
-      activeChatFriendEmail = senderEmail;
-      renderAccountDashboard();
-      renderFriendsSection();
-      showToast(`✓ Ahora eres amigo/a de ${sender.name}`);
-    }
-
-    function rejectFriendRequest(senderEmail) {
-      const myEmail = getCurrentUserEmail();
-      if (!myEmail) return;
-
-      const db = getUsersDB();
-      const me = db[myEmail];
-      const sender = db[senderEmail];
-      if (!me) return;
-
-      me.incomingRequests = me.incomingRequests.filter(em => em !== senderEmail);
-      if (sender) {
-        sender.outgoingRequests = sender.outgoingRequests.filter(em => em !== myEmail);
-      }
-
-      saveUsersDB(db);
-      renderFriendsSection();
-      showToast('Solicitud rechazada');
-    }
-
-    function renderFriendsSection() {
-      const myEmail = getCurrentUserEmail();
-      if (!myEmail) return;
-
-      const db = getUsersDB();
-      const me = db[myEmail];
-      if (!me) return;
-
-      document.getElementById('my-friend-code').innerText = me.friendCode;
-
-      const incoming = (me.incomingRequests || []).filter(em => db[em]);
-      const outgoing = (me.outgoingRequests || []).filter(em => db[em]);
-      const totalPending = incoming.length + outgoing.length;
-      document.getElementById('pending-reqs-count').innerText = totalPending;
-
-      const pendingEl = document.getElementById('pending-requests-list');
-      if (totalPending === 0) {
-        pendingEl.innerHTML = `<p style="font-size:0.78rem;color:var(--text-muted);">No tienes solicitudes pendientes.</p>`;
-      } else {
-        let html = '';
-        incoming.forEach(em => {
-          const u = db[em];
-          const avatarHtml = u.avatar ? `<img src="${u.avatar}" alt="${u.name}">` : getUserInitials(u.name);
-          html += `
-            <div class="friend-list-item">
-              <div class="friend-user-meta">
-                <div class="friend-avatar-sm">${avatarHtml}</div>
-                <div style="min-width:0;">
-                  <strong style="font-size:0.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.name}</strong>
-                  <span style="font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--text-muted);">${u.friendCode}</span>
-                </div>
-              </div>
-              <div class="friend-req-actions">
-                <button type="button" class="btn-accept-req" onclick="acceptFriendRequest('${u.email}')">Aceptar</button>
-                <button type="button" class="btn-reject-req" onclick="rejectFriendRequest('${u.email}')">Rechazar</button>
-              </div>
-            </div>
-          `;
-        });
-        outgoing.forEach(em => {
-          const u = db[em];
-          const avatarHtml = u.avatar ? `<img src="${u.avatar}" alt="${u.name}">` : getUserInitials(u.name);
-          html += `
-            <div class="friend-list-item">
-              <div class="friend-user-meta">
-                <div class="friend-avatar-sm">${avatarHtml}</div>
-                <div style="min-width:0;">
-                  <strong style="font-size:0.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${u.name}</strong>
-                  <span style="font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--text-muted);">Enviada • Esperando</span>
-                </div>
-              </div>
-            </div>
-          `;
-        });
-        pendingEl.innerHTML = html;
-      }
-
-      // Lista de amigos confirmados
-      const validFriends = (me.friends || []).filter(em => db[em]);
-      document.getElementById('friends-list-count').innerText = validFriends.length;
-      document.getElementById('friends-count-badge').innerText = validFriends.length;
-
-      const friendsContainer = document.getElementById('friends-list-container');
-      if (validFriends.length === 0) {
-        friendsContainer.innerHTML = `<p style="font-size:0.78rem;color:var(--text-muted);">Aún no tienes amigos agregados.</p>`;
-        activeChatFriendEmail = null;
-      } else {
-        if (!activeChatFriendEmail || !validFriends.includes(activeChatFriendEmail)) {
-          activeChatFriendEmail = validFriends[0];
-        }
-        friendsContainer.innerHTML = validFriends.map(em => {
-          const f = db[em];
-          const avatarHtml = f.avatar ? `<img src="${f.avatar}" alt="${f.name}">` : getUserInitials(f.name);
-          const isActiveChat = activeChatFriendEmail === f.email;
-          return `
-            <div class="friend-list-item">
-              <div class="friend-user-meta">
-                <div class="friend-avatar-sm">${avatarHtml}</div>
-                <div style="min-width:0;">
-                  <strong style="font-size:0.82rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</strong>
-                  <span style="font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--text-muted);">${f.friendCode}</span>
-                </div>
-              </div>
-              <button type="button" class="btn-chat-friend ${isActiveChat ? 'active' : ''}" onclick="openFriendChat('${f.email}')">Mensaje</button>
-            </div>
-          `;
-        }).join('');
-      }
-
-      renderFriendChatPanel();
-    }
-
-    function openFriendChat(friendEmail) {
-      activeChatFriendEmail = friendEmail;
-      renderFriendsSection();
-    }
-
-    function renderFriendChatPanel() {
-      const myEmail = getCurrentUserEmail();
-      const db = getUsersDB();
-      const headerEl = document.getElementById('chat-panel-header');
-      const areaEl = document.getElementById('chat-messages-area');
-      const formEl = document.getElementById('chat-input-form');
-
-      if (!myEmail || !activeChatFriendEmail || !db[activeChatFriendEmail]) {
-        headerEl.innerHTML = `<span style="font-family:'Space Mono',monospace;font-size:0.76rem;font-weight:700;text-transform:uppercase;">Mensajes entre amigos</span>`;
-        areaEl.innerHTML = `<div class="chat-empty-state">Agrega un amigo por su código y acepta solicitudes para conversar aquí.</div>`;
-        formEl.style.display = 'none';
-        return;
-      }
-
-      const friend = db[activeChatFriendEmail];
-      const avatarHtml = friend.avatar ? `<img src="${friend.avatar}" alt="${friend.name}">` : getUserInitials(friend.name);
-
-      headerEl.innerHTML = `
-        <div style="display:flex;align-items:center;gap:0.7rem;">
-          <div class="friend-avatar-sm">${avatarHtml}</div>
-          <div>
-            <strong style="font-size:0.86rem;display:block;text-transform:uppercase;">${friend.name}</strong>
-            <span style="font-family:'Space Mono',monospace;font-size:0.66rem;color:var(--text-muted);">${friend.friendCode}</span>
-          </div>
-        </div>
-      `;
-
-      formEl.style.display = 'flex';
-      const msgsDB = getMessagesDB();
-      const threadKey = getThreadKey(myEmail, activeChatFriendEmail);
-      const messages = msgsDB[threadKey] || [];
-
-      if (messages.length === 0) {
-        areaEl.innerHTML = `<div class="chat-empty-state">Aún no hay mensajes con ${friend.name}. ¡Envía el primer saludo!</div>`;
-      } else {
-        areaEl.innerHTML = messages.map(m => {
-          const isMine = m.sender === myEmail;
-          return `
-            <div class="chat-bubble-row ${isMine ? 'mine' : 'theirs'}">
-              <div class="chat-bubble">${escapeHtml(m.text)}</div>
-              <span class="chat-timestamp">${m.time}</span>
-            </div>
-          `;
-        }).join('');
-        areaEl.scrollTop = areaEl.scrollHeight;
-      }
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function sendFriendMessage(e) {
-      e.preventDefault();
-      const myEmail = getCurrentUserEmail();
-      if (!myEmail || !activeChatFriendEmail) return;
-
-      const inputEl = document.getElementById('chat-message-input');
-      const text = inputEl.value.trim();
-      if (!text) return;
-
-      const msgsDB = getMessagesDB();
-      const threadKey = getThreadKey(myEmail, activeChatFriendEmail);
-      if (!msgsDB[threadKey]) msgsDB[threadKey] = [];
-
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
-
-      msgsDB[threadKey].push({
-        sender: myEmail,
-        text,
-        time: timeStr
-      });
-
-      saveMessagesDB(msgsDB);
-      inputEl.value = '';
-      renderFriendChatPanel();
     }
 
     function loadProfileEditForm() {
@@ -4025,27 +3365,7 @@
 
       if (newEmail !== oldEmail) {
         delete db[oldEmail];
-        // Actualizar referencias en listas de amigos y mensajes si cambió el correo
-        Object.values(db).forEach(other => {
-          other.friends = (other.friends || []).map(em => em === oldEmail ? newEmail : em);
-          other.incomingRequests = (other.incomingRequests || []).map(em => em === oldEmail ? newEmail : em);
-          other.outgoingRequests = (other.outgoingRequests || []).map(em => em === oldEmail ? newEmail : em);
-        });
-
-        const msgsDB = getMessagesDB();
-        const updatedMsgs = {};
-        Object.keys(msgsDB).forEach(key => {
-          const parts = key.split('::');
-          const mappedParts = parts.map(p => p === oldEmail ? newEmail : p);
-          const newKey = mappedParts.sort().join('::');
-          updatedMsgs[newKey] = msgsDB[key].map(m => ({
-            ...m,
-            sender: m.sender === oldEmail ? newEmail : m.sender
-          }));
-        });
-        saveMessagesDB(updatedMsgs);
       }
-
       db[newEmail] = updatedUser;
       saveUsersDB(db);
       localStorage.setItem(CURRENT_USER_KEY, newEmail);
@@ -4056,7 +3376,7 @@
 
       updateHeaderAccountButton();
       document.getElementById('account-welcome-title').innerText = `Hola, ${updatedUser.name}`;
-      document.getElementById('account-user-email').innerText = `${updatedUser.email} • Código: ${updatedUser.friendCode}`;
+      document.getElementById('account-user-email').innerText = updatedUser.email;
       renderAvatarContent(document.getElementById('account-dashboard-avatar'), updatedUser.avatar, updatedUser.name);
 
       okEl.innerText = '✓ Tus datos han sido actualizados correctamente.';
@@ -4070,11 +3390,9 @@
 
       const orders = user.orders || [];
       const favIds = user.favorites || [];
-      const friendsCount = (user.friends || []).length;
 
       document.getElementById('orders-count-badge').innerText = orders.length;
       document.getElementById('favs-count-badge').innerText = favIds.length;
-      document.getElementById('friends-count-badge').innerText = friendsCount;
 
       // Render Pedidos
       const ordersListEl = document.getElementById('account-orders-list');
