@@ -4477,9 +4477,9 @@
     let pendingRegisterAvatar = null;
     let pendingEditAvatar = undefined; // undefined = sin cambios, null = eliminar, string = nueva dataURL
 
-    const USERS_STORAGE_KEY = 'abbas_studio_users_v1';
-    const CURRENT_USER_KEY = 'abbas_studio_current_user_v1';
-    const GUEST_FAVS_KEY = 'abbas_studio_guest_favs_v1';
+    const USERS_STORAGE_KEY = 'aabas_studio_users_v1';
+    const CURRENT_USER_KEY = 'aabas_studio_current_user_v1';
+    const GUEST_FAVS_KEY = 'aabas_studio_guest_favs_v1';
 
     function getUsersDB() {
       try {
@@ -5121,7 +5121,7 @@
       pdp.style.display = 'block';
 
       document.getElementById('pdp-breadcrumb-text').innerText = `Inicio / ${item.category} / ${item.name}`;
-      document.getElementById('pdp-category').innerText = `${item.category} // ABBAS STUDIO`;
+      document.getElementById('pdp-category').innerText = `${item.category} // AABAS STUDIO`;
       document.getElementById('pdp-title').innerText = item.name;
 
       const priceHtml = `$${item.price.toLocaleString('es-CL')} CLP` +
@@ -5467,12 +5467,12 @@
     }
 
     const prizes = [
-      { label: "10% OFF", type: "percent", value: 10, code: "ABBAS10", bg: "#ffffff", text: "#000000" },
+      { label: "10% OFF", type: "percent", value: 10, code: "AABAS10", bg: "#ffffff", text: "#000000" },
       { label: "ENVÍO GRATIS", type: "shipping", value: 0, code: "ENVIOFREE", bg: "#000000", text: "#ffffff" },
-      { label: "15% OFF", type: "percent", value: 15, code: "ABBAS15", bg: "#ffffff", text: "#000000" },
-      { label: "REGALO SORPRESA", type: "gift", value: 0, code: "ABBASGIFT", bg: "#000000", text: "#ffffff" },
-      { label: "20% OFF", type: "percent", value: 20, code: "ABBAS20", bg: "#ffffff", text: "#000000" },
-      { label: "5% OFF", type: "percent", value: 5, code: "ABBAS5", bg: "#000000", text: "#ffffff" }
+      { label: "15% OFF", type: "percent", value: 15, code: "AABAS15", bg: "#ffffff", text: "#000000" },
+      { label: "REGALO SORPRESA", type: "gift", value: 0, code: "AABASGIFT", bg: "#000000", text: "#ffffff" },
+      { label: "20% OFF", type: "percent", value: 20, code: "AABAS20", bg: "#ffffff", text: "#000000" },
+      { label: "5% OFF", type: "percent", value: 5, code: "AABAS5", bg: "#000000", text: "#ffffff" }
     ];
 
     let spun = false;
